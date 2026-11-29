@@ -2,19 +2,19 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<title>O Espaço do Shaper · Revista Baltazar Customs</title>
+<title>O Espaço do Shaper, edição nº 01 · Baltazar Customs</title>
 <link rel="canonical" href="https://www.baltazarcustomssurfboards.com/oficina"/>
-<meta name="description" content="Folheie a revista do ateliê Baltazar Customs: o galpão no Recreio, as ferramentas, a Carbon Trash e as pranchas que nascem ali, uma de cada vez."/>
+<meta name="description" content="Edição nº 01 da revista da Baltazar Customs: uma conversa com o César Baltazar na sala de shape do Recreio."/>
 <meta property="og:title" content="O Espaço do Shaper · Revista Baltazar Customs"/>
-<meta property="og:description" content="Onde nasce uma prancha que não se repete. Folheie a edição nº 01."/>
-<meta property="og:image" content="https://www.baltazarcustomssurfboards.com/images/atelie/cesar-shapeando.jpg"/>
+<meta property="og:description" content="Uma conversa com o César na sala de shape. Edição nº 01."/>
+<meta property="og:image" content="https://www.baltazarcustomssurfboards.com/images/oficina/sala-de-shape.jpg"/>
 <meta property="og:type" content="article"/>
 <meta property="og:url" content="https://www.baltazarcustomssurfboards.com/oficina"/>
 <link rel="icon" type="image/png" href="/images/favicon.png"/>
 <meta name="theme-color" content="#e9e7e2"/>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
-:root { --ink: #1a1c1c; --paper: #f7f5f0; --desk: #e9e7e2; --mute: #6b6b6b; }
+:root { --ink: #1a1c1c; --paper: #f7f5f0; --desk: #e9e7e2; --mute: #555; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
 body { background: var(--desk); color: var(--ink); font-family: 'Work Sans', sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
@@ -63,15 +63,15 @@ body { background: var(--desk); color: var(--ink); font-family: 'Work Sans', san
 .page .eyebrow { font-size: calc(2.4 * var(--u)); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
 .page h1 { font-size: calc(13 * var(--u)); line-height: .95; font-weight: 400; }
 .page h2 { font-size: calc(10 * var(--u)); line-height: 1; font-weight: 400; margin-top: calc(3 * var(--u)); }
-.page p { font-size: calc(3.5 * var(--u)); line-height: 1.55; color: #3a3c3c; margin-top: calc(3.5 * var(--u)); text-wrap: pretty; }
+.page p { font-size: calc(3.5 * var(--u)); line-height: 1.55; color: #1f2121; margin-top: calc(3.5 * var(--u)); text-wrap: pretty; }
 .page p.lede { font-family: 'Newsreader', serif; font-size: calc(5.2 * var(--u)); line-height: 1.3; color: var(--ink); }
 .page .photo { position: absolute; inset: 0; }
 .page .photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.08); }
 .page .photo.color img { filter: none; }
 .page .photo + .caption, .page .photo.color + .caption { z-index: 1; }
-.page .photo::before { content: ''; position: absolute; inset: 55% 0 0 0; background: linear-gradient(to top, rgba(0,0,0,.6), transparent); z-index: 1; pointer-events: none; }
+.page .photo::before { content: ''; position: absolute; inset: 45% 0 0 0; background: linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.55) 45%, transparent); z-index: 1; pointer-events: none; }
 .cover .photo::before { display: none; }
-.page .caption { position: absolute; left: calc(8 * var(--u)); right: calc(8 * var(--u)); bottom: calc(7 * var(--u)); color: #fff; font-size: calc(3 * var(--u)); line-height: 1.45; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+.page .caption { position: absolute; left: calc(8 * var(--u)); right: calc(8 * var(--u)); bottom: calc(8 * var(--u)); color: #fff; font-size: max(14px, calc(3.6 * var(--u))); line-height: 1.45; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 18px rgba(0,0,0,.6); }
 .dropcap::first-letter { font-family: 'Newsreader', serif; float: left; font-size: calc(15 * var(--u)); line-height: .8; padding: calc(1.2 * var(--u)) calc(2 * var(--u)) 0 0; color: var(--ink); }
 
 /* foto que ainda falta: o que fotografar */
@@ -106,7 +106,7 @@ body { background: var(--desk); color: var(--ink); font-family: 'Work Sans', san
 .tools { margin-top: calc(5 * var(--u)); display: grid; gap: calc(4.5 * var(--u)); }
 .tools div { display: grid; grid-template-columns: calc(22 * var(--u)) 1fr; gap: calc(3 * var(--u)); align-items: baseline; }
 .tools b { font-family: 'Newsreader', serif; font-weight: 400; font-size: calc(6 * var(--u)); }
-.tools span { font-size: calc(3.2 * var(--u)); line-height: 1.5; color: #3a3c3c; }
+.tools span { font-size: calc(3.4 * var(--u)); line-height: 1.5; color: #1f2121; }
 
 .gal { position: absolute; inset: calc(6 * var(--u)) calc(6 * var(--u)) calc(11 * var(--u)); display: flex; flex-direction: column; gap: calc(3 * var(--u)); }
 .gal > .grid4, .gal > .stack2 { flex: 1 1 auto; min-height: 0; }
@@ -125,6 +125,9 @@ body { background: var(--desk); color: var(--ink); font-family: 'Work Sans', san
 .steps { margin-top: calc(5 * var(--u)); counter-reset: s; list-style: none; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: calc(9 * var(--u)) 1fr; padding: calc(3 * var(--u)) 0; border-top: 1px solid rgba(26,28,28,.12); font-size: calc(3.4 * var(--u)); line-height: 1.45; }
 .steps li::before { content: '0' counter(s); font-family: 'Newsreader', serif; font-size: calc(5 * var(--u)); line-height: 1; }
+.cta-row { margin-top: auto; display: flex; flex-wrap: wrap; gap: calc(3 * var(--u)); }
+.cta-row .cta { margin-top: 0; }
+.cta.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .cta { margin-top: auto; display: inline-block; background: var(--ink); color: #fff; text-decoration: none; padding: calc(3.6 * var(--u)) calc(6 * var(--u)); font-size: calc(2.6 * var(--u)); letter-spacing: .24em; text-transform: uppercase; align-self: flex-start; }
 
 /* página alta (celular em pé): letra maior, conteúdo no meio da página e
@@ -136,7 +139,8 @@ body { background: var(--desk); color: var(--ink); font-family: 'Work Sans', san
   .page p.lede { font-size: max(18px, calc(5.2 * var(--u))); }
   .tools span, .steps li { font-size: max(14px, calc(3.4 * var(--u))); }
   .page .eyebrow, .page .folio, .quote cite { font-size: max(10px, calc(2.4 * var(--u))); }
-  .page .caption, .page .grid4-cap { font-size: max(13px, calc(3.1 * var(--u))); }
+  .page .caption { font-size: max(15px, calc(3.6 * var(--u))); }
+  .page .grid4-cap { font-size: max(14px, calc(3.2 * var(--u))); }
   .toc li span:last-child { font-size: max(19px, calc(5.4 * var(--u))); }
   .tools { gap: calc(3.6 * var(--u)); margin-top: calc(4 * var(--u)); }
   .page .tools b { font-size: calc(5.2 * var(--u)); }
@@ -155,7 +159,7 @@ body { background: var(--desk); color: var(--ink); font-family: 'Work Sans', san
 
       <!-- 1 · CAPA -->
       <div class="page cover" data-density="hard">
-        <div class="photo color"><img src="/images/atelie/cesar-shapeando.jpg" alt="César Baltazar shapeando um bloco na sala de shape, de paredes verdes"/></div>
+        <div class="photo color"><img src="/images/oficina/sala-de-shape.jpg" alt="A sala de shape do ateliê, com cavaletes e paredes verdes"/></div>
         <div class="mast">
           <img src="/images/brand/logo-oval-white.png" alt="Baltazar Customs"/>
           <span class="label">Edição nº 01<br/>Recreio · Rio de Janeiro</span>
@@ -163,113 +167,114 @@ body { background: var(--desk); color: var(--ink); font-family: 'Work Sans', san
         <div class="head">
           <span class="label">A revista do ateliê</span>
           <h1 class="serif">O espaço do shaper</h1>
-          <p>Onde nasce uma prancha que não se repete.</p>
+          <p>A gente foi só bater um papo com o César.</p>
         </div>
       </div>
 
       <!-- 2 · SUMÁRIO -->
       <div class="page even-shadow"><div class="page-in">
         <span class="eyebrow">Nesta edição</span>
-        <h2 class="serif">Um galpão, um shaper e nenhuma linha de produção.</h2>
+        <h2 class="serif">Uma conversa sem pauta na sala de shape.</h2>
         <ul class="toc">
-          <li data-go="2"><span>01</span><span>O galpão</span></li>
-          <li data-go="4"><span>02</span><span>As ferramentas</span></li>
-          <li data-go="6"><span>03</span><span>A parede</span></li>
-          <li data-go="8"><span>04</span><span>Carbon Trash</span></li>
+          <li data-go="2"><span>01</span><span>A visita</span></li>
+          <li data-go="3"><span>02</span><span>A sala</span></li>
+          <li data-go="4"><span>03</span><span>A bancada</span></li>
+          <li data-go="8"><span>04</span><span>Quem é o César</span></li>
           <li data-go="10"><span>05</span><span>Na água</span></li>
           <li data-go="12"><span>06</span><span>A sua prancha</span></li>
         </ul>
         <div class="folio"><span>Baltazar Customs</span><span>02</span></div>
       </div></div>
 
-      <!-- 3 · O GALPÃO (texto) -->
+      <!-- 3 · A VISITA -->
       <div class="page odd-shadow"><div class="page-in">
-        <span class="eyebrow">01 · O galpão</span>
-        <h2 class="serif">Antes de ser shaper, surfista.</h2>
-        <p class="lede">Foi lendo o mar do Rio que o César entrou na oficina pela primeira vez, atrás da prancha exata que a onda pedia.</p>
-        <p class="dropcap">Desde então, transforma blocos de espuma em pranchas, uma de cada vez, à mão, do shape à laminação. No galpão do Recreio não existe linha de produção: cada prancha é pensada pro corpo, o nível e o surfe de quem vai remar nela.</p>
+        <span class="eyebrow">01 · A visita</span>
+        <h2 class="serif">Era pra ser rápido.</h2>
+        <p class="lede">A ideia era passar no galpão do Recreio, ver umas pranchas e ir embora.</p>
+        <p class="dropcap">Não foi bem assim. O César abriu a porta da sala de shape, mostrou onde trabalha e a conversa foi andando sozinha. Ninguém levou pergunta pronta. Essa edição é o que a gente viu e ouviu por lá.</p>
         <div class="folio"><span>O espaço do shaper</span><span>03</span></div>
       </div></div>
 
-      <!-- 4 · A SALA DE SHAPE -->
+      <!-- 4 · A SALA -->
       <div class="page even-shadow">
-        <div class="photo color"><img src="/images/atelie/sala-de-shape.jpg" alt="A sala de shape: o cavalete no centro, pranchas na parede e o chão marcado pelo pó" loading="lazy"/></div>
-        <p class="caption">A sala de shape. O bloco no cavalete, o chão marcado pelo pó de tantas pranchas.</p>
+        <div class="photo color"><img src="/images/oficina/cavaletes.jpg" alt="Bloco de espuma nos cavaletes da sala de shape" loading="lazy"/></div>
+        <p class="caption"><b>02 · A sala.</b> Parede verde, um bloco no cavalete e pó de espuma pelo chão inteiro.</p>
       </div>
 
-      <!-- 5 · AS FERRAMENTAS -->
+      <!-- 5 · A BANCADA -->
       <div class="page odd-shadow"><div class="page-in">
-        <span class="eyebrow">02 · As ferramentas</span>
-        <h2 class="serif">Do planer à resina.</h2>
+        <span class="eyebrow">03 · A bancada</span>
+        <h2 class="serif">O que fica à mão.</h2>
         <div class="tools">
-          <div><b>Moldes</b><span>Os outlines ficam pendurados na parede. Cada curva começa num deles.</span></div>
-          <div><b>Planer</b><span>Tira a espuma em camadas finas até o outline e o rocker aparecerem.</span></div>
-          <div><b>Régua</b><span>Comprimento, largura e espessura conferidos a cada passada.</span></div>
-          <div><b>Lixa</b><span>Acerta as bordas na mão, no tato. É aqui que a prancha ganha a cara dela.</span></div>
-          <div><b>Resina</b><span>A laminação que fecha tudo: parte ferramenta, parte obra de arte.</span></div>
+          <div><b>Moldes</b><span>Ficam pendurados na parede. O desenho da prancha começa num deles.</span></div>
+          <div><b>Plaina</b><span>Tira a espuma aos poucos, até aparecer o formato.</span></div>
+          <div><b>Régua</b><span>Mede comprimento, largura e espessura. E mede de novo.</span></div>
+          <div><b>Lixa</b><span>As bordas são acertadas na mão.</span></div>
+          <div><b>Resina</b><span>Entra no fim, na laminação, e fecha a prancha.</span></div>
         </div>
         <div class="folio"><span>O espaço do shaper</span><span>05</span></div>
       </div></div>
 
-      <!-- 6 · FERRAMENTAS (grade) -->
+      <!-- 6 · BANCADA (grade) -->
       <div class="page even-shadow">
         <div class="gal">
           <div class="grid4">
-            <img class="cor" src="/images/atelie/molde-bancada.jpg" alt="Molde de madeira sobre a bancada" loading="lazy"/>
-            <img class="cor" src="/images/atelie/regua-shapers.jpg" alt="Régua de acrílico com as medidas" loading="lazy"/>
-            <img class="cor" src="/images/atelie/blocos-de-lixa.jpg" alt="Blocos de lixa empilhados na bancada" loading="lazy"/>
-            <img class="cor" src="/images/atelie/bancada-ferramentas.jpg" alt="Plainas manuais, régua e ferramentas na bancada" loading="lazy"/>
+            <img class="cor" src="/images/oficina/moldes.jpg" alt="Moldes de outline sobre a bancada" loading="lazy"/>
+            <img class="cor" src="/images/oficina/regua.jpg" alt="Régua de acrílico com as medidas" loading="lazy"/>
+            <img class="cor" src="/images/oficina/lixas.jpg" alt="Pilha de lixas e blocos de lixar" loading="lazy"/>
+            <img class="cor" src="/images/oficina/moldes-detalhe.jpg" alt="Moldes de madeira e acrílico pendurados" loading="lazy"/>
           </div>
-          <p class="grid4-cap">Moldes, régua, lixas gastas, plainas de mão. Nada aqui é de prateleira.</p>
+          <p class="grid4-cap">Moldes, régua e as lixas, já bem gastas.</p>
         </div>
         <div class="folio"><span>Baltazar Customs</span><span>06</span></div>
       </div>
 
-      <!-- 7 · A PAREDE (traços) -->
+      <!-- 7 · A PAREDE -->
       <div class="page odd-shadow">
         <div class="gal">
           <div class="stack2">
-            <img src="/images/atelie/parede-rabiscos.jpg" alt="Medidas e rabiscos a lápis na parede do ateliê" loading="lazy"/>
-            <img src="/images/atelie/moldes-parede.jpg" alt="Moldes de outline encostados na parede" loading="lazy"/>
+            <img src="/images/oficina/outline-parede-2.jpg" alt="Outline de prancha desenhado a lápis na parede" loading="lazy"/>
+            <img src="/images/oficina/outline-parede-1.jpg" alt="Rabiscos e outlines a lápis na parede do ateliê" loading="lazy"/>
           </div>
-          <p class="grid4-cap"><b>03 · A parede.</b> Antes do molde, o traço. Medidas a lápis na parede e os outlines encostados, esperando a próxima prancha.</p>
+          <p class="grid4-cap">Na parede, outlines desenhados a lápis. Uns viraram prancha, outros ficaram só ali.</p>
         </div>
         <div class="folio"><span>O espaço do shaper</span><span>07</span></div>
       </div>
 
-      <!-- 8 · AS QUE JÁ SAÍRAM (grade) -->
+      <!-- 8 · AS QUE JÁ SAÍRAM -->
       <div class="page even-shadow">
         <div class="gal">
           <div class="grid4">
-            <img src="/images/atelie/pranchas-prontas.jpg" alt="Três pranchas Baltazar prontas na parede verde do ateliê" loading="lazy"/>
-            <img src="/images/atelie/prancha-parede.jpg" alt="Prancha Baltazar encostada no canto do ateliê" loading="lazy"/>
-            <img src="/images/atelie/cesar-arte-prancha.jpg" alt="César ajeitando uma prancha com arte em traço preto" loading="lazy"/>
-            <img src="/images/atelie/rack-pranchas.jpg" alt="Rack de pranchas no ateliê" loading="lazy"/>
+            <img src="/images/baltazar/baltz-001.jpeg" alt="Prancha Baltazar no muro de concreto" loading="lazy"/>
+            <img src="/images/baltazar/baltz-004.jpeg" alt="Prancha com arte azul no muro de concreto" loading="lazy"/>
+            <img src="/images/IMG_6883.jpeg" alt="Prancha verde-petróleo no muro de concreto" loading="lazy"/>
+            <img src="/images/baltazar/baltz-009.jpeg" alt="Prancha preta no muro de concreto" loading="lazy"/>
           </div>
-          <p class="grid4-cap">Algumas que já saíram daqui. Nenhuma se repete.</p>
+          <p class="grid4-cap">Algumas que já saíram daqui.</p>
         </div>
         <div class="folio"><span>Baltazar Customs</span><span>08</span></div>
       </div>
 
-      <!-- 9 · CARBON TRASH -->
+      <!-- 9 · QUEM É O CÉSAR -->
       <div class="page odd-shadow"><div class="page-in">
-        <span class="eyebrow">04 · Carbon Trash</span>
-        <h2 class="serif">O que sobrava virou a prancha mais rápida da casa.</h2>
-        <p>Retalhos de carbono que iriam pro lixo, o trash, são espalhados à mão na resina. Cada padrão é impossível de repetir.</p>
-        <p>Performance, flexibilidade e resistência únicas.</p>
+        <span class="eyebrow">04 · Quem é o César</span>
+        <h2 class="serif">No meio do papo, a gente foi descobrindo.</h2>
+        <p>O César foi surfista profissional. Correu vários campeonatos e competiu em Pipeline, no Havaí.</p>
+        <p>Teve também a fase da cozinha, que a gente não esperava: ele foi chef em Nova York e em Bali, num restaurante de sushi.</p>
+        <p>Hoje ele passa o dia no galpão do Recreio, shapeando.</p>
         <div class="folio"><span>O espaço do shaper</span><span>09</span></div>
       </div></div>
 
       <!-- 10 · A ARTE -->
       <div class="page even-shadow">
-        <div class="photo color"><img src="/images/atelie/arte-tigre.jpg" alt="Arte do tigre Baltazar Customs aplicada na prancha" loading="lazy"/></div>
-        <p class="caption">A arte entra antes da laminação. Cada uma é escolhida pra prancha de alguém.</p>
+        <div class="photo color"><img src="/images/oficina/arte-no-bloco.jpg" alt="Arte sendo posicionada no bloco antes da laminação" loading="lazy"/></div>
+        <p class="caption">A arte vai no bloco antes da laminação. Cada cliente escolhe a sua.</p>
       </div>
 
       <!-- 11 · NA ÁGUA -->
       <div class="page odd-shadow">
         <div class="photo"><img src="/images/IMG_6888.jpeg" alt="César Baltazar surfando na Indonésia" loading="lazy"/></div>
-        <p class="caption"><b>05 · Na água.</b> Antes de ser shaper, surfista. O César numa onda na Indonésia, em cima de uma prancha que saiu da própria fábrica.</p>
+        <p class="caption"><b>05 · Na água.</b> O César numa onda na Indonésia, com uma prancha feita por ele.</p>
       </div>
 
       <!-- 12 · CITAÇÃO -->
@@ -283,13 +288,16 @@ body { background: var(--desk); color: var(--ink); font-family: 'Work Sans', san
       <!-- 13 · A SUA PRANCHA -->
       <div class="page odd-shadow"><div class="page-in">
         <span class="eyebrow">06 · A sua prancha</span>
-        <h2 class="serif">A próxima a sair da fábrica pode ser a sua.</h2>
+        <h2 class="serif">Quer uma?</h2>
         <ol class="steps">
-          <li>Escolha na coleção um modelo que te inspire.</li>
+          <li>Escolha na coleção um modelo que te agrade.</li>
           <li>Passe altura, peso, nível e a onda que você surfa.</li>
-          <li>O César shapeia a sua, à mão, sob medida.</li>
+          <li>O César faz a sua, à mão, nas suas medidas.</li>
         </ol>
-        <a class="cta" href="/#pedido">Fazer meu pedido</a>
+        <div class="cta-row">
+          <a class="cta" href="/#pedido">Fazer meu pedido</a>
+          <a class="cta ghost" href="/oficina-2">Ler a edição nº 02</a>
+        </div>
         <div class="folio"><span>O espaço do shaper</span><span>13</span></div>
       </div></div>
 
@@ -297,6 +305,7 @@ body { background: var(--desk); color: var(--ink); font-family: 'Work Sans', san
       <div class="page back" data-density="hard"><div class="page-in">
         <img src="/images/brand/logo-oval-white.png" alt="Baltazar Customs"/>
         <p style="margin-top:6cqw">Recreio dos Bandeirantes, Rio de Janeiro<br/>Entrega em todo o Brasil e exterior</p>
+        <p><a href="/oficina-2">Próxima edição: Mão na massa</a></p>
         <p><a href="/">baltazarcustomssurfboards.com</a></p>
       </div></div>
 
