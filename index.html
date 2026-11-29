@@ -514,41 +514,67 @@ Hoje ele está no galpão do Recreio, no Rio, fazendo prancha à mão, uma de ca
 
 <!-- O ESPAÇO DO SHAPER: chamada pra revista (/oficina) -->
 <section id="oficina" class="scroll-mt-20 py-24 md:py-40 bg-[#e9e7e2] px-5 md:px-10 overflow-hidden">
-<div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 md:gap-20 items-center">
-<div class="grid grid-cols-2 gap-6 md:gap-8 w-full max-w-[520px] mx-auto">
-<a href="/oficina" class="group relative block aspect-[3/4]" aria-label="Ler a edição nº 01, O espaço do shaper">
-<span class="absolute inset-0 bg-[#f1efea] translate-x-2 translate-y-1.5 rotate-[3deg] shadow-[0_10px_30px_rgba(26,28,28,.10)] transition-transform duration-500"></span>
-<span class="absolute inset-0 bg-[#1a1c1c] overflow-hidden shadow-[0_18px_40px_rgba(26,28,28,.25)] transition-transform duration-500 group-hover:-translate-y-1">
-<img src="/images/oficina/sala-de-shape.jpg" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-85"/>
-<span class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent"></span>
-<img src="/images/brand/logo-oval-white.png" alt="" class="absolute top-[7%] left-[7%] w-[34%]"/>
-<span class="absolute left-[7%] right-[7%] bottom-[7%]">
-<span class="block font-sans uppercase text-[9px] tracking-[0.22em] text-white/90">Edição nº 01</span>
-<span class="block font-serif text-white text-2xl md:text-4xl leading-[0.95] mt-2">O espaço do shaper</span>
-</span>
-</span>
-</a>
-<a href="/oficina-2" class="group relative block aspect-[3/4]" aria-label="Ler a edição nº 02, Mão na massa">
-<span class="absolute inset-0 bg-[#f1efea] translate-x-2 translate-y-1.5 -rotate-[3deg] shadow-[0_10px_30px_rgba(26,28,28,.10)] transition-transform duration-500"></span>
-<span class="absolute inset-0 bg-[#1a1c1c] overflow-hidden shadow-[0_18px_40px_rgba(26,28,28,.25)] transition-transform duration-500 group-hover:-translate-y-1">
-<img src="/images/atelie/cesar-shapeando.jpg" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-85"/>
-<span class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent"></span>
-<img src="/images/brand/logo-oval-white.png" alt="" class="absolute top-[7%] left-[7%] w-[34%]"/>
-<span class="absolute left-[7%] right-[7%] bottom-[7%]">
-<span class="block font-sans uppercase text-[9px] tracking-[0.22em] text-white/90">Edição nº 02</span>
-<span class="block font-serif text-white text-2xl md:text-4xl leading-[0.95] mt-2">Mão na massa</span>
-</span>
-</span>
-</a>
-</div>
-<div>
+<style>
+#oficina .shelf { position: relative; max-width: 760px; margin: 0 auto; padding: 0 4%; }
+#oficina .shelf-row { position: relative; z-index: 2; display: flex; justify-content: center; align-items: flex-end; gap: clamp(28px, 7vw, 72px); }
+#oficina .mag { display: block; width: clamp(140px, 38vw, 250px); text-decoration: none; transform: rotate(var(--lean)); transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.3,.7,.2,1); }
+#oficina .mag-cover { position: relative; display: block; aspect-ratio: 3/4; overflow: hidden; background: #1a1c1c; border-radius: 1px 3px 3px 1px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.25), 10px 14px 24px -6px rgba(26,28,28,.45); transition: box-shadow .45s; }
+#oficina .mag-cover > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+#oficina .mag-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.82), rgba(0,0,0,0) 55%), linear-gradient(105deg, rgba(255,255,255,.18), rgba(255,255,255,0) 35%); }
+#oficina .mag-spine { position: absolute; top: 0; bottom: 0; left: 0; width: 6%; background: linear-gradient(to right, rgba(0,0,0,.45), rgba(255,255,255,.12) 60%, rgba(0,0,0,0)); }
+#oficina .mag-logo { position: absolute; top: 7%; left: 10%; width: 36%; }
+#oficina .mag-txt { position: absolute; left: 10%; right: 8%; bottom: 8%; color: #fff; }
+#oficina .mag-ed { display: block; font: 500 9px/1.4 'Work Sans', sans-serif; letter-spacing: .22em; text-transform: uppercase; opacity: .9; }
+#oficina .mag-title { display: block; font-family: 'Newsreader', serif; font-size: clamp(20px, 5.2vw, 32px); line-height: .98; margin-top: 6px; letter-spacing: -.02em; }
+#oficina .mag-cta { display: block; margin-top: 44px; text-decoration: none; text-align: center; font: 500 10px/1.4 'Work Sans', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #1a1c1c; }
+#oficina .plank { position: relative; z-index: 1; height: 22px; margin: -4px -2% 0; border-radius: 2px;
+  background: linear-gradient(to bottom, #8a5f3c 0, #74502f 30%, #5a3c22 100%);
+  box-shadow: 0 2px 0 #3d2816, 0 22px 30px -10px rgba(26,28,28,.55); }
+#oficina .plank::before { content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: .35;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 1px, transparent 1px 37px), repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 2px, transparent 2px 91px); }
+#oficina .plank::after { content: ''; position: absolute; left: 8%; right: 8%; top: 100%; height: 26px;
+  background: linear-gradient(to right, transparent 0 6%, #4a321d 6% 8%, transparent 8% 92%, #4a321d 92% 94%, transparent 94%); clip-path: polygon(0 0,100% 0,100% 100%,0 100%); }
+#oficina .shelf-ctas { position: relative; display: flex; justify-content: center; gap: clamp(28px, 7vw, 72px); padding: 0 4%; }
+#oficina .mag-sub { display: block; font-family: 'Newsreader', serif; font-size: 19px; letter-spacing: -.01em; text-transform: none; margin-bottom: 6px; }
+#oficina .mag-cta:hover { opacity: .65; }
+#oficina .shelf-ctas .mag-cta { width: clamp(140px, 38vw, 250px); }
+@media (hover: hover) {
+  #oficina .mag:hover { transform: translateY(-14px) rotate(0deg); }
+  #oficina .mag:hover .mag-cover { box-shadow: 0 1px 0 rgba(0,0,0,.25), 14px 30px 40px -8px rgba(26,28,28,.5); }
+}
+#oficina .mag:focus-visible { outline: 2px solid #1a1c1c; outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { #oficina .mag, #oficina .mag-cover { transition: none; } }
+</style>
+<div class="max-w-7xl mx-auto">
+<div class="text-center max-w-2xl mx-auto mb-14 md:mb-20">
 <span class="font-sans uppercase text-[10px] tracking-[0.2em] text-neutral-500 mb-3 md:mb-5 block">A revista do ateliê</span>
-<h2 class="font-serif text-4xl md:text-6xl leading-tight mb-6">Duas visitas ao galpão do César.</h2>
-<p class="font-sans text-sm md:text-base text-neutral-700 leading-relaxed mb-8 max-w-lg">Na primeira, a gente foi só conversar e acabou conhecendo a história dele. Na segunda, voltou pra ver uma prancha sendo feita. Dá pra folhear no computador ou no celular.</p>
-<div class="flex flex-wrap gap-3">
-<a href="/oficina" class="inline-block bg-black text-white px-6 py-4 font-sans uppercase tracking-widest text-[10px] hover:opacity-80 transition-opacity">Ler edição nº 01 &rarr;</a>
-<a href="/oficina-2" class="inline-block border border-black text-black px-6 py-4 font-sans uppercase tracking-widest text-[10px] hover:bg-black hover:text-white transition-colors">Ler edição nº 02 &rarr;</a>
+<h2 class="font-serif text-4xl md:text-6xl leading-tight mb-5">Escolha uma edição.</h2>
+<p class="font-sans text-sm md:text-base text-neutral-700 leading-relaxed">Duas visitas ao galpão do César. Na primeira, a gente foi conversar e conheceu a história dele. Na segunda, voltou pra ver uma prancha sendo feita. Toque na capa pra folhear.</p>
 </div>
+<div class="shelf">
+<div class="shelf-row">
+<a href="/oficina" class="mag" style="--lean:-2.5deg" aria-label="Folhear a edição nº 01, O espaço do shaper">
+<span class="mag-cover">
+<img src="/images/oficina/sala-de-shape.jpg" alt="" loading="lazy"/>
+<span class="mag-shade"></span>
+<img class="mag-logo" src="/images/brand/logo-oval-white.png" alt=""/>
+<span class="mag-txt"><span class="mag-ed">Edição nº 01</span><span class="mag-title">O espaço do shaper</span></span>
+<span class="mag-spine"></span>
+</span>
+</a>
+<a href="/oficina-2" class="mag" style="--lean:2deg" aria-label="Folhear a edição nº 02, Mão na massa">
+<span class="mag-cover">
+<img src="/images/atelie/cesar-shapeando.jpg" alt="" loading="lazy"/>
+<span class="mag-shade"></span>
+<img class="mag-logo" src="/images/brand/logo-oval-white.png" alt=""/>
+<span class="mag-txt"><span class="mag-ed">Edição nº 02</span><span class="mag-title">Mão na massa</span></span>
+<span class="mag-spine"></span>
+</span>
+</a>
+</div>
+<div class="plank" aria-hidden="true"></div>
+<div class="shelf-ctas"><a class="mag-cta" href="/oficina"><span class="mag-sub">A conversa</span>Folhear &rarr;</a><a class="mag-cta" href="/oficina-2"><span class="mag-sub">O trabalho</span>Folhear &rarr;</a></div>
 </div>
 </div>
 </section>
