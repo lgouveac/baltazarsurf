@@ -1,0 +1,390 @@
+#!/usr/bin/env python3
+"""Gera as edições da revista "O espaço do shaper" (/oficina e /oficina-2).
+
+O cabeçalho (metas) e o script de virar página são lidos do próprio HTML
+atual; o CSS e as páginas saem daqui. Rodar da raiz do repositório:
+    python3 scripts/revista.py
+"""
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+CSS = r"""
+:root { --bg: #0d0e0e; --fg: #f3f1ec; --body: #dcd9d2; --mute: #a29f99; --paper: #f1ede4; --desk: #000; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+.serif { font-family: 'Newsreader', serif; font-optical-sizing: auto; letter-spacing: -0.02em; }
+.label { font-size: 10px; text-transform: uppercase; letter-spacing: .22em; }
+
+/* revista em tela cheia */
+.stage { position: fixed; inset: 0; touch-action: none; -webkit-user-select: none; user-select: none; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.book-wrap, .book { width: 100%; height: 100%; }
+.stf__parent { transition: transform .7s cubic-bezier(.3,.7,.2,1); }
+.closed-front .stf__parent { transform: translateX(-25%); }
+.closed-back .stf__parent { transform: translateX(25%); }
+
+.curl { position: fixed; right: env(safe-area-inset-right, 0px); bottom: env(safe-area-inset-bottom, 0px); width: 54px; height: 54px; z-index: 4; pointer-events: none;
+  background: linear-gradient(135deg, transparent 50%, rgba(255,255,255,.25) 50%, #d9d5cc 58%, #8f8b84 100%);
+  box-shadow: -3px -3px 10px rgba(0,0,0,.4); transform-origin: 100% 100%; animation: curl 2.4s ease-in-out infinite; transition: opacity .4s; }
+@keyframes curl { 0%, 100% { transform: scale(.75); } 50% { transform: scale(1.15); } }
+.curl.off { opacity: 0; }
+.swipe { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: opacity .6s; }
+.swipe svg { width: 46px; height: 46px; animation: hand 1.8s ease-in-out infinite; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
+.swipe span { color: #fff; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.9); }
+@keyframes hand { 0% { transform: translateX(34px); opacity: 0; } 20% { opacity: 1; } 70% { transform: translateX(-34px); opacity: 1; } 100% { transform: translateX(-34px); opacity: 0; } }
+.swipe.off { opacity: 0; }
+.edge { position: fixed; top: 50%; transform: translateY(-50%); z-index: 4; pointer-events: none; display: none; width: 18px; height: 52px; align-items: center; justify-content: center;
+  color: #fff; background: rgba(255,255,255,.18); font-size: 17px; line-height: 1; transition: opacity .3s; }
+.edge.prev { left: env(safe-area-inset-left, 0px); }
+.edge.next { right: env(safe-area-inset-right, 0px); }
+.toque .edge { display: flex; }
+.edge.off { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .curl, .swipe svg { animation: none; } .stf__parent { transition: none; } }
+
+/* páginas pretas; 1u = 1% da largura, encolhe se a página for mais baixa que 3:4 */
+.page { background: var(--bg); color: var(--fg); overflow: hidden; container-type: size; }
+.page * { --u: min(1cqw, 0.75cqh); }
+.page::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.7)); }
+.page.even-shadow::after, .page.odd-shadow::after { content: ''; position: absolute; top: 0; bottom: 0; width: 10%; pointer-events: none; z-index: 8; }
+.page.even-shadow::after { right: 0; background: linear-gradient(to left, rgba(0,0,0,.55), transparent); }
+.page.odd-shadow::after { left: 0; background: linear-gradient(to right, rgba(0,0,0,.55), transparent); }
+
+.page-in { position: absolute; inset: 0; z-index: 2; padding: calc(10 * var(--u)) calc(8 * var(--u)) calc(12 * var(--u)); display: flex; flex-direction: column; }
+.page .folio { position: absolute; z-index: 6; bottom: calc(4.5 * var(--u)); left: calc(8 * var(--u)); right: calc(8 * var(--u)); display: flex; justify-content: space-between; font-size: max(9px, calc(2.2 * var(--u))); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.page .eyebrow { font-size: max(10px, calc(2.4 * var(--u))); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
+.page h1 { font-size: calc(13 * var(--u)); line-height: .95; font-weight: 400; }
+.page h2 { font-size: calc(9.6 * var(--u)); line-height: 1; font-weight: 400; margin-top: calc(3 * var(--u)); color: var(--fg); }
+.page p { font-size: calc(3.5 * var(--u)); line-height: 1.55; color: var(--body); margin-top: calc(3.5 * var(--u)); text-wrap: pretty; }
+.page p.lede { font-family: 'Newsreader', serif; font-size: calc(5.2 * var(--u)); line-height: 1.3; color: var(--fg); }
+.dropcap::first-letter { font-family: 'Newsreader', serif; float: left; font-size: calc(15 * var(--u)); line-height: .8; padding: calc(1.2 * var(--u)) calc(2 * var(--u)) 0 0; color: var(--fg); }
+
+/* desenhos da marca espalhados (os pretos são invertidos pra branco) */
+.stamp { position: absolute; z-index: var(--z, 1); left: var(--x, auto); right: var(--rx, auto); top: var(--y, auto); bottom: var(--by, auto);
+  width: calc(var(--w) * var(--u)); height: auto; transform: rotate(var(--r, 0deg)); opacity: var(--o, 1); pointer-events: none; }
+.stamp.inv { filter: invert(1); }
+
+/* colagem: fotos impressas, com borda de papel, fita e leve rotação */
+.collage { position: absolute; z-index: 2; inset: calc(7 * var(--u)) calc(6 * var(--u)) calc(11 * var(--u)); display: flex; flex-direction: column; gap: calc(4 * var(--u)); }
+.area { position: relative; flex: 1 1 0; min-height: 0; }
+.ph { position: absolute; z-index: var(--z, 1); left: var(--x, auto); right: var(--rx, auto); top: var(--y, auto); bottom: var(--by, auto);
+  width: calc(var(--w) * var(--u) * var(--k, 1)); transform: rotate(var(--r, 0deg)); background: var(--paper); padding: calc(1.2 * var(--u)) calc(1.2 * var(--u)) calc(var(--pb, 1.2) * var(--u));
+  box-shadow: 0 calc(1.2 * var(--u)) calc(3.5 * var(--u)) rgba(0,0,0,.75); }
+.ph img { display: block; width: 100%; aspect-ratio: var(--a, 3/4); object-fit: cover; contain: size; }
+.ph.bw img { filter: grayscale(1) contrast(1.08); }
+.ph.tape::before { content: ''; position: absolute; z-index: 2; top: calc(-2.2 * var(--u)); left: 50%; width: calc(15 * var(--u)); height: calc(4.4 * var(--u));
+  transform: translateX(-50%) rotate(calc(var(--r, 0deg) * -1.4 + 2deg)); background: rgba(232,224,200,.62); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.ctext { position: relative; z-index: 5; flex: none; background: var(--bg); padding-top: calc(2 * var(--u)); margin-top: calc(-2 * var(--u)); }
+.ctext .eyebrow { display: block; }
+.page .ctext p { margin-top: calc(1.6 * var(--u)); font-size: max(14px, calc(3.4 * var(--u))); line-height: 1.45; color: var(--body); }
+.page .ctext p.big { font-family: 'Newsreader', serif; font-size: max(17px, calc(4.6 * var(--u))); line-height: 1.25; color: var(--fg); }
+
+/* foto grande com legenda numa faixa preta embaixo (texto nunca em cima da foto) */
+.full { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; }
+.full .shot { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; }
+.full .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.full .shot.bw img { filter: grayscale(1) contrast(1.08); }
+.full .band { flex: none; position: relative; padding: calc(4.5 * var(--u)) calc(8 * var(--u)) calc(11 * var(--u)); background: var(--bg); }
+.page .full .band p { margin: 0; font-size: max(14px, calc(3.4 * var(--u))); line-height: 1.45; color: var(--body); }
+.page .full .band p b { color: var(--fg); font-weight: 500; }
+
+/* capa e contracapa */
+.cover .shot img { opacity: .82; }
+.cover .shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.15) 70%, rgba(0,0,0,.55) 100%); }
+.cover .mast { position: absolute; z-index: 3; top: calc(7 * var(--u)); left: calc(7 * var(--u)); right: calc(7 * var(--u)); display: flex; justify-content: space-between; align-items: flex-start; }
+.cover .mast img { width: calc(30 * var(--u)); height: auto; }
+.cover .mast .label { font-size: max(9px, calc(2.3 * var(--u))); text-align: right; line-height: 1.7; color: rgba(255,255,255,.92); }
+.cover .head { position: absolute; z-index: 3; left: calc(7 * var(--u)); right: calc(7 * var(--u)); bottom: calc(9 * var(--u)); }
+.cover .head .label { font-size: max(9px, calc(2.5 * var(--u))); color: rgba(255,255,255,.85); }
+.cover .head h1 { font-size: calc(15 * var(--u)); color: #fff; margin-top: calc(2 * var(--u)); }
+.cover .head p { color: rgba(255,255,255,.92); font-family: 'Newsreader', serif; font-size: calc(4.6 * var(--u)); line-height: 1.3; max-width: 85%; }
+.back .page-in { align-items: center; justify-content: center; text-align: center; }
+.back .page-in > img { width: calc(52 * var(--u)); height: auto; }
+.back .page-in > img.back-tiger { width: calc(30 * var(--u)); margin-top: calc(10 * var(--u)); opacity: .9; }
+.back p { color: var(--body); font-size: max(13px, calc(3 * var(--u))); }
+.back a { color: var(--fg); }
+
+.toc { list-style: none; margin-top: calc(6 * var(--u)); }
+.toc li { display: flex; gap: calc(4 * var(--u)); align-items: baseline; padding: calc(2.6 * var(--u)) 0; border-top: 1px solid rgba(255,255,255,.16); cursor: pointer; }
+.toc li span:first-child { font-size: calc(2.6 * var(--u)); color: var(--mute); letter-spacing: .15em; width: calc(7 * var(--u)); }
+.toc li span:last-child { font-family: 'Newsreader', serif; font-size: calc(5.4 * var(--u)); }
+
+.tools { margin-top: calc(5 * var(--u)); display: grid; gap: calc(4 * var(--u)); }
+.tools div { display: grid; grid-template-columns: calc(22 * var(--u)) 1fr; gap: calc(3 * var(--u)); align-items: baseline; }
+.tools b { font-family: 'Newsreader', serif; font-weight: 400; font-size: calc(6 * var(--u)); color: var(--fg); }
+.tools span { font-size: calc(3.4 * var(--u)); line-height: 1.5; color: var(--body); }
+
+.quote { justify-content: center; }
+.quote blockquote { font-family: 'Newsreader', serif; font-size: calc(8.4 * var(--u)); line-height: 1.12; color: var(--fg); }
+.quote cite { margin-top: calc(6 * var(--u)); font-style: normal; font-size: max(10px, calc(2.6 * var(--u))); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+
+.steps { margin-top: calc(5 * var(--u)); counter-reset: s; list-style: none; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: calc(9 * var(--u)) 1fr; padding: calc(3 * var(--u)) 0; border-top: 1px solid rgba(255,255,255,.16); font-size: calc(3.4 * var(--u)); line-height: 1.45; color: var(--body); }
+.steps li::before { content: '0' counter(s); font-family: 'Newsreader', serif; font-size: calc(5 * var(--u)); line-height: 1; color: var(--fg); }
+.cta-row { margin-top: auto; display: flex; flex-wrap: wrap; gap: calc(3 * var(--u)); position: relative; z-index: 3; }
+.cta { display: inline-block; background: var(--fg); color: var(--bg); text-decoration: none; padding: calc(3.6 * var(--u)) calc(6 * var(--u)); font-size: max(10px, calc(2.6 * var(--u))); letter-spacing: .24em; text-transform: uppercase; }
+.cta.ghost { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+
+/* página alta (celular em pé) */
+@container (max-aspect-ratio: 7/10) {
+  .page * { --u: min(1.2cqw, 0.75cqh); }
+  .page-in { justify-content: safe center; padding-left: calc(8.5 * var(--u)); padding-right: calc(8.5 * var(--u)); }
+  .page p { font-size: max(15px, calc(3.6 * var(--u))); }
+  .page p.lede { font-size: max(18px, calc(5.2 * var(--u))); }
+  .tools span, .steps li { font-size: max(14px, calc(3.4 * var(--u))); }
+  .toc li span:last-child { font-size: max(19px, calc(5.4 * var(--u))); }
+  .tools { gap: calc(3.4 * var(--u)); margin-top: calc(4 * var(--u)); }
+  .page .tools b { font-size: calc(5.2 * var(--u)); }
+  .page .tools span { font-size: max(13.5px, calc(3.3 * var(--u))); line-height: 1.4; }
+  .tools div { grid-template-columns: 1fr; gap: calc(1 * var(--u)); }
+}
+/* celular bem alto: fotos da colagem maiores pra ocupar a página */
+@container (max-aspect-ratio: 11/20) { .page * { --k: 1.22; } }
+/* celular baixo: os desenhos grandes saem das páginas de texto pra não cobrir o texto */
+@container (max-aspect-ratio: 7/10) and (max-height: 760px) { .stamp.tx { display: none; } }
+"""
+
+B = '/images/brand/'
+
+
+def stamp(src, w, x=None, rx=None, y=None, by=None, r=0, o=1, inv=False, z=1):
+    st = [f'--w:{w}', f'--r:{r}deg', f'--o:{o}', f'--z:{z}']
+    for k, v in (('--x', x), ('--rx', rx), ('--y', y), ('--by', by)):
+        if v is not None:
+            st.append(f'{k}:{v}')
+    cls = 'stamp inv' if inv else 'stamp'
+    return f'<img class="{cls}" src="{B}{src}" alt="" style="{";".join(st)}"/>'
+
+
+def ph(src, alt, w, x=None, rx=None, y=None, by=None, r=0, a='3/4', bw=False, tape=False, z=1, pb=1.2):
+    st = [f'--w:{w}', f'--r:{r}deg', f'--a:{a}', f'--z:{z}', f'--pb:{pb}']
+    for k, v in (('--x', x), ('--rx', rx), ('--y', y), ('--by', by)):
+        if v is not None:
+            st.append(f'{k}:{v}')
+    cls = 'ph' + (' bw' if bw else '') + (' tape' if tape else '')
+    return f'<figure class="{cls}" style="{";".join(st)}"><img src="{src}" alt="{alt}" loading="lazy"/></figure>'
+
+
+def side(i):
+    return 'even-shadow' if i % 2 == 0 else 'odd-shadow'
+
+
+def folio(i, left):
+    return f'<div class="folio"><span>{left}</span><span>{i:02d}</span></div>'
+
+
+def cover(img, alt, ed, kicker, title, sub):
+    return f'''<div class="page cover" data-density="hard">
+  <div class="full"><div class="shot"><img src="{img}" alt="{alt}"/></div></div>
+  <div class="mast"><img src="{B}logo-oval-white.png" alt="Baltazar Customs"/><span class="label">{ed}<br/>Recreio · Rio de Janeiro</span></div>
+  <div class="head"><span class="label">{kicker}</span><h1 class="serif">{title}</h1><p>{sub}</p></div>
+</div>'''
+
+
+def text_page(i, left, inner, deco=''):
+    deco = deco.replace('class="stamp', 'class="stamp tx')
+    return f'<div class="page {side(i)}">{deco}<div class="page-in">\n{inner}\n</div>{folio(i, left)}</div>'
+
+
+def collage_page(i, left, photos, eyebrow, text, big=False, deco=''):
+    eb = f'<span class="eyebrow">{eyebrow}</span>' if eyebrow else ''
+    cls = ' class="big"' if big else ''
+    return f'''<div class="page {side(i)}">{deco}
+  <div class="collage"><div class="area">
+    {chr(10).join("    " + p for p in photos).strip()}
+  </div><div class="ctext">{eb}<p{cls}>{text}</p></div></div>
+  {folio(i, left)}
+</div>'''
+
+
+def full_page(i, left, img, alt, caption, bw=False):
+    return f'''<div class="page {side(i)}">
+  <div class="full"><div class="shot{" bw" if bw else ""}"><img src="{img}" alt="{alt}" loading="lazy"/></div>
+  <div class="band"><p>{caption}</p></div></div>
+  {folio(i, left)}
+</div>'''
+
+
+def back(links):
+    ls = ''.join(f'<p><a href="{h}">{t}</a></p>' for h, t in links)
+    return f'''<div class="page back" data-density="hard"><div class="page-in">
+  <img src="{B}logo-oval-white.png" alt="Baltazar Customs"/>
+  <p style="margin-top:6cqw">Recreio dos Bandeirantes, Rio de Janeiro<br/>Entrega em todo o Brasil e exterior</p>
+  {ls}
+  <img class="back-tiger" src="{B}tiger-white.png" alt=""/>
+</div></div>'''
+
+
+def steps_page(i, left, eyebrow, title, other_href, other_label):
+    inner = f'''<span class="eyebrow">{eyebrow}</span>
+<h2 class="serif">{title}</h2>
+<ol class="steps">
+  <li>Escolha na coleção um modelo que te agrade.</li>
+  <li>Passe altura, peso, nível e a onda que você surfa.</li>
+  <li>O César shapeia a sua à mão, nas suas medidas, do bloco à laminação.</li>
+</ol>
+<div class="cta-row"><a class="cta" href="/#pedido">Fazer meu pedido</a><a class="cta ghost" href="{other_href}">{other_label}</a></div>'''
+    return text_page(i, left, inner)
+
+
+O = '/images/oficina/'
+A = '/images/atelie/'
+L1, L2 = 'O espaço do shaper', 'Baltazar Customs'
+
+
+def edicao1():
+    p = []
+    p.append(cover(O + 'sala-de-shape.jpg', 'A sala de shape do ateliê, com cavaletes e paredes verdes',
+                   'Edição nº 01', 'A revista do ateliê', 'O espaço do shaper',
+                   'Na primeira visita, a gente trocou ideia com o César.'))
+    p.append(text_page(2, L2, '''<span class="eyebrow">Nesta edição</span>
+<h2 class="serif">Primeira visita, troca de ideia na sala de shape.</h2>
+<ul class="toc">
+  <li data-go="2"><span>01</span><span>A visita</span></li>
+  <li data-go="3"><span>02</span><span>A sala</span></li>
+  <li data-go="4"><span>03</span><span>A bancada</span></li>
+  <li data-go="8"><span>04</span><span>Quem é o César</span></li>
+  <li data-go="10"><span>05</span><span>Na água</span></li>
+  <li data-go="12"><span>06</span><span>A sua prancha</span></li>
+</ul>''', stamp('surfer-white.png', 40, rx='5%', by='9%', r=-4, o=.9)))
+    p.append(text_page(3, L1, '''<span class="eyebrow">01 · A visita</span>
+<h2 class="serif">Era pra ser rápido.</h2>
+<p class="lede">A ideia era passar na sala de shape do César, no Recreio, ver umas pranchas e ir embora.</p>
+<p class="dropcap">Não foi bem assim. O César abriu a porta da sala de shape e foi mostrando onde uma prancha começa. Um cavalete, lâmpadas na altura do bloco e as mãos dele. A troca de ideia foi andando sozinha. Essa edição é o que a gente viu e ouviu por lá.</p>''',
+                       stamp('motif-kanji.png', 70, rx='-8%', by='4%', r=0, o=.08, inv=True)))
+    p.append(collage_page(4, L2, [
+        ph(O + 'cavaletes.jpg', 'Bloco de espuma nos cavaletes da sala de shape', 52, x='0', y='0', r=-3, tape=True),
+        ph(O + 'bloco-no-cavalete.jpg', 'Bloco no cavalete, com pranchas na parede', 38, rx='0', y='30%', r=4, z=2),
+        stamp('motif-logo.png', 24, x='2%', by='0', r=-8, inv=True, z=3),
+    ], '02 · A sala', 'As lâmpadas ficam baixas, na altura do bloco. É pela sombra que o César enxerga cada curva da prancha.'))
+    p.append(text_page(5, L1, '''<span class="eyebrow">03 · A bancada</span>
+<h2 class="serif">As ferramentas.</h2>
+<div class="tools">
+  <div><b>Moldes</b><span>O desenho começa aqui. O molde vai em cima do bloco e o contorno é riscado a lápis.</span></div>
+  <div><b>Plaina</b><span>Tira a espuma em passadas finas, uma de cada vez, até o formato aparecer.</span></div>
+  <div><b>Régua</b><span>Confere comprimento, largura e espessura durante o trabalho todo, não só no fim.</span></div>
+  <div><b>Lixa</b><span>Acerta as bordas na mão. É o tato que diz quando está bom.</span></div>
+  <div><b>Resina</b><span>Vem na laminação, fecha a prancha e deixa ela pronta pra água.</span></div>
+</div>'''))
+    p.append(collage_page(6, L2, [
+        ph(O + 'moldes.jpg', 'Moldes de outline sobre a bancada', 38, x='0', y='0', r=-4, tape=True),
+        ph(O + 'regua.jpg', 'Régua de acrílico com as medidas', 34, rx='2%', y='4%', r=3, z=2),
+        ph(O + 'lixas.jpg', 'Pilha de lixas e blocos de lixar', 35, x='5%', y='47%', r=3, z=3),
+        ph(O + 'moldes-detalhe.jpg', 'Moldes de madeira e acrílico pendurados', 36, rx='0', y='52%', r=-3, z=2, tape=True),
+    ], '', 'Moldes, régua e lixas gastas de tanto uso.', big=True))
+    p.append(collage_page(7, L1, [
+        ph(O + 'outline-parede-2.jpg', 'Outline de prancha desenhado a lápis na parede', 58, x='0', y='0', r=-2, a='4/3', tape=True),
+        ph(O + 'parede-desenhos.jpg', 'Rabiscos a lápis na parede do ateliê', 28, rx='0', y='14%', r=5, z=3),
+        ph(O + 'outline-parede-1.jpg', 'Rabiscos e outlines a lápis na parede do ateliê', 54, x='6%', y='54%', r=2, a='4/3', z=2),
+    ], '', 'Na parede, outlines desenhados a lápis. Uns viraram molde e prancha, outros ficaram só no traço.', big=True))
+    p.append(collage_page(8, L2, [
+        ph('/images/baltazar/baltz-001.jpeg', 'Prancha Baltazar no muro de concreto', 36, x='0', y='0', r=-3, a='1/1', bw=True),
+        ph('/images/baltazar/baltz-004.jpeg', 'Prancha com arte azul no muro de concreto', 38, rx='0', y='3%', r=4, a='1/1', z=2, tape=True),
+        ph('/images/IMG_6883.jpeg', 'Prancha verde-petróleo no muro de concreto', 38, x='3%', y='44%', r=2, a='1/1', z=3),
+        ph('/images/baltazar/baltz-009.jpeg', 'Prancha preta no muro de concreto', 30, rx='3%', y='48%', r=-4, z=2),
+    ], '', 'Algumas que já saíram daqui, feitas uma de cada vez.', big=True))
+    p.append(text_page(9, L1, '''<span class="eyebrow">04 · Quem é o César</span>
+<h2 class="serif">Trocando ideia, a gente foi descobrindo.</h2>
+<p>O César foi surfista profissional. Correu vários campeonatos e competiu em Pipeline, no Havaí.</p>
+<p>Depois veio a fase da cozinha, que a gente não esperava. Ele foi chef em Nova York e em Bali, num restaurante de sushi.</p>
+<p>Vendo ele shapear, dá pra entender a ligação. Na cozinha e na sala de shape, quem resolve é a mão, a paciência e o olho pro detalhe. E quem já surfou Pipeline sabe bem o que uma prancha precisa aguentar.</p>''',
+                       stamp('motif-kanji.png', 34, rx='6%', y='5%', o=.14, inv=True)))
+    p.append(collage_page(10, L2, [
+        ph(O + 'arte-no-bloco.jpg', 'Arte sendo posicionada no bloco antes da laminação', 50, x='0', y='0', r=-2, tape=True),
+        ph(O + 'arte-detalhe.jpg', 'Arte em preto e branco aplicada no bloco', 32, rx='0', y='6%', r=5, z=2),
+        ph(O + 'arte-cruz.jpg', 'Detalhe da cruz Baltazar Customs na laminação colorida', 30, rx='6%', y='50%', r=-4, z=3),
+    ], '', 'A arte vai no bloco antes da laminação, escolhida junto com quem encomendou a prancha.', big=True))
+    p.append(full_page(11, L1, '/images/IMG_6888.jpeg', 'César Baltazar surfando na Indonésia',
+                       '<b>05 · Na água.</b> O César numa onda na Indonésia, com uma prancha que ele mesmo fez.', bw=True))
+    p.append(text_page(12, L2, '''<div class="quote" style="display:flex;flex-direction:column;flex:1">
+<blockquote>“Uma prancha deve ser tanto uma obra de arte na parede quanto uma ferramenta na água.”</blockquote>
+<cite>César Baltazar</cite>
+</div>''', stamp('tiger-white.png', 54, rx='4%', by='8%', r=-3, o=.95)))
+    p.append(steps_page(13, L1, '06 · A sua prancha', 'Uma prancha feita pra você.', '/oficina-2', 'Ler a edição nº 02'))
+    p.append(back([('/oficina-2', 'Próxima edição: Mão na massa'), ('/', 'baltazarcustomssurfboards.com')]))
+    return p
+
+
+M1, M2 = 'Mão na massa', 'Baltazar Customs'
+
+
+def edicao2():
+    p = []
+    p.append(cover(A + 'cesar-shapeando.jpg', 'César Baltazar shapeando um bloco na sala de shape',
+                   'Edição nº 02', 'O espaço do shaper', 'Mão na massa',
+                   'Na segunda visita, a gente voltou pra ver o César trabalhando.'))
+    p.append(text_page(2, M2, '''<span class="eyebrow">Nesta edição</span>
+<h2 class="serif">Segunda visita, mão na massa.</h2>
+<ul class="toc">
+  <li data-go="2"><span>01</span><span>O bloco</span></li>
+  <li data-go="5"><span>02</span><span>Plaina e lixa</span></li>
+  <li data-go="6"><span>03</span><span>A bancada</span></li>
+  <li data-go="8"><span>04</span><span>A arte</span></li>
+  <li data-go="10"><span>05</span><span>Prontas</span></li>
+</ul>''', stamp('surfer-white.png', 40, rx='5%', by='9%', r=-4, o=.9)))
+    p.append(text_page(3, M1, '''<span class="eyebrow">01 · O bloco</span>
+<h2 class="serif">Na primeira visita, a gente trocou ideia. Na segunda, foi mão na massa.</h2>
+<p class="lede">O César pôs o bloco no cavalete e começou.</p>
+<p class="dropcap">Quase não falou. De vez em quando parava, olhava a prancha de lado contra a luz, passava a mão na borda e voltava. Feita à mão, a prancha vai aparecendo devagar, e parte do trabalho é só olhar. A gente ficou num canto, tentando não atrapalhar.</p>''',
+                       stamp('motif-kanji.png', 70, rx='-8%', by='4%', o=.08, inv=True)))
+    p.append(collage_page(4, M2, [
+        ph(A + 'cesar-lixando.jpg', 'César Baltazar de máscara lixando a borda de um bloco', 54, x='0', y='0', r=-3, tape=True),
+        ph(A + 'braco-no-bloco.jpg', 'Braço do César sobre o bloco, em preto e branco', 36, rx='0', y='34%', r=4, z=2, bw=True),
+    ], '', 'Máscara no rosto e lixa na mão. O pó de espuma vai parar em tudo.', big=True))
+    p.append(full_page(5, M1, A + 'mao-na-borda.jpg', 'Mão do César conferindo a borda da prancha enquanto lixa',
+                       'Uma mão lixa, a outra confere. A borda é acertada no tato.'))
+    p.append(text_page(6, M2, '''<span class="eyebrow">02 · Plaina e lixa</span>
+<h2 class="serif">Primeiro tira, depois acerta.</h2>
+<p>A plaina faz o trabalho pesado. Vai tirando espuma em passadas finas até o formato aparecer. Uma passada a mais e a prancha fica fina demais, por isso ele mede e confere o tempo todo.</p>
+<p>Depois vem a lixa, e aí é no olho e no tato. O César passa os dedos pela borda, sente onde ainda sobra e lixa mais um pouco. Repete até a curva ficar do jeito que ele quer. É nesse vai e volta que a prancha ganha o jeito dela.</p>''',
+                       stamp('motif-logo.png', 30, rx='7%', by='9%', r=-6, o=.35, inv=True)))
+    p.append(collage_page(7, M1, [
+        ph(A + 'bancada-ferramentas.jpg', 'Plainas de mão, régua e ferramentas na bancada', 38, x='0', y='0', r=-4, tape=True),
+        ph(A + 'regua-shapers.jpg', 'Régua de acrílico na bancada', 34, rx='2%', y='4%', r=3, z=2),
+        ph(A + 'blocos-de-lixa.jpg', 'Blocos de lixa empilhados', 35, x='5%', y='47%', r=3, z=3),
+        ph(A + 'molde-bancada.jpg', 'Molde de madeira sobre a bancada', 36, rx='0', y='52%', r=-3, z=2, tape=True),
+    ], '03 · A bancada', 'Plainas de mão, a régua, os blocos de lixa e um molde esperando a vez. Tudo com marca de uso.'))
+    p.append(collage_page(8, M2, [
+        ph(A + 'moldes-parede.jpg', 'Moldes de outline encostados na parede', 46, x='0', y='0', r=-3, tape=True),
+        ph(A + 'parede-rabiscos.jpg', 'Medidas anotadas a lápis na parede', 40, rx='0', y='28%', r=4, z=2),
+        stamp('motif-surfer.png', 26, x='4%', by='0', r=-6, inv=True, z=3),
+    ], '', 'Os moldes ficam encostados na parede. Do lado, medidas anotadas a lápis pra próxima prancha.', big=True))
+    p.append(text_page(9, M1, '''<span class="eyebrow">04 · A arte</span>
+<h2 class="serif">Por último, a cara da prancha.</h2>
+<p>A arte entra antes da laminação, aplicada no bloco à mão. Pode ser um desenho escolhido pelo cliente, o tigre da marca ou o Carbon Trash.</p>
+<p>O Carbon Trash usa retalhos de carbono que iam pro lixo. Eles são espalhados à mão na resina, e como cada retalho cai de um jeito, não sai uma igual à outra.</p>''',
+                       stamp('tiger-white.png', 46, rx='5%', by='9%', r=-3, o=.9)))
+    p.append(collage_page(10, M2, [
+        ph(A + 'arte-tigre.jpg', 'Arte do tigre Baltazar Customs na prancha', 46, x='0', y='0', r=-3, tape=True),
+        ph(A + 'cesar-arte-prancha.jpg', 'César ajeitando uma prancha com arte de traço preto na parede', 34, rx='0', y='22%', r=4, a='9/16', z=2),
+    ], '', 'O tigre da marca e o César ajeitando uma prancha com arte em traço preto.', big=True))
+    p.append(collage_page(11, M1, [
+        ph(A + 'pranchas-prontas.jpg', 'Três pranchas Baltazar prontas na parede verde', 40, x='0', y='0', r=-3, tape=True),
+        ph(A + 'rack-pranchas.jpg', 'Rack de pranchas no ateliê', 32, rx='0', y='3%', r=4, a='9/16', z=2, bw=True),
+        ph(A + 'prancha-parede.jpg', 'Prancha encostada no canto da sala de shape', 26, x='8%', y='52%', r=4, a='9/16', z=3),
+        ph(A + 'sala-de-shape.jpg', 'O César na sala de shape, com pranchas na parede', 34, rx='4%', y='56%', r=-3, z=2),
+    ], '05 · Prontas', 'Ou quase. Cada uma passou pelas mãos do César, do bloco até aqui.'))
+    p.append(full_page(12, M2, A + 'cesar-bracos.jpg', 'César Baltazar na sala de shape, de braços pra cima',
+                       'O César na sala de shape, com o bloco na frente e as pranchas na parede.', bw=True))
+    p.append(steps_page(13, M1, 'A sua prancha', 'A próxima pode ser a sua.', '/oficina', 'Ler a edição nº 01'))
+    p.append(back([('/oficina', 'Edição anterior: O espaço do shaper'), ('/', 'baltazarcustomssurfboards.com')]))
+    return p
+
+
+def build(path, pages):
+    f = ROOT / path
+    s = f.read_text()
+    head = s[:s.index('<style>')]
+    tail = s[s.index('<div id="curl"'):]
+    head = head.replace('<meta name="theme-color" content="#e9e7e2"/>', '<meta name="theme-color" content="#000000"/>')
+    body = '\n\n'.join(pages)
+    html = (head + '<style>' + CSS + '</style>\n</head>\n<body>\n\n<main class="stage">\n  <div class="book-wrap">\n    <div id="book" class="book">\n\n'
+            + body + '\n\n    </div>\n  </div>\n</main>\n\n' + tail)
+    f.write_text(html)
+
+
+build('oficina.html', edicao1())
+build('oficina-2.html', edicao2())
+print('ok')
