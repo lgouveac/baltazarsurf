@@ -56,8 +56,8 @@ Depois de logado (owner ou shaper), o painel tem três abas:
 
 - **Pranchas** — adicionar/editar/excluir prancha, trocar imagem, categoria, quilhas, linha (Carbon Trash), ativar/desativar.
 - **Categorias** — criar, renomear, reordenar (setas), ativar/desativar e excluir categorias. Reflete nos filtros do site.
-- **Textos** — editar os textos do site (hero, coleção, Carbon Trash, Como Funciona, Sobre o Shaper, nova geração, **FAQ** e frase de fechamento) em **PT / EN / ES**. Campo vazio = usa o texto padrão do site.
-- **Imagens** — trocar as fotos de cada seção: hero (5), destaque Carbon Trash (1), foto do César (1), grade "Na Água" (8) e "a nova geração" (2). Sem envio, usa a imagem padrão.
+- **Textos** — editar os textos do site (hero, coleção, Carbon Trash, Como Funciona, Sobre o Shaper, **FAQ** e frase de fechamento) em **PT / EN / ES**. Campo vazio = usa o texto padrão do site.
+- **Imagens** — trocar as fotos de cada seção: hero (5), destaque Carbon Trash (1), foto do César (1), grade "Na Água" (8). Sem envio, usa a imagem padrão.
 - **Blog** — criar/editar/excluir artigos (título, slug, resumo, imagem de capa, conteúdo em Markdown, minutos de leitura, idioma, publicado sim/não). Artigos publicados aparecem em `/blog/` e abrem em `/blog/post?slug=...` — sem precisar de deploy.
 
 As mudanças aparecem no site ao recarregar a página.
