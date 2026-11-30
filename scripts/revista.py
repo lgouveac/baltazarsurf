@@ -321,18 +321,18 @@ def edicao1():
         ph(O + 'regua.jpg', 'Régua de acrílico com as medidas', 34, rx='2%', y='4%', r=3, z=2),
         ph(O + 'lixas.jpg', 'Pilha de lixas e blocos de lixar', 35, x='5%', y='47%', r=3, z=3),
         ph(O + 'moldes-detalhe.jpg', 'Moldes de madeira e acrílico pendurados', 36, rx='0', y='52%', r=-3, z=2, tape=True),
-    ], '', 'Moldes, régua e lixa gasta de tanto uso. Nada aqui saiu de catálogo.', big=True))
+    ], '', 'Se tá gasto, é porque funciona.', big=True))
     p.append(grid_page(7, L1, [
         (O + 'outline-parede-2.jpg', 'Outline de prancha desenhado a lápis na parede', 'wide'),
         (O + 'parede-desenhos.jpg', 'Rabiscos a lápis na parede do ateliê', ''),
         (O + 'outline-parede-1.jpg', 'Rabiscos e outlines a lápis na parede do ateliê', ''),
-    ], 2, 'Outline a lápis direto na parede. Uns viraram prancha, outros ficaram só na vontade.'))
+    ], 2, 'A parede é o caderno de rascunho. Uns viraram prancha, outros ficaram na vontade.'))
     p.append(grid_page(8, L2, [
         ('/images/baltazar/baltz-001.jpeg', 'Prancha Baltazar no muro de concreto', 'bw'),
         ('/images/baltazar/baltz-004.jpeg', 'Prancha com arte azul no muro de concreto', 'bw'),
         ('/images/IMG_6883.jpeg', 'Prancha verde-petróleo no muro de concreto', 'bw'),
         ('/images/baltazar/baltz-009.jpeg', 'Prancha preta no muro de concreto', 'bw'),
-    ], 2, 'Algumas que já saíram daqui. Uma de cada vez, nenhuma repetida.'))
+    ], 2, 'Algumas que já foram pra água. Nenhuma tem gêmea.'))
     p.append(text_page(9, L1, '''<span class="eyebrow">04 · Quem é o César</span>
 <h2 class="serif">Aí veio a trajetória.</h2>
 <div class="cols"><p>O César foi surfista profissional. Rodou campeonato e competiu em Pipeline, no Havaí. É, aquela Pipeline.</p>
@@ -344,7 +344,7 @@ def edicao1():
                           'A arte vai no bloco antes da laminação, escolhida junto com quem encomendou. Depois que a resina fecha, não tem volta.',
                           inset=(O + 'arte-cruz.jpg', 'Detalhe da cruz Baltazar Customs na laminação colorida', 28, '3/4', -4)))
     p.append(bleed_page(11, '/images/surf/g/surf-6888.jpg', 'César Baltazar surfando na Indonésia',
-                        '<b>05 · Na água.</b> O César numa bomba na Indonésia, em cima de uma prancha que ele mesmo fez.', bw=True, right=True))
+                        '<b>05 · Na água.</b> Indonésia. A prancha? Ele mesmo fez.', bw=True, right=True))
     p.append(text_page(12, L2, '''<div class="quote" style="display:flex;flex-direction:column;flex:1">
 <blockquote>“Uma prancha deve ser tanto uma obra de arte na parede quanto uma ferramenta na água.”</blockquote>
 <cite>César Baltazar</cite>
@@ -378,9 +378,9 @@ def edicao2():
 <p class="dropcap">Quase não abriu a boca. Parava, olhava a prancha de lado contra a luz, passava a mão na borda e voltava. Prancha feita na mão aparece devagar, e metade do trampo é só olhar. A gente ficou no canto, fingindo que não estava ali.</p>''',
                        stamp('motif-kanji.png', 70, rx='-8%', by='4%', o=.08, inv=True)))
     p.append(bleed_page(4, A + 'cesar-lixando.jpg', 'César Baltazar de máscara lixando a borda de um bloco',
-                        'Máscara na cara, lixa na mão. O pó de espuma vai parar em tudo, inclusive em você.'))
+                        'O pó de espuma não respeita ninguém. Daí a máscara.'))
     p.append(bleed_page(5, A + 'mao-na-borda.jpg', 'Mão do César conferindo a borda da prancha enquanto lixa',
-                        'Uma mão lixa, a outra confere. Borda acertada no tato, sem atalho.', right=True))
+                        'Uma mão trabalha, a outra fiscaliza.', right=True))
     p.append(text_page(6, M2, '''<span class="eyebrow">02 · Plaina e lixa</span>
 <h2 class="serif">Primeiro tira, depois acerta.</h2>
 <div class="cols"><p>A plaina faz o trabalho pesado, tirando espuma em passadas finas até o formato aparecer. Uma passada a mais e a prancha vira palito, por isso ele mede e confere o tempo todo.</p>
@@ -391,11 +391,11 @@ def edicao2():
         ph(A + 'regua-shapers.jpg', 'Régua de acrílico na bancada', 34, rx='2%', y='4%', r=3, z=2),
         ph(A + 'blocos-de-lixa.jpg', 'Blocos de lixa empilhados', 35, x='5%', y='47%', r=3, z=3),
         ph(A + 'molde-bancada.jpg', 'Molde de madeira sobre a bancada', 26, rx='3%', y='44%', r=-3, z=2, tape=True),
-    ], '03 · A bancada', 'Plaina de mão, régua, bloco de lixa e um molde esperando a vez. Tudo com marca de uso, nada de enfeite.'))
+    ], '03 · A bancada', 'Bagunça pra quem olha, ordem pra quem usa.'))
     p.append(grid_page(8, M2, [
         (A + 'moldes-parede.jpg', 'Moldes de outline encostados na parede', ''),
         (A + 'parede-rabiscos.jpg', 'Medidas anotadas a lápis na parede', ''),
-    ], 2, 'Os moldes ficam de bobeira na parede. Do lado, medidas a lápis pra próxima prancha.'))
+    ], 2, 'As contas da próxima prancha ficam ali na parede, a lápis mesmo.'))
     p.append(text_page(9, M1, '''<span class="eyebrow">04 · A arte</span>
 <h2 class="serif">Por último, a cara da prancha.</h2>
 <p>A arte entra antes da laminação, aplicada no bloco na mão. Pode ser um desenho que o cliente trouxe, o tigre da casa ou o Carbon Trash.</p>
@@ -403,17 +403,17 @@ def edicao2():
                        stamp('tiger-white.png', 46, rx='5%', by='9%', r=-3, o=.9)))
     p.append(feature_page(10, M2, A + 'arte-tigre.jpg', 'Arte do tigre Baltazar Customs na prancha',
                           'A arte', 'O tigre.',
-                          'O tigre da casa, desenhado na prancha. Morde.'))
+                          'O tigre da casa. Morde.'))
     p.append(full_page(11, M1, A + 'cesar-arte-prancha.jpg', 'César ajeitando uma prancha com arte de traço preto na parede',
-                       'O César ajeitando uma prancha com arte em traço preto. Parede ou mar, quem decide é o dono.'))
+                       'Parede ou mar? Quem decide é o dono.'))
     p.append(grid_page(12, M2, [
         (A + 'pranchas-prontas.jpg', 'Três pranchas Baltazar prontas na parede verde', ''),
         (A + 'rack-pranchas.jpg', 'Rack de pranchas no ateliê', 'bw'),
         (A + 'prancha-parede.jpg', 'Prancha encostada no canto da sala de shape', ''),
         (A + 'sala-de-shape.jpg', 'O César na sala de shape, com pranchas na parede', ''),
-    ], 2, '<b>05 · Prontas.</b> Ou quase. Todas passaram pela mão do César, do bloco até aqui.'))
+    ], 2, '<b>05 · Prontas.</b> Ou quase. Só falta água.'))
     p.append(bleed_page(13, A + 'cesar-bracos.jpg', 'César Baltazar na sala de shape, de braços pra cima',
-                        'O César na sala de shape. Bloco na frente, prancha na parede, braço pro alto.', bw=True))
+                        'Braço pro alto. A gente não perguntou o motivo.', bw=True))
     S = '/images/surf/'
     p.append(grid_page(14, M2, [
         (S + 'g/hugo-carmo-1.jpg', 'Hugo Carmo surfando', 'wide'),
@@ -421,7 +421,7 @@ def edicao2():
         (S + 'g/hugo-carmo-3.jpg', 'Hugo Carmo surfando', ''),
         (S + 'g/lucas-carmo-1.jpg', 'Lucas Carmo surfando um tubo', ''),
         (S + 'g/lucas-carmo-2.jpg', 'Lucas Carmo surfando um tubo', ''),
-    ], 2, '<b>06 · Na água.</b> Hugo Carmo nas três de cima, Lucas Carmo nas duas de baixo. Prova de que isso tudo funciona fora da parede também.', rows='2.56fr 1.28fr 1fr'))
+    ], 2, '<b>06 · Na água.</b> Hugo Carmo em cima, Lucas Carmo embaixo. O teste que importa.', rows='2.56fr 1.28fr 1fr'))
     p.append(steps_page(15, M1, 'A sua prancha', 'Próxima? A sua.', '/oficina', 'Ler a edição nº 01'))
     p.append(back([('/oficina', 'Edição anterior: O espaço do shaper'), ('/', 'baltazarcustomssurfboards.com')]))
     return p
