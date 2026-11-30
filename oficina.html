@@ -157,6 +157,8 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
   .page .tools span { font-size: max(13.5px, calc(3.3 * var(--u))); line-height: 1.4; }
   .tools div { grid-template-columns: 1fr; gap: calc(1 * var(--u)); }
   .cols { columns: 1; }
+  .full .grid.stack { grid-template-columns: minmax(0, 1fr); }
+  .full .grid.stack .fit.wide { grid-column: auto; }
   .cols p:first-child { margin-top: calc(3.5 * var(--u)); }
 }
 /* celular bem alto: fotos da colagem maiores pra ocupar a página */
