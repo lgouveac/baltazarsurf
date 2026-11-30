@@ -157,6 +157,8 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
   .page .tools span { font-size: max(13.5px, calc(3.3 * var(--u))); line-height: 1.4; }
   .tools div { grid-template-columns: 1fr; gap: calc(1 * var(--u)); }
   .cols { columns: 1; }
+  .full .grid.stack { grid-template-columns: minmax(0, 1fr); }
+  .full .grid.stack .fit.wide { grid-column: auto; }
   .cols p:first-child { margin-top: calc(3.5 * var(--u)); }
 }
 /* celular bem alto: fotos da colagem maiores pra ocupar a página */
@@ -186,6 +188,7 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
   <li data-go="6"><span>03</span><span>A bancada</span></li>
   <li data-go="8"><span>04</span><span>A arte</span></li>
   <li data-go="10"><span>05</span><span>Prontas</span></li>
+  <li data-go="12"><span>06</span><span>Na água</span></li>
 </ul>
 </div><div class="folio"><span>Baltazar Customs</span><span>02</span></div></div>
 
@@ -256,6 +259,18 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
   <div class="folio"><span>Baltazar Customs</span><span>12</span></div>
 </div>
 
+<div class="page odd-shadow">
+  <div class="full"><div class="grid stack" style="--c:2"><div class="fit wide"><img class="" src="/images/surf/hugo-carmo-1.jpg" alt="Hugo Carmo surfando" loading="lazy"/></div><div class="fit"><img class="" src="/images/surf/hugo-carmo-2.jpg" alt="Hugo Carmo surfando" loading="lazy"/></div><div class="fit"><img class="" src="/images/surf/hugo-carmo-3.jpg" alt="Hugo Carmo surfando" loading="lazy"/></div></div>
+  <div class="band"><p><b>06 · Na água.</b> Hugo Carmo.</p></div></div>
+  <div class="folio"><span>Mão na massa</span><span>13</span></div>
+</div>
+
+<div class="page even-shadow">
+  <div class="full"><div class="grid" style="--c:1"><div class="fit"><img class="" src="/images/surf/lucas-carmo-1.jpg" alt="Lucas Carmo surfando um tubo" loading="lazy"/></div><div class="fit"><img class="" src="/images/surf/lucas-carmo-2.jpg" alt="Lucas Carmo surfando um tubo" loading="lazy"/></div></div>
+  <div class="band"><p>Lucas Carmo.</p></div></div>
+  <div class="folio"><span>Baltazar Customs</span><span>14</span></div>
+</div>
+
 <div class="page odd-shadow"><div class="page-in">
 <span class="eyebrow">A sua prancha</span>
 <h2 class="serif">A próxima pode ser a sua.</h2>
@@ -265,7 +280,7 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
   <li>O César shapeia a sua à mão, nas suas medidas, do bloco à laminação.</li>
 </ol>
 <div class="cta-row"><a class="cta" href="/#pedido">Fazer meu pedido</a><a class="cta ghost" href="/oficina">Ler a edição nº 01</a></div>
-</div><div class="folio"><span>Mão na massa</span><span>13</span></div></div>
+</div><div class="folio"><span>Mão na massa</span><span>15</span></div></div>
 
 <div class="page back" data-density="hard"><div class="page-in">
   <img src="/images/brand/logo-oval-white.png" alt="Baltazar Customs"/>

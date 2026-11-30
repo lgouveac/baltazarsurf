@@ -154,6 +154,8 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
   .page .tools span { font-size: max(13.5px, calc(3.3 * var(--u))); line-height: 1.4; }
   .tools div { grid-template-columns: 1fr; gap: calc(1 * var(--u)); }
   .cols { columns: 1; }
+  .full .grid.stack { grid-template-columns: minmax(0, 1fr); }
+  .full .grid.stack .fit.wide { grid-column: auto; }
   .cols p:first-child { margin-top: calc(3.5 * var(--u)); }
 }
 /* celular bem alto: fotos da colagem maiores pra ocupar a página */
@@ -239,10 +241,10 @@ def feature_page(i, left, img, alt, eyebrow, title, caption, inset=None, bw=Fals
 </div>'''
 
 
-def grid_page(i, left, imgs, cols, caption):
+def grid_page(i, left, imgs, cols, caption, stack=False):
     cells = ''.join(f'<div class="fit{" wide" if "wide" in cls else ""}"><img class="{cls.replace("wide", "").strip()}" src="{src}" alt="{alt}" loading="lazy"/></div>' for src, alt, cls in imgs)
     return f'''<div class="page {side(i)}">
-  <div class="full"><div class="grid" style="--c:{cols}">{cells}</div>
+  <div class="full"><div class="grid{" stack" if stack else ""}" style="--c:{cols}">{cells}</div>
   <div class="band"><p>{caption}</p></div></div>
   {folio(i, left)}
 </div>'''
@@ -362,6 +364,7 @@ def edicao2():
   <li data-go="6"><span>03</span><span>A bancada</span></li>
   <li data-go="8"><span>04</span><span>A arte</span></li>
   <li data-go="10"><span>05</span><span>Prontas</span></li>
+  <li data-go="12"><span>06</span><span>Na água</span></li>
 </ul>''', stamp('surfer-white.png', 40, rx='5%', by='9%', r=-4, o=.9)))
     p.append(text_page(3, M1, '''<span class="eyebrow">01 · O bloco</span>
 <h2 class="serif">Na primeira visita, a gente trocou ideia. Na segunda, foi mão na massa.</h2>
@@ -403,7 +406,17 @@ def edicao2():
     ], 2, '<b>05 · Prontas.</b> Ou quase. Cada uma passou pelas mãos do César, do bloco até aqui.'))
     p.append(bleed_page(12, A + 'cesar-bracos.jpg', 'César Baltazar na sala de shape, de braços pra cima',
                         'O César na sala de shape, com o bloco na frente e as pranchas na parede.', bw=True, pos='50% 30%'))
-    p.append(steps_page(13, M1, 'A sua prancha', 'A próxima pode ser a sua.', '/oficina', 'Ler a edição nº 01'))
+    S = '/images/surf/'
+    p.append(grid_page(13, M1, [
+        (S + 'hugo-carmo-1.jpg', 'Hugo Carmo surfando', 'wide'),
+        (S + 'hugo-carmo-2.jpg', 'Hugo Carmo surfando', ''),
+        (S + 'hugo-carmo-3.jpg', 'Hugo Carmo surfando', ''),
+    ], 2, '<b>06 · Na água.</b> Hugo Carmo.', stack=True))
+    p.append(grid_page(14, M2, [
+        (S + 'lucas-carmo-1.jpg', 'Lucas Carmo surfando um tubo', ''),
+        (S + 'lucas-carmo-2.jpg', 'Lucas Carmo surfando um tubo', ''),
+    ], 1, 'Lucas Carmo.'))
+    p.append(steps_page(15, M1, 'A sua prancha', 'A próxima pode ser a sua.', '/oficina', 'Ler a edição nº 01'))
     p.append(back([('/oficina', 'Edição anterior: O espaço do shaper'), ('/', 'baltazarcustomssurfboards.com')]))
     return p
 
