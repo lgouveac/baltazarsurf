@@ -335,7 +335,7 @@ def edicao1():
                           'A arte', 'Antes da resina.',
                           'A arte vai no bloco antes da laminação, escolhida junto com quem encomendou a prancha.',
                           inset=(O + 'arte-cruz.jpg', 'Detalhe da cruz Baltazar Customs na laminação colorida', 28, '3/4', -4)))
-    p.append(bleed_page(11, '/images/IMG_6888.jpeg', 'César Baltazar surfando na Indonésia',
+    p.append(bleed_page(11, '/images/surf/surf-6888.jpg', 'César Baltazar surfando na Indonésia',
                         '<b>05 · Na água.</b> O César numa onda na Indonésia, com uma prancha que ele mesmo fez.', bw=True, right=True))
     p.append(text_page(12, L2, '''<div class="quote" style="display:flex;flex-direction:column;flex:1">
 <blockquote>“Uma prancha deve ser tanto uma obra de arte na parede quanto uma ferramenta na água.”</blockquote>
