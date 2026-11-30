@@ -391,7 +391,7 @@ def edicao2():
         ph(A + 'regua-shapers.jpg', 'Régua de acrílico na bancada', 34, rx='2%', y='4%', r=3, z=2),
         ph(A + 'blocos-de-lixa.jpg', 'Blocos de lixa empilhados', 35, x='5%', y='47%', r=3, z=3),
         ph(A + 'molde-bancada.jpg', 'Molde de madeira sobre a bancada', 26, rx='3%', y='44%', r=-3, z=2, tape=True),
-    ], '03 · A bancada', 'Parece bagunça, mas ele sabe onde está cada coisa.'))
+    ], '03 · A bancada', 'Tudo ao alcance da mão.'))
     p.append(grid_page(8, M2, [
         (A + 'moldes-parede.jpg', 'Moldes de outline encostados na parede', ''),
         (A + 'parede-rabiscos.jpg', 'Medidas anotadas a lápis na parede', ''),
@@ -421,7 +421,7 @@ def edicao2():
         (S + 'g/hugo-carmo-3.jpg', 'Hugo Carmo surfando', ''),
         (S + 'g/lucas-carmo-1.jpg', 'Lucas Carmo surfando um tubo', ''),
         (S + 'g/lucas-carmo-2.jpg', 'Lucas Carmo surfando um tubo', ''),
-    ], 2, '<b>06 · Na água.</b> Hugo Carmo em cima, Lucas Carmo embaixo. É aqui que a prancha mostra se ficou boa.', rows='2.56fr 1.28fr 1fr'))
+    ], 2, '<b>06 · Na água.</b> Hugo Carmo e Lucas Carmo. É aqui que a prancha mostra se ficou boa.', rows='2.56fr 1.28fr 1fr'))
     p.append(steps_page(15, M1, 'A sua prancha', 'Próxima? A sua.', '/oficina', 'Ler a edição nº 01'))
     p.append(back([('/oficina', 'Edição anterior: O espaço do shaper'), ('/', 'baltazarcustomssurfboards.com')]))
     return p
