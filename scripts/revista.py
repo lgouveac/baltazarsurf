@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 CSS = r"""
-:root { --bg: #0d0e0e; --fg: #f3f1ec; --body: #dcd9d2; --mute: #a29f99; --paper: #f1ede4; --desk: #000; }
+:root { --line: 1px; --bg: #0d0e0e; --fg: #f3f1ec; --body: #dcd9d2; --mute: #a29f99; --paper: #f1ede4; --desk: #000; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
 body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
@@ -70,9 +70,9 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
 .collage { position: absolute; z-index: 2; inset: calc(7 * var(--u)) calc(6 * var(--u)) calc(11 * var(--u)); display: flex; flex-direction: column; gap: calc(4 * var(--u)); }
 .area { position: relative; flex: 1 1 0; min-height: 0; }
 .ph { position: absolute; z-index: var(--z, 1); left: var(--x, auto); right: var(--rx, auto); top: var(--y, auto); bottom: var(--by, auto);
-  width: calc(var(--w) * var(--u) * var(--k, 1)); transform: rotate(var(--r, 0deg)); background: var(--paper); padding: calc(1.2 * var(--u)) calc(1.2 * var(--u)) calc(var(--pb, 1.2) * var(--u));
+  width: calc(var(--w) * var(--u) * var(--k, 1)); transform: rotate(var(--r, 0deg)); background: #fff; padding: var(--line);
   box-shadow: 0 calc(1.2 * var(--u)) calc(3.5 * var(--u)) rgba(0,0,0,.75); }
-.ph img { display: block; width: 100%; aspect-ratio: var(--a, 3/4); object-fit: cover; contain: size; }
+.ph img { display: block; width: 100%; height: auto; }
 .ph.bw img { filter: grayscale(1) contrast(1.08); }
 .ph.tape::before { content: ''; position: absolute; z-index: 2; top: calc(-2.2 * var(--u)); left: 50%; width: calc(15 * var(--u)); height: calc(4.4 * var(--u));
   transform: translateX(-50%) rotate(calc(var(--r, 0deg) * -1.4 + 2deg)); background: rgba(232,224,200,.62); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
@@ -81,53 +81,39 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
 .page .ctext p { margin-top: calc(1.6 * var(--u)); font-size: max(14px, calc(3.4 * var(--u))); line-height: 1.45; color: var(--body); }
 .page .ctext p.big { font-family: 'Newsreader', serif; font-size: max(17px, calc(4.6 * var(--u))); line-height: 1.25; color: var(--fg); }
 
-/* foto grande com legenda numa faixa preta embaixo (texto nunca em cima da foto) */
+/* foto inteira, no formato original (sem corte), com filete branco; legenda numa faixa embaixo */
 .full { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; }
-.full .shot { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; }
-.full .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.full .shot.bw img { filter: grayscale(1) contrast(1.08); }
-.full .band { flex: none; position: relative; padding: calc(4.5 * var(--u)) calc(8 * var(--u)) calc(11 * var(--u)); background: var(--bg); }
+.fit { position: relative; flex: 1 1 0; min-height: 0; min-width: 0; }
+.fit > img { position: absolute; inset: var(--pad, 0); margin: auto; max-width: calc(100% - 2 * var(--pad, 0px)); max-height: calc(100% - 2 * var(--pad, 0px)); width: auto; height: auto; box-sizing: border-box; border: var(--line) solid #fff; display: block; }
+.fit.bw > img, .fit > img.bw { filter: grayscale(1) contrast(1.08); }
+.full > .fit { --pad: calc(6 * var(--u)); }
+.full .band { flex: none; position: relative; padding: 0 calc(8 * var(--u)) calc(11 * var(--u)); background: var(--bg); }
 .page .full .band p { margin: 0; font-size: max(14px, calc(3.4 * var(--u))); line-height: 1.45; color: var(--body); }
 .page .full .band p b { color: var(--fg); font-weight: 500; }
-
-/* foto sangrando a página toda, legenda numa etiqueta preta (estilo revista de surf) */
-.bleed .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.tag { position: absolute; z-index: 5; left: 0; bottom: calc(9 * var(--u)); max-width: 74%; background: var(--bg); padding: calc(3 * var(--u)) calc(5 * var(--u)) calc(3 * var(--u)) calc(7 * var(--u)); }
-.page .tag p { margin: 0; font-size: max(13px, calc(3.2 * var(--u))); line-height: 1.45; color: var(--body); }
-.page .tag p b { color: var(--fg); font-weight: 500; }
-.tag.right { left: auto; right: 0; padding: calc(3 * var(--u)) calc(7 * var(--u)) calc(3 * var(--u)) calc(5 * var(--u)); }
-
-/* abertura de matéria: foto grande em cima, título e legenda embaixo */
-.shot .clip { position: absolute; inset: 0; overflow: hidden; }
-.shot .clip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.feature .shot { overflow: visible; }
 .page .feature .band h2 { font-size: calc(11 * var(--u)); margin-top: calc(1.5 * var(--u)); }
 .page .feature .band p { margin-top: calc(2.5 * var(--u)); }
-.inset { position: absolute; z-index: 4; right: calc(6 * var(--u)); bottom: calc(5 * var(--u)); width: calc(var(--w) * var(--u)); background: var(--paper); padding: calc(1 * var(--u));
+.inset { position: absolute; z-index: 4; right: calc(6 * var(--u)); bottom: calc(2 * var(--u)); width: calc(var(--w) * var(--u)); background: #fff; padding: var(--line);
   transform: rotate(var(--r, 3deg)); box-shadow: 0 calc(1.2 * var(--u)) calc(3.5 * var(--u)) rgba(0,0,0,.75); }
-.full .shot .inset img { position: static; display: block; width: 100%; height: auto; aspect-ratio: var(--a, 3/4); object-fit: cover; contain: size; }
+.inset img { display: block; width: 100%; height: auto; }
 
-/* grade de fotos encostadas, sem moldura */
-.full .grid { flex: 1 1 0; min-height: 0; display: grid; gap: calc(.8 * var(--u)); grid-template-columns: repeat(var(--c), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
-.full .grid img { width: 100%; height: 100%; min-height: 0; min-width: 0; object-fit: cover; contain: size; display: block; }
-.full .grid img.bw { filter: grayscale(1) contrast(1.08); }
-.full .grid img.wide { grid-column: span 2; }
+/* grade de fotos, cada uma inteira */
+.full .grid { flex: 1 1 0; min-height: 0; display: grid; gap: calc(3 * var(--u)); padding: calc(6 * var(--u)) calc(6 * var(--u)) calc(4 * var(--u)); grid-template-columns: repeat(var(--c), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+.full .grid .fit.wide { grid-column: span 2; }
 
 /* texto em duas colunas quando a página é larga */
 .cols { columns: 2; column-gap: calc(5 * var(--u)); margin-top: calc(2 * var(--u)); }
 .cols p { break-inside: avoid; }
 .cols p:first-child { margin-top: 0; }
 
-/* capa e contracapa */
-.cover .shot img { opacity: .82; }
-.cover .shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.15) 70%, rgba(0,0,0,.55) 100%); }
-.cover .mast { position: absolute; z-index: 3; top: calc(7 * var(--u)); left: calc(7 * var(--u)); right: calc(7 * var(--u)); display: flex; justify-content: space-between; align-items: flex-start; }
+/* capa: logo em cima, foto inteira no meio, título embaixo */
+.cover-in { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; padding: calc(7 * var(--u)) calc(7 * var(--u)) calc(8 * var(--u)); }
+.cover .fit { --pad: 0px; margin: calc(5 * var(--u)) 0; }
+.cover .mast { display: flex; justify-content: space-between; align-items: flex-start; }
 .cover .mast img { width: calc(30 * var(--u)); height: auto; }
 .cover .mast .label { font-size: max(9px, calc(2.3 * var(--u))); text-align: right; line-height: 1.7; color: rgba(255,255,255,.92); }
-.cover .head { position: absolute; z-index: 3; left: calc(7 * var(--u)); right: calc(7 * var(--u)); bottom: calc(9 * var(--u)); }
 .cover .head .label { font-size: max(9px, calc(2.5 * var(--u))); color: rgba(255,255,255,.85); }
-.cover .head h1 { font-size: calc(15 * var(--u)); color: #fff; margin-top: calc(2 * var(--u)); }
-.cover .head p { color: rgba(255,255,255,.92); font-family: 'Newsreader', serif; font-size: calc(4.6 * var(--u)); line-height: 1.3; max-width: 85%; }
+.cover .head h1 { font-size: calc(14 * var(--u)); color: #fff; margin-top: calc(2 * var(--u)); }
+.cover .head p { color: rgba(255,255,255,.92); font-family: 'Newsreader', serif; font-size: calc(4.6 * var(--u)); line-height: 1.3; max-width: 90%; margin-top: calc(2 * var(--u)); }
 .back .page-in { align-items: center; justify-content: center; text-align: center; }
 .back .page-in > img { width: calc(52 * var(--u)); height: auto; }
 .back .page-in > img.back-tiger { width: calc(30 * var(--u)); margin-top: calc(10 * var(--u)); opacity: .9; }
@@ -206,11 +192,11 @@ def folio(i, left):
 
 
 def cover(img, alt, ed, kicker, title, sub):
-    return f'''<div class="page cover" data-density="hard">
-  <div class="full"><div class="shot"><img src="{img}" alt="{alt}"/></div></div>
+    return f'''<div class="page cover" data-density="hard"><div class="cover-in">
   <div class="mast"><img src="{B}logo-oval-white.png" alt="Baltazar Customs"/><span class="label">{ed}<br/>Recreio · Rio de Janeiro</span></div>
+  <div class="fit"><img src="{img}" alt="{alt}"/></div>
   <div class="head"><span class="label">{kicker}</span><h1 class="serif">{title}</h1><p>{sub}</p></div>
-</div>'''
+</div></div>'''
 
 
 def text_page(i, left, inner, deco=''):
@@ -231,35 +217,32 @@ def collage_page(i, left, photos, eyebrow, text, big=False, deco=''):
 
 def full_page(i, left, img, alt, caption, bw=False):
     return f'''<div class="page {side(i)}">
-  <div class="full"><div class="shot{" bw" if bw else ""}"><img src="{img}" alt="{alt}" loading="lazy"/></div>
+  <div class="full"><div class="fit{" bw" if bw else ""}"><img src="{img}" alt="{alt}" loading="lazy"/></div>
   <div class="band"><p>{caption}</p></div></div>
   {folio(i, left)}
 </div>'''
 
 
-def bleed_page(i, img, alt, caption, bw=False, right=False, pos='50% 50%'):
-    return f'''<div class="page {side(i)} bleed">
-  <div class="full"><div class="shot{" bw" if bw else ""}"><img src="{img}" alt="{alt}" loading="lazy" style="object-position:{pos}"/></div></div>
-  <div class="tag{" right" if right else ""}"><p>{caption}</p></div>
-</div>'''
+def bleed_page(i, img, alt, caption, bw=False, right=False, pos=None):
+    return full_page(i, 'Baltazar Customs', img, alt, caption, bw)
 
 
 def feature_page(i, left, img, alt, eyebrow, title, caption, inset=None, bw=False):
     ins = ''
     if inset:
         src, ialt, w, a, r = inset
-        ins = f'<figure class="inset" style="--w:{w};--a:{a};--r:{r}deg"><img src="{src}" alt="{ialt}" loading="lazy"/></figure>'
+        ins = f'<figure class="inset" style="--w:{w};--r:{r}deg"><img src="{src}" alt="{ialt}" loading="lazy"/></figure>'
     return f'''<div class="page {side(i)}">
-  <div class="full feature"><div class="shot{" bw" if bw else ""}"><div class="clip"><img src="{img}" alt="{alt}" loading="lazy"/></div>{ins}</div>
+  <div class="full feature"><div class="fit{" bw" if bw else ""}"><img src="{img}" alt="{alt}" loading="lazy"/>{ins}</div>
   <div class="band"><span class="eyebrow">{eyebrow}</span><h2 class="serif">{title}</h2><p>{caption}</p></div></div>
   {folio(i, left)}
 </div>'''
 
 
 def grid_page(i, left, imgs, cols, caption):
-    tags = ''.join(f'<img class="{cls}" src="{src}" alt="{alt}" loading="lazy"/>' for src, alt, cls in imgs)
+    cells = ''.join(f'<div class="fit{" wide" if "wide" in cls else ""}"><img class="{cls.replace("wide", "").strip()}" src="{src}" alt="{alt}" loading="lazy"/></div>' for src, alt, cls in imgs)
     return f'''<div class="page {side(i)}">
-  <div class="full"><div class="grid" style="--c:{cols}">{tags}</div>
+  <div class="full"><div class="grid" style="--c:{cols}">{cells}</div>
   <div class="band"><p>{caption}</p></div></div>
   {folio(i, left)}
 </div>'''
@@ -398,7 +381,7 @@ def edicao2():
         ph(A + 'bancada-ferramentas.jpg', 'Plainas de mão, régua e ferramentas na bancada', 38, x='0', y='0', r=-4, tape=True),
         ph(A + 'regua-shapers.jpg', 'Régua de acrílico na bancada', 34, rx='2%', y='4%', r=3, z=2),
         ph(A + 'blocos-de-lixa.jpg', 'Blocos de lixa empilhados', 35, x='5%', y='47%', r=3, z=3),
-        ph(A + 'molde-bancada.jpg', 'Molde de madeira sobre a bancada', 36, rx='0', y='52%', r=-3, z=2, tape=True),
+        ph(A + 'molde-bancada.jpg', 'Molde de madeira sobre a bancada', 26, rx='3%', y='44%', r=-3, z=2, tape=True),
     ], '03 · A bancada', 'Plainas de mão, a régua, os blocos de lixa e um molde esperando a vez. Tudo com marca de uso.'))
     p.append(grid_page(8, M2, [
         (A + 'moldes-parede.jpg', 'Moldes de outline encostados na parede', ''),
@@ -411,8 +394,7 @@ def edicao2():
                        stamp('tiger-white.png', 46, rx='5%', by='9%', r=-3, o=.9)))
     p.append(feature_page(10, M2, A + 'arte-tigre.jpg', 'Arte do tigre Baltazar Customs na prancha',
                           'A arte', 'O tigre.',
-                          'O tigre da marca na prancha, e o César ajeitando outra com arte em traço preto.',
-                          inset=(A + 'cesar-arte-prancha.jpg', 'César ajeitando uma prancha com arte de traço preto na parede', 26, '9/16', 4)))
+                          'O tigre da marca, desenhado na prancha.'))
     p.append(grid_page(11, M1, [
         (A + 'pranchas-prontas.jpg', 'Três pranchas Baltazar prontas na parede verde', ''),
         (A + 'rack-pranchas.jpg', 'Rack de pranchas no ateliê', 'bw'),

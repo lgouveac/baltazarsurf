@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#000000"/>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
-:root { --bg: #0d0e0e; --fg: #f3f1ec; --body: #dcd9d2; --mute: #a29f99; --paper: #f1ede4; --desk: #000; }
+:root { --line: 1px; --bg: #0d0e0e; --fg: #f3f1ec; --body: #dcd9d2; --mute: #a29f99; --paper: #f1ede4; --desk: #000; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
 body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
@@ -73,9 +73,9 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
 .collage { position: absolute; z-index: 2; inset: calc(7 * var(--u)) calc(6 * var(--u)) calc(11 * var(--u)); display: flex; flex-direction: column; gap: calc(4 * var(--u)); }
 .area { position: relative; flex: 1 1 0; min-height: 0; }
 .ph { position: absolute; z-index: var(--z, 1); left: var(--x, auto); right: var(--rx, auto); top: var(--y, auto); bottom: var(--by, auto);
-  width: calc(var(--w) * var(--u) * var(--k, 1)); transform: rotate(var(--r, 0deg)); background: var(--paper); padding: calc(1.2 * var(--u)) calc(1.2 * var(--u)) calc(var(--pb, 1.2) * var(--u));
+  width: calc(var(--w) * var(--u) * var(--k, 1)); transform: rotate(var(--r, 0deg)); background: #fff; padding: var(--line);
   box-shadow: 0 calc(1.2 * var(--u)) calc(3.5 * var(--u)) rgba(0,0,0,.75); }
-.ph img { display: block; width: 100%; aspect-ratio: var(--a, 3/4); object-fit: cover; contain: size; }
+.ph img { display: block; width: 100%; height: auto; }
 .ph.bw img { filter: grayscale(1) contrast(1.08); }
 .ph.tape::before { content: ''; position: absolute; z-index: 2; top: calc(-2.2 * var(--u)); left: 50%; width: calc(15 * var(--u)); height: calc(4.4 * var(--u));
   transform: translateX(-50%) rotate(calc(var(--r, 0deg) * -1.4 + 2deg)); background: rgba(232,224,200,.62); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
@@ -84,53 +84,39 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
 .page .ctext p { margin-top: calc(1.6 * var(--u)); font-size: max(14px, calc(3.4 * var(--u))); line-height: 1.45; color: var(--body); }
 .page .ctext p.big { font-family: 'Newsreader', serif; font-size: max(17px, calc(4.6 * var(--u))); line-height: 1.25; color: var(--fg); }
 
-/* foto grande com legenda numa faixa preta embaixo (texto nunca em cima da foto) */
+/* foto inteira, no formato original (sem corte), com filete branco; legenda numa faixa embaixo */
 .full { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; }
-.full .shot { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; }
-.full .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.full .shot.bw img { filter: grayscale(1) contrast(1.08); }
-.full .band { flex: none; position: relative; padding: calc(4.5 * var(--u)) calc(8 * var(--u)) calc(11 * var(--u)); background: var(--bg); }
+.fit { position: relative; flex: 1 1 0; min-height: 0; min-width: 0; }
+.fit > img { position: absolute; inset: var(--pad, 0); margin: auto; max-width: calc(100% - 2 * var(--pad, 0px)); max-height: calc(100% - 2 * var(--pad, 0px)); width: auto; height: auto; box-sizing: border-box; border: var(--line) solid #fff; display: block; }
+.fit.bw > img, .fit > img.bw { filter: grayscale(1) contrast(1.08); }
+.full > .fit { --pad: calc(6 * var(--u)); }
+.full .band { flex: none; position: relative; padding: 0 calc(8 * var(--u)) calc(11 * var(--u)); background: var(--bg); }
 .page .full .band p { margin: 0; font-size: max(14px, calc(3.4 * var(--u))); line-height: 1.45; color: var(--body); }
 .page .full .band p b { color: var(--fg); font-weight: 500; }
-
-/* foto sangrando a página toda, legenda numa etiqueta preta (estilo revista de surf) */
-.bleed .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.tag { position: absolute; z-index: 5; left: 0; bottom: calc(9 * var(--u)); max-width: 74%; background: var(--bg); padding: calc(3 * var(--u)) calc(5 * var(--u)) calc(3 * var(--u)) calc(7 * var(--u)); }
-.page .tag p { margin: 0; font-size: max(13px, calc(3.2 * var(--u))); line-height: 1.45; color: var(--body); }
-.page .tag p b { color: var(--fg); font-weight: 500; }
-.tag.right { left: auto; right: 0; padding: calc(3 * var(--u)) calc(7 * var(--u)) calc(3 * var(--u)) calc(5 * var(--u)); }
-
-/* abertura de matéria: foto grande em cima, título e legenda embaixo */
-.shot .clip { position: absolute; inset: 0; overflow: hidden; }
-.shot .clip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.feature .shot { overflow: visible; }
 .page .feature .band h2 { font-size: calc(11 * var(--u)); margin-top: calc(1.5 * var(--u)); }
 .page .feature .band p { margin-top: calc(2.5 * var(--u)); }
-.inset { position: absolute; z-index: 4; right: calc(6 * var(--u)); bottom: calc(5 * var(--u)); width: calc(var(--w) * var(--u)); background: var(--paper); padding: calc(1 * var(--u));
+.inset { position: absolute; z-index: 4; right: calc(6 * var(--u)); bottom: calc(2 * var(--u)); width: calc(var(--w) * var(--u)); background: #fff; padding: var(--line);
   transform: rotate(var(--r, 3deg)); box-shadow: 0 calc(1.2 * var(--u)) calc(3.5 * var(--u)) rgba(0,0,0,.75); }
-.full .shot .inset img { position: static; display: block; width: 100%; height: auto; aspect-ratio: var(--a, 3/4); object-fit: cover; contain: size; }
+.inset img { display: block; width: 100%; height: auto; }
 
-/* grade de fotos encostadas, sem moldura */
-.full .grid { flex: 1 1 0; min-height: 0; display: grid; gap: calc(.8 * var(--u)); grid-template-columns: repeat(var(--c), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
-.full .grid img { width: 100%; height: 100%; min-height: 0; min-width: 0; object-fit: cover; contain: size; display: block; }
-.full .grid img.bw { filter: grayscale(1) contrast(1.08); }
-.full .grid img.wide { grid-column: span 2; }
+/* grade de fotos, cada uma inteira */
+.full .grid { flex: 1 1 0; min-height: 0; display: grid; gap: calc(3 * var(--u)); padding: calc(6 * var(--u)) calc(6 * var(--u)) calc(4 * var(--u)); grid-template-columns: repeat(var(--c), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+.full .grid .fit.wide { grid-column: span 2; }
 
 /* texto em duas colunas quando a página é larga */
 .cols { columns: 2; column-gap: calc(5 * var(--u)); margin-top: calc(2 * var(--u)); }
 .cols p { break-inside: avoid; }
 .cols p:first-child { margin-top: 0; }
 
-/* capa e contracapa */
-.cover .shot img { opacity: .82; }
-.cover .shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.15) 70%, rgba(0,0,0,.55) 100%); }
-.cover .mast { position: absolute; z-index: 3; top: calc(7 * var(--u)); left: calc(7 * var(--u)); right: calc(7 * var(--u)); display: flex; justify-content: space-between; align-items: flex-start; }
+/* capa: logo em cima, foto inteira no meio, título embaixo */
+.cover-in { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; padding: calc(7 * var(--u)) calc(7 * var(--u)) calc(8 * var(--u)); }
+.cover .fit { --pad: 0px; margin: calc(5 * var(--u)) 0; }
+.cover .mast { display: flex; justify-content: space-between; align-items: flex-start; }
 .cover .mast img { width: calc(30 * var(--u)); height: auto; }
 .cover .mast .label { font-size: max(9px, calc(2.3 * var(--u))); text-align: right; line-height: 1.7; color: rgba(255,255,255,.92); }
-.cover .head { position: absolute; z-index: 3; left: calc(7 * var(--u)); right: calc(7 * var(--u)); bottom: calc(9 * var(--u)); }
 .cover .head .label { font-size: max(9px, calc(2.5 * var(--u))); color: rgba(255,255,255,.85); }
-.cover .head h1 { font-size: calc(15 * var(--u)); color: #fff; margin-top: calc(2 * var(--u)); }
-.cover .head p { color: rgba(255,255,255,.92); font-family: 'Newsreader', serif; font-size: calc(4.6 * var(--u)); line-height: 1.3; max-width: 85%; }
+.cover .head h1 { font-size: calc(14 * var(--u)); color: #fff; margin-top: calc(2 * var(--u)); }
+.cover .head p { color: rgba(255,255,255,.92); font-family: 'Newsreader', serif; font-size: calc(4.6 * var(--u)); line-height: 1.3; max-width: 90%; margin-top: calc(2 * var(--u)); }
 .back .page-in { align-items: center; justify-content: center; text-align: center; }
 .back .page-in > img { width: calc(52 * var(--u)); height: auto; }
 .back .page-in > img.back-tiger { width: calc(30 * var(--u)); margin-top: calc(10 * var(--u)); opacity: .9; }
@@ -185,11 +171,11 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
   <div class="book-wrap">
     <div id="book" class="book">
 
-<div class="page cover" data-density="hard">
-  <div class="full"><div class="shot"><img src="/images/atelie/cesar-shapeando.jpg" alt="César Baltazar shapeando um bloco na sala de shape"/></div></div>
+<div class="page cover" data-density="hard"><div class="cover-in">
   <div class="mast"><img src="/images/brand/logo-oval-white.png" alt="Baltazar Customs"/><span class="label">Edição nº 02<br/>Recreio · Rio de Janeiro</span></div>
+  <div class="fit"><img src="/images/atelie/cesar-shapeando.jpg" alt="César Baltazar shapeando um bloco na sala de shape"/></div>
   <div class="head"><span class="label">O espaço do shaper</span><h1 class="serif">Mão na massa</h1><p>Na segunda visita, a gente voltou pra ver o César trabalhando.</p></div>
-</div>
+</div></div>
 
 <div class="page even-shadow"><img class="stamp tx" src="/images/brand/surfer-white.png" alt="" style="--w:40;--r:-4deg;--o:0.9;--z:1;--rx:5%;--by:9%"/><div class="page-in">
 <span class="eyebrow">Nesta edição</span>
@@ -210,14 +196,16 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
 <p class="dropcap">Quase não falou. De vez em quando parava, olhava a prancha de lado contra a luz, passava a mão na borda e voltava. Feita à mão, a prancha vai aparecendo devagar, e parte do trabalho é só olhar. A gente ficou num canto, tentando não atrapalhar.</p>
 </div><div class="folio"><span>Mão na massa</span><span>03</span></div></div>
 
-<div class="page even-shadow bleed">
-  <div class="full"><div class="shot"><img src="/images/atelie/cesar-lixando.jpg" alt="César Baltazar de máscara lixando a borda de um bloco" loading="lazy" style="object-position:50% 50%"/></div></div>
-  <div class="tag"><p>Máscara no rosto e lixa na mão. O pó de espuma vai parar em tudo.</p></div>
+<div class="page even-shadow">
+  <div class="full"><div class="fit"><img src="/images/atelie/cesar-lixando.jpg" alt="César Baltazar de máscara lixando a borda de um bloco" loading="lazy"/></div>
+  <div class="band"><p>Máscara no rosto e lixa na mão. O pó de espuma vai parar em tudo.</p></div></div>
+  <div class="folio"><span>Baltazar Customs</span><span>04</span></div>
 </div>
 
-<div class="page odd-shadow bleed">
-  <div class="full"><div class="shot"><img src="/images/atelie/mao-na-borda.jpg" alt="Mão do César conferindo a borda da prancha enquanto lixa" loading="lazy" style="object-position:50% 50%"/></div></div>
-  <div class="tag right"><p>Uma mão lixa, a outra confere. A borda é acertada no tato.</p></div>
+<div class="page odd-shadow">
+  <div class="full"><div class="fit"><img src="/images/atelie/mao-na-borda.jpg" alt="Mão do César conferindo a borda da prancha enquanto lixa" loading="lazy"/></div>
+  <div class="band"><p>Uma mão lixa, a outra confere. A borda é acertada no tato.</p></div></div>
+  <div class="folio"><span>Baltazar Customs</span><span>05</span></div>
 </div>
 
 <div class="page even-shadow"><img class="stamp tx inv" src="/images/brand/motif-logo.png" alt="" style="--w:30;--r:-6deg;--o:0.35;--z:1;--rx:7%;--by:9%"/><div class="page-in">
@@ -232,13 +220,13 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
     <figure class="ph tape" style="--w:38;--r:-4deg;--a:3/4;--z:1;--pb:1.2;--x:0;--y:0"><img src="/images/atelie/bancada-ferramentas.jpg" alt="Plainas de mão, régua e ferramentas na bancada" loading="lazy"/></figure>
     <figure class="ph" style="--w:34;--r:3deg;--a:3/4;--z:2;--pb:1.2;--rx:2%;--y:4%"><img src="/images/atelie/regua-shapers.jpg" alt="Régua de acrílico na bancada" loading="lazy"/></figure>
     <figure class="ph" style="--w:35;--r:3deg;--a:3/4;--z:3;--pb:1.2;--x:5%;--y:47%"><img src="/images/atelie/blocos-de-lixa.jpg" alt="Blocos de lixa empilhados" loading="lazy"/></figure>
-    <figure class="ph tape" style="--w:36;--r:-3deg;--a:3/4;--z:2;--pb:1.2;--rx:0;--y:52%"><img src="/images/atelie/molde-bancada.jpg" alt="Molde de madeira sobre a bancada" loading="lazy"/></figure>
+    <figure class="ph tape" style="--w:26;--r:-3deg;--a:3/4;--z:2;--pb:1.2;--rx:3%;--y:44%"><img src="/images/atelie/molde-bancada.jpg" alt="Molde de madeira sobre a bancada" loading="lazy"/></figure>
   </div><div class="ctext"><span class="eyebrow">03 · A bancada</span><p>Plainas de mão, a régua, os blocos de lixa e um molde esperando a vez. Tudo com marca de uso.</p></div></div>
   <div class="folio"><span>Mão na massa</span><span>07</span></div>
 </div>
 
 <div class="page even-shadow">
-  <div class="full"><div class="grid" style="--c:2"><img class="" src="/images/atelie/moldes-parede.jpg" alt="Moldes de outline encostados na parede" loading="lazy"/><img class="" src="/images/atelie/parede-rabiscos.jpg" alt="Medidas anotadas a lápis na parede" loading="lazy"/></div>
+  <div class="full"><div class="grid" style="--c:2"><div class="fit"><img class="" src="/images/atelie/moldes-parede.jpg" alt="Moldes de outline encostados na parede" loading="lazy"/></div><div class="fit"><img class="" src="/images/atelie/parede-rabiscos.jpg" alt="Medidas anotadas a lápis na parede" loading="lazy"/></div></div>
   <div class="band"><p>Os moldes ficam encostados na parede. Do lado, medidas anotadas a lápis pra próxima prancha.</p></div></div>
   <div class="folio"><span>Baltazar Customs</span><span>08</span></div>
 </div>
@@ -251,20 +239,21 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
 </div><div class="folio"><span>Mão na massa</span><span>09</span></div></div>
 
 <div class="page even-shadow">
-  <div class="full feature"><div class="shot"><div class="clip"><img src="/images/atelie/arte-tigre.jpg" alt="Arte do tigre Baltazar Customs na prancha" loading="lazy"/></div><figure class="inset" style="--w:26;--a:9/16;--r:4deg"><img src="/images/atelie/cesar-arte-prancha.jpg" alt="César ajeitando uma prancha com arte de traço preto na parede" loading="lazy"/></figure></div>
-  <div class="band"><span class="eyebrow">A arte</span><h2 class="serif">O tigre.</h2><p>O tigre da marca na prancha, e o César ajeitando outra com arte em traço preto.</p></div></div>
+  <div class="full feature"><div class="fit"><img src="/images/atelie/arte-tigre.jpg" alt="Arte do tigre Baltazar Customs na prancha" loading="lazy"/></div>
+  <div class="band"><span class="eyebrow">A arte</span><h2 class="serif">O tigre.</h2><p>O tigre da marca, desenhado na prancha.</p></div></div>
   <div class="folio"><span>Baltazar Customs</span><span>10</span></div>
 </div>
 
 <div class="page odd-shadow">
-  <div class="full"><div class="grid" style="--c:2"><img class="" src="/images/atelie/pranchas-prontas.jpg" alt="Três pranchas Baltazar prontas na parede verde" loading="lazy"/><img class="bw" src="/images/atelie/rack-pranchas.jpg" alt="Rack de pranchas no ateliê" loading="lazy"/><img class="" src="/images/atelie/prancha-parede.jpg" alt="Prancha encostada no canto da sala de shape" loading="lazy"/><img class="" src="/images/atelie/sala-de-shape.jpg" alt="O César na sala de shape, com pranchas na parede" loading="lazy"/></div>
+  <div class="full"><div class="grid" style="--c:2"><div class="fit"><img class="" src="/images/atelie/pranchas-prontas.jpg" alt="Três pranchas Baltazar prontas na parede verde" loading="lazy"/></div><div class="fit"><img class="bw" src="/images/atelie/rack-pranchas.jpg" alt="Rack de pranchas no ateliê" loading="lazy"/></div><div class="fit"><img class="" src="/images/atelie/prancha-parede.jpg" alt="Prancha encostada no canto da sala de shape" loading="lazy"/></div><div class="fit"><img class="" src="/images/atelie/sala-de-shape.jpg" alt="O César na sala de shape, com pranchas na parede" loading="lazy"/></div></div>
   <div class="band"><p><b>05 · Prontas.</b> Ou quase. Cada uma passou pelas mãos do César, do bloco até aqui.</p></div></div>
   <div class="folio"><span>Mão na massa</span><span>11</span></div>
 </div>
 
-<div class="page even-shadow bleed">
-  <div class="full"><div class="shot bw"><img src="/images/atelie/cesar-bracos.jpg" alt="César Baltazar na sala de shape, de braços pra cima" loading="lazy" style="object-position:50% 30%"/></div></div>
-  <div class="tag"><p>O César na sala de shape, com o bloco na frente e as pranchas na parede.</p></div>
+<div class="page even-shadow">
+  <div class="full"><div class="fit bw"><img src="/images/atelie/cesar-bracos.jpg" alt="César Baltazar na sala de shape, de braços pra cima" loading="lazy"/></div>
+  <div class="band"><p>O César na sala de shape, com o bloco na frente e as pranchas na parede.</p></div></div>
+  <div class="folio"><span>Baltazar Customs</span><span>12</span></div>
 </div>
 
 <div class="page odd-shadow"><div class="page-in">
