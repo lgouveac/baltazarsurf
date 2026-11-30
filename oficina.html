@@ -162,7 +162,9 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
   .cols p:first-child { margin-top: calc(3.5 * var(--u)); }
 }
 /* celular bem alto: fotos da colagem maiores pra ocupar a página */
-@container (max-aspect-ratio: 11/20) { .page * { --k: 1.22; } }
+@container (max-aspect-ratio: 11/20) { .page * { --k: 1.22; }
+  .full .grid.prop { grid-template-rows: none !important; grid-auto-rows: auto; align-content: center; }
+  .full .grid.prop .fit { aspect-ratio: var(--ar); } }
 /* celular baixo: os desenhos grandes saem das páginas de texto pra não cobrir o texto */
 @container (max-aspect-ratio: 7/10) and (max-height: 760px) { .stamp.tx { display: none; } }
 </style>
@@ -228,13 +230,13 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
 </div>
 
 <div class="page odd-shadow">
-  <div class="full"><div class="grid" style="--c:2"><div class="fit wide"><img class="" src="/images/oficina/outline-parede-2.jpg" alt="Outline de prancha desenhado a lápis na parede" loading="lazy"/></div><div class="fit"><img class="" src="/images/oficina/parede-desenhos.jpg" alt="Rabiscos a lápis na parede do ateliê" loading="lazy"/></div><div class="fit"><img class="" src="/images/oficina/outline-parede-1.jpg" alt="Rabiscos e outlines a lápis na parede do ateliê" loading="lazy"/></div></div>
+  <div class="full"><div class="grid" style="--c:2"><div class="fit wide" style="--ar:1600/1200"><img class="" src="/images/oficina/outline-parede-2.jpg" alt="Outline de prancha desenhado a lápis na parede" loading="lazy"/></div><div class="fit" style="--ar:1200/1600"><img class="" src="/images/oficina/parede-desenhos.jpg" alt="Rabiscos a lápis na parede do ateliê" loading="lazy"/></div><div class="fit" style="--ar:1600/1200"><img class="" src="/images/oficina/outline-parede-1.jpg" alt="Rabiscos e outlines a lápis na parede do ateliê" loading="lazy"/></div></div>
   <div class="band"><p>Na parede, outlines desenhados a lápis. Uns viraram molde e prancha, outros ficaram só no traço.</p></div></div>
   <div class="folio"><span>O espaço do shaper</span><span>07</span></div>
 </div>
 
 <div class="page even-shadow">
-  <div class="full"><div class="grid" style="--c:2"><div class="fit"><img class="bw" src="/images/baltazar/baltz-001.jpeg" alt="Prancha Baltazar no muro de concreto" loading="lazy"/></div><div class="fit"><img class="bw" src="/images/baltazar/baltz-004.jpeg" alt="Prancha com arte azul no muro de concreto" loading="lazy"/></div><div class="fit"><img class="bw" src="/images/IMG_6883.jpeg" alt="Prancha verde-petróleo no muro de concreto" loading="lazy"/></div><div class="fit"><img class="bw" src="/images/baltazar/baltz-009.jpeg" alt="Prancha preta no muro de concreto" loading="lazy"/></div></div>
+  <div class="full"><div class="grid" style="--c:2"><div class="fit" style="--ar:853/853"><img class="bw" src="/images/baltazar/baltz-001.jpeg" alt="Prancha Baltazar no muro de concreto" loading="lazy"/></div><div class="fit" style="--ar:1080/1080"><img class="bw" src="/images/baltazar/baltz-004.jpeg" alt="Prancha com arte azul no muro de concreto" loading="lazy"/></div><div class="fit" style="--ar:1080/1080"><img class="bw" src="/images/IMG_6883.jpeg" alt="Prancha verde-petróleo no muro de concreto" loading="lazy"/></div><div class="fit" style="--ar:586/798"><img class="bw" src="/images/baltazar/baltz-009.jpeg" alt="Prancha preta no muro de concreto" loading="lazy"/></div></div>
   <div class="band"><p>Algumas que já saíram daqui, feitas uma de cada vez.</p></div></div>
   <div class="folio"><span>Baltazar Customs</span><span>08</span></div>
 </div>
@@ -254,7 +256,7 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
 </div>
 
 <div class="page odd-shadow">
-  <div class="full"><div class="fit bw"><img src="/images/surf/surf-6888.jpg" alt="César Baltazar surfando na Indonésia" loading="lazy"/></div>
+  <div class="full"><div class="fit bw"><img src="/images/surf/g/surf-6888.jpg" alt="César Baltazar surfando na Indonésia" loading="lazy"/></div>
   <div class="band"><p><b>05 · Na água.</b> O César numa onda na Indonésia, com uma prancha que ele mesmo fez.</p></div></div>
   <div class="folio"><span>Baltazar Customs</span><span>11</span></div>
 </div>

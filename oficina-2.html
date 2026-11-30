@@ -162,7 +162,9 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
   .cols p:first-child { margin-top: calc(3.5 * var(--u)); }
 }
 /* celular bem alto: fotos da colagem maiores pra ocupar a página */
-@container (max-aspect-ratio: 11/20) { .page * { --k: 1.22; } }
+@container (max-aspect-ratio: 11/20) { .page * { --k: 1.22; }
+  .full .grid.prop { grid-template-rows: none !important; grid-auto-rows: auto; align-content: center; }
+  .full .grid.prop .fit { aspect-ratio: var(--ar); } }
 /* celular baixo: os desenhos grandes saem das páginas de texto pra não cobrir o texto */
 @container (max-aspect-ratio: 7/10) and (max-height: 760px) { .stamp.tx { display: none; } }
 </style>
@@ -187,8 +189,8 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
   <li data-go="5"><span>02</span><span>Plaina e lixa</span></li>
   <li data-go="6"><span>03</span><span>A bancada</span></li>
   <li data-go="8"><span>04</span><span>A arte</span></li>
-  <li data-go="10"><span>05</span><span>Prontas</span></li>
-  <li data-go="12"><span>06</span><span>Na água</span></li>
+  <li data-go="11"><span>05</span><span>Prontas</span></li>
+  <li data-go="13"><span>06</span><span>Na água</span></li>
 </ul>
 </div><div class="folio"><span>Baltazar Customs</span><span>02</span></div></div>
 
@@ -229,7 +231,7 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
 </div>
 
 <div class="page even-shadow">
-  <div class="full"><div class="grid" style="--c:2"><div class="fit"><img class="" src="/images/atelie/moldes-parede.jpg" alt="Moldes de outline encostados na parede" loading="lazy"/></div><div class="fit"><img class="" src="/images/atelie/parede-rabiscos.jpg" alt="Medidas anotadas a lápis na parede" loading="lazy"/></div></div>
+  <div class="full"><div class="grid" style="--c:2"><div class="fit" style="--ar:576/1024"><img class="" src="/images/atelie/moldes-parede.jpg" alt="Moldes de outline encostados na parede" loading="lazy"/></div><div class="fit" style="--ar:576/1024"><img class="" src="/images/atelie/parede-rabiscos.jpg" alt="Medidas anotadas a lápis na parede" loading="lazy"/></div></div>
   <div class="band"><p>Os moldes ficam encostados na parede. Do lado, medidas anotadas a lápis pra próxima prancha.</p></div></div>
   <div class="folio"><span>Baltazar Customs</span><span>08</span></div>
 </div>
@@ -248,26 +250,26 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
 </div>
 
 <div class="page odd-shadow">
-  <div class="full"><div class="grid" style="--c:2"><div class="fit"><img class="" src="/images/atelie/pranchas-prontas.jpg" alt="Três pranchas Baltazar prontas na parede verde" loading="lazy"/></div><div class="fit"><img class="bw" src="/images/atelie/rack-pranchas.jpg" alt="Rack de pranchas no ateliê" loading="lazy"/></div><div class="fit"><img class="" src="/images/atelie/prancha-parede.jpg" alt="Prancha encostada no canto da sala de shape" loading="lazy"/></div><div class="fit"><img class="" src="/images/atelie/sala-de-shape.jpg" alt="O César na sala de shape, com pranchas na parede" loading="lazy"/></div></div>
-  <div class="band"><p><b>05 · Prontas.</b> Ou quase. Cada uma passou pelas mãos do César, do bloco até aqui.</p></div></div>
+  <div class="full"><div class="fit"><img src="/images/atelie/cesar-arte-prancha.jpg" alt="César ajeitando uma prancha com arte de traço preto na parede" loading="lazy"/></div>
+  <div class="band"><p>O César ajeitando uma prancha com arte em traço preto.</p></div></div>
   <div class="folio"><span>Mão na massa</span><span>11</span></div>
 </div>
 
 <div class="page even-shadow">
-  <div class="full"><div class="fit bw"><img src="/images/atelie/cesar-bracos.jpg" alt="César Baltazar na sala de shape, de braços pra cima" loading="lazy"/></div>
-  <div class="band"><p>O César na sala de shape, com o bloco na frente e as pranchas na parede.</p></div></div>
+  <div class="full"><div class="grid" style="--c:2"><div class="fit" style="--ar:768/1024"><img class="" src="/images/atelie/pranchas-prontas.jpg" alt="Três pranchas Baltazar prontas na parede verde" loading="lazy"/></div><div class="fit" style="--ar:576/1024"><img class="bw" src="/images/atelie/rack-pranchas.jpg" alt="Rack de pranchas no ateliê" loading="lazy"/></div><div class="fit" style="--ar:576/1024"><img class="" src="/images/atelie/prancha-parede.jpg" alt="Prancha encostada no canto da sala de shape" loading="lazy"/></div><div class="fit" style="--ar:576/1024"><img class="" src="/images/atelie/sala-de-shape.jpg" alt="O César na sala de shape, com pranchas na parede" loading="lazy"/></div></div>
+  <div class="band"><p><b>05 · Prontas.</b> Ou quase. Cada uma passou pelas mãos do César, do bloco até aqui.</p></div></div>
   <div class="folio"><span>Baltazar Customs</span><span>12</span></div>
 </div>
 
 <div class="page odd-shadow">
-  <div class="full"><div class="grid stack" style="--c:2"><div class="fit wide"><img class="" src="/images/surf/hugo-carmo-1.jpg" alt="Hugo Carmo surfando" loading="lazy"/></div><div class="fit"><img class="" src="/images/surf/hugo-carmo-2.jpg" alt="Hugo Carmo surfando" loading="lazy"/></div><div class="fit"><img class="" src="/images/surf/hugo-carmo-3.jpg" alt="Hugo Carmo surfando" loading="lazy"/></div></div>
-  <div class="band"><p><b>06 · Na água.</b> Hugo Carmo.</p></div></div>
-  <div class="folio"><span>Mão na massa</span><span>13</span></div>
+  <div class="full"><div class="fit bw"><img src="/images/atelie/cesar-bracos.jpg" alt="César Baltazar na sala de shape, de braços pra cima" loading="lazy"/></div>
+  <div class="band"><p>O César na sala de shape, com o bloco na frente e as pranchas na parede.</p></div></div>
+  <div class="folio"><span>Baltazar Customs</span><span>13</span></div>
 </div>
 
 <div class="page even-shadow">
-  <div class="full"><div class="grid" style="--c:1"><div class="fit"><img class="" src="/images/surf/lucas-carmo-1.jpg" alt="Lucas Carmo surfando um tubo" loading="lazy"/></div><div class="fit"><img class="" src="/images/surf/lucas-carmo-2.jpg" alt="Lucas Carmo surfando um tubo" loading="lazy"/></div></div>
-  <div class="band"><p>Lucas Carmo.</p></div></div>
+  <div class="full"><div class="grid prop" style="--c:2;grid-template-rows:2.56fr 1.28fr 1fr"><div class="fit wide" style="--ar:2000/1328"><img class="" src="/images/surf/g/hugo-carmo-1.jpg" alt="Hugo Carmo surfando" loading="lazy"/></div><div class="fit" style="--ar:2000/1348"><img class="" src="/images/surf/g/hugo-carmo-2.jpg" alt="Hugo Carmo surfando" loading="lazy"/></div><div class="fit" style="--ar:2000/1264"><img class="" src="/images/surf/g/hugo-carmo-3.jpg" alt="Hugo Carmo surfando" loading="lazy"/></div><div class="fit" style="--ar:2000/1060"><img class="" src="/images/surf/g/lucas-carmo-1.jpg" alt="Lucas Carmo surfando um tubo" loading="lazy"/></div><div class="fit" style="--ar:2000/1014"><img class="" src="/images/surf/g/lucas-carmo-2.jpg" alt="Lucas Carmo surfando um tubo" loading="lazy"/></div></div>
+  <div class="band"><p><b>06 · Na água.</b> Hugo Carmo nas três de cima, Lucas Carmo nas duas de baixo.</p></div></div>
   <div class="folio"><span>Baltazar Customs</span><span>14</span></div>
 </div>
 

@@ -159,7 +159,9 @@ body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans
   .cols p:first-child { margin-top: calc(3.5 * var(--u)); }
 }
 /* celular bem alto: fotos da colagem maiores pra ocupar a página */
-@container (max-aspect-ratio: 11/20) { .page * { --k: 1.22; } }
+@container (max-aspect-ratio: 11/20) { .page * { --k: 1.22; }
+  .full .grid.prop { grid-template-rows: none !important; grid-auto-rows: auto; align-content: center; }
+  .full .grid.prop .fit { aspect-ratio: var(--ar); } }
 /* celular baixo: os desenhos grandes saem das páginas de texto pra não cobrir o texto */
 @container (max-aspect-ratio: 7/10) and (max-height: 760px) { .stamp.tx { display: none; } }
 """
@@ -241,10 +243,14 @@ def feature_page(i, left, img, alt, eyebrow, title, caption, inset=None, bw=Fals
 </div>'''
 
 
-def grid_page(i, left, imgs, cols, caption, stack=False):
-    cells = ''.join(f'<div class="fit{" wide" if "wide" in cls else ""}"><img class="{cls.replace("wide", "").strip()}" src="{src}" alt="{alt}" loading="lazy"/></div>' for src, alt, cls in imgs)
+def grid_page(i, left, imgs, cols, caption, stack=False, rows=None):
+    def ar(src):
+        from PIL import Image
+        w, h = Image.open(ROOT / src.lstrip('/')).size
+        return f'{w}/{h}'
+    cells = ''.join(f'<div class="fit{" wide" if "wide" in cls else ""}" style="--ar:{ar(src)}"><img class="{cls.replace("wide", "").strip()}" src="{src}" alt="{alt}" loading="lazy"/></div>' for src, alt, cls in imgs)
     return f'''<div class="page {side(i)}">
-  <div class="full"><div class="grid{" stack" if stack else ""}" style="--c:{cols}">{cells}</div>
+  <div class="full"><div class="grid{" stack" if stack else ""}{" prop" if rows else ""}" style="--c:{cols}{f';grid-template-rows:{rows}' if rows else ''}">{cells}</div>
   <div class="band"><p>{caption}</p></div></div>
   {folio(i, left)}
 </div>'''
@@ -337,7 +343,7 @@ def edicao1():
                           'A arte', 'Antes da resina.',
                           'A arte vai no bloco antes da laminação, escolhida junto com quem encomendou a prancha.',
                           inset=(O + 'arte-cruz.jpg', 'Detalhe da cruz Baltazar Customs na laminação colorida', 28, '3/4', -4)))
-    p.append(bleed_page(11, '/images/surf/surf-6888.jpg', 'César Baltazar surfando na Indonésia',
+    p.append(bleed_page(11, '/images/surf/g/surf-6888.jpg', 'César Baltazar surfando na Indonésia',
                         '<b>05 · Na água.</b> O César numa onda na Indonésia, com uma prancha que ele mesmo fez.', bw=True, right=True))
     p.append(text_page(12, L2, '''<div class="quote" style="display:flex;flex-direction:column;flex:1">
 <blockquote>“Uma prancha deve ser tanto uma obra de arte na parede quanto uma ferramenta na água.”</blockquote>
@@ -363,8 +369,8 @@ def edicao2():
   <li data-go="5"><span>02</span><span>Plaina e lixa</span></li>
   <li data-go="6"><span>03</span><span>A bancada</span></li>
   <li data-go="8"><span>04</span><span>A arte</span></li>
-  <li data-go="10"><span>05</span><span>Prontas</span></li>
-  <li data-go="12"><span>06</span><span>Na água</span></li>
+  <li data-go="11"><span>05</span><span>Prontas</span></li>
+  <li data-go="13"><span>06</span><span>Na água</span></li>
 </ul>''', stamp('surfer-white.png', 40, rx='5%', by='9%', r=-4, o=.9)))
     p.append(text_page(3, M1, '''<span class="eyebrow">01 · O bloco</span>
 <h2 class="serif">Na primeira visita, a gente trocou ideia. Na segunda, foi mão na massa.</h2>
@@ -398,24 +404,24 @@ def edicao2():
     p.append(feature_page(10, M2, A + 'arte-tigre.jpg', 'Arte do tigre Baltazar Customs na prancha',
                           'A arte', 'O tigre.',
                           'O tigre da marca, desenhado na prancha.'))
-    p.append(grid_page(11, M1, [
+    p.append(full_page(11, M1, A + 'cesar-arte-prancha.jpg', 'César ajeitando uma prancha com arte de traço preto na parede',
+                       'O César ajeitando uma prancha com arte em traço preto.'))
+    p.append(grid_page(12, M2, [
         (A + 'pranchas-prontas.jpg', 'Três pranchas Baltazar prontas na parede verde', ''),
         (A + 'rack-pranchas.jpg', 'Rack de pranchas no ateliê', 'bw'),
         (A + 'prancha-parede.jpg', 'Prancha encostada no canto da sala de shape', ''),
         (A + 'sala-de-shape.jpg', 'O César na sala de shape, com pranchas na parede', ''),
     ], 2, '<b>05 · Prontas.</b> Ou quase. Cada uma passou pelas mãos do César, do bloco até aqui.'))
-    p.append(bleed_page(12, A + 'cesar-bracos.jpg', 'César Baltazar na sala de shape, de braços pra cima',
-                        'O César na sala de shape, com o bloco na frente e as pranchas na parede.', bw=True, pos='50% 30%'))
+    p.append(bleed_page(13, A + 'cesar-bracos.jpg', 'César Baltazar na sala de shape, de braços pra cima',
+                        'O César na sala de shape, com o bloco na frente e as pranchas na parede.', bw=True))
     S = '/images/surf/'
-    p.append(grid_page(13, M1, [
-        (S + 'hugo-carmo-1.jpg', 'Hugo Carmo surfando', 'wide'),
-        (S + 'hugo-carmo-2.jpg', 'Hugo Carmo surfando', ''),
-        (S + 'hugo-carmo-3.jpg', 'Hugo Carmo surfando', ''),
-    ], 2, '<b>06 · Na água.</b> Hugo Carmo.', stack=True))
     p.append(grid_page(14, M2, [
-        (S + 'lucas-carmo-1.jpg', 'Lucas Carmo surfando um tubo', ''),
-        (S + 'lucas-carmo-2.jpg', 'Lucas Carmo surfando um tubo', ''),
-    ], 1, 'Lucas Carmo.'))
+        (S + 'g/hugo-carmo-1.jpg', 'Hugo Carmo surfando', 'wide'),
+        (S + 'g/hugo-carmo-2.jpg', 'Hugo Carmo surfando', ''),
+        (S + 'g/hugo-carmo-3.jpg', 'Hugo Carmo surfando', ''),
+        (S + 'g/lucas-carmo-1.jpg', 'Lucas Carmo surfando um tubo', ''),
+        (S + 'g/lucas-carmo-2.jpg', 'Lucas Carmo surfando um tubo', ''),
+    ], 2, '<b>06 · Na água.</b> Hugo Carmo nas três de cima, Lucas Carmo nas duas de baixo.', rows='2.56fr 1.28fr 1fr'))
     p.append(steps_page(15, M1, 'A sua prancha', 'A próxima pode ser a sua.', '/oficina', 'Ler a edição nº 01'))
     p.append(back([('/oficina', 'Edição anterior: O espaço do shaper'), ('/', 'baltazarcustomssurfboards.com')]))
     return p
