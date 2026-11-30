@@ -506,67 +506,76 @@ Hoje ele está na sala de shape dele, no Recreio, fazendo prancha à mão, uma d
 <!-- O ESPAÇO DO SHAPER: chamada pra revista (/oficina) -->
 <section id="oficina" class="scroll-mt-20 py-24 md:py-40 bg-[#e9e7e2] px-5 md:px-10 overflow-hidden">
 <style>
-#oficina .shelf { position: relative; max-width: 760px; margin: 0 auto; padding: 0 4%; }
-#oficina .shelf-row { position: relative; z-index: 2; display: flex; justify-content: center; align-items: flex-end; gap: clamp(28px, 7vw, 72px); }
-#oficina .mag { display: block; width: clamp(140px, 38vw, 250px); text-decoration: none; transform: rotate(var(--lean)); transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.3,.7,.2,1); }
-#oficina .mag-cover { position: relative; display: block; aspect-ratio: 3/4; overflow: hidden; background: #1a1c1c; border-radius: 1px 3px 3px 1px;
-  box-shadow: 0 1px 0 rgba(0,0,0,.25), 10px 14px 24px -6px rgba(26,28,28,.45); transition: box-shadow .45s; }
-#oficina .mag-cover > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .9; }
-#oficina .mag-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.82), rgba(0,0,0,0) 55%), linear-gradient(105deg, rgba(255,255,255,.18), rgba(255,255,255,0) 35%); }
-#oficina .mag-spine { position: absolute; top: 0; bottom: 0; left: 0; width: 6%; background: linear-gradient(to right, rgba(0,0,0,.45), rgba(255,255,255,.12) 60%, rgba(0,0,0,0)); }
-#oficina .mag-logo { position: absolute; top: 7%; left: 10%; width: 36%; }
-#oficina .mag-txt { position: absolute; left: 10%; right: 8%; bottom: 8%; color: #fff; }
-#oficina .mag-ed { display: block; font: 500 9px/1.4 'Work Sans', sans-serif; letter-spacing: .22em; text-transform: uppercase; opacity: .9; }
-#oficina .mag-title { display: block; font-family: 'Newsreader', serif; font-size: clamp(20px, 5.2vw, 32px); line-height: .98; margin-top: 6px; letter-spacing: -.02em; }
-#oficina .mag-cta { display: block; margin-top: 44px; text-decoration: none; text-align: center; font: 500 10px/1.4 'Work Sans', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #1a1c1c; }
-#oficina .plank { position: relative; z-index: 1; height: 22px; margin: -4px -2% 0; border-radius: 2px;
-  background: linear-gradient(to bottom, #8a5f3c 0, #74502f 30%, #5a3c22 100%);
-  box-shadow: 0 2px 0 #3d2816, 0 22px 30px -10px rgba(26,28,28,.55); }
+#oficina .case { --H: 360px; --S: 46px; --C: 270px; position: relative; max-width: 980px; margin: 0 auto; }
+@media (max-width: 640px) { #oficina .case { --H: 250px; --S: 34px; --C: 188px; } #oficina .deco.wide-only { display: none; } }
+#oficina .case-back { position: absolute; left: 0; right: 0; top: -36px; bottom: 22px; border-radius: 3px;
+  background: linear-gradient(to bottom, #d9d4ca, #cfc9bd); box-shadow: inset 0 18px 30px -12px rgba(26,28,28,.35), inset 0 0 0 1px rgba(26,28,28,.06); }
+#oficina .row { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: center; gap: 3px; padding: 0 4%; }
+#oficina .deco { position: relative; flex: none; width: var(--w); height: var(--h); background: var(--c); border-radius: 2px 2px 0 0;
+  box-shadow: inset -3px 0 0 rgba(0,0,0,.12), inset 3px 0 0 rgba(255,255,255,.08); transform-origin: 100% 100%; }
+#oficina .deco::before, #oficina .deco::after { content: ''; position: absolute; left: 0; right: 0; height: 3px; background: rgba(0,0,0,.14); }
+#oficina .deco::before { top: 14%; } #oficina .deco::after { bottom: 14%; }
+#oficina .deco.lean { transform: rotate(-7deg); margin-left: 10px; }
+#oficina .bookend { flex: none; width: calc(var(--H) * .42); height: auto; margin: 0 6px; align-self: flex-end; filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+#oficina .bookend.flip { transform: scaleX(-1); }
+#oficina .mag3d { position: relative; flex: none; width: var(--S); height: var(--H); perspective: 1600px; perspective-origin: 50% 30%; z-index: 3; text-decoration: none; color: inherit; outline: none; }
+#oficina .box { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(calc(var(--C) / -2)); transition: transform .75s cubic-bezier(.3,.7,.2,1); }
+#oficina .face { position: absolute; top: 0; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+#oficina .spine { left: 0; width: var(--S); transform: translateZ(calc(var(--C) / 2)); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 12px 0 10px;
+  box-shadow: inset -4px 0 6px -3px rgba(0,0,0,.45), inset 4px 0 6px -4px rgba(255,255,255,.25); }
+#oficina .spine.dark { background: #141515; color: #f3f1ec; }
+#oficina .spine.light { background: #ece6d8; color: #1a1c1c; }
+#oficina .spine img { width: 72%; height: auto; }
+#oficina .spine .t { writing-mode: vertical-rl; font-family: 'Newsreader', serif; font-size: calc(var(--S) * .46); line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+#oficina .spine .n { font: 500 calc(var(--S) * .2)/1 'Work Sans', sans-serif; letter-spacing: .08em; }
+#oficina .cover { left: calc((var(--S) - var(--C)) / 2); width: var(--C); transform: rotateY(90deg) translateZ(calc(var(--S) / 2)); background: #111; color: #fff; }
+#oficina .cover > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#oficina .cover .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,0) 55%), linear-gradient(105deg, rgba(255,255,255,.14), rgba(255,255,255,0) 35%); }
+#oficina .cover .logo { position: absolute; top: 7%; left: 9%; width: 36%; }
+#oficina .cover .txt { position: absolute; left: 9%; right: 8%; bottom: 8%; }
+#oficina .cover .ed { display: block; font: 500 9px/1.4 'Work Sans', sans-serif; letter-spacing: .22em; text-transform: uppercase; opacity: .92; }
+#oficina .cover .ti { display: block; font-family: 'Newsreader', serif; font-size: calc(var(--C) * .12); line-height: .98; margin-top: 6px; letter-spacing: -.02em; }
+#oficina .cover .su { display: block; font: 500 9px/1.4 'Work Sans', sans-serif; letter-spacing: .2em; text-transform: uppercase; margin-top: 10px; opacity: .85; }
+#oficina .mag3d:hover, #oficina .mag3d:focus-visible, #oficina .mag3d.open { z-index: 10; }
+#oficina .mag3d:hover .box, #oficina .mag3d:focus-visible .box, #oficina .mag3d.open .box { transform: translateY(-22px) translateZ(calc(36px - var(--S) / 2)) rotateY(-90deg); }
+#oficina .mag3d:focus-visible .cover { outline: 2px solid #1a1c1c; outline-offset: 4px; }
+#oficina .plank { position: relative; z-index: 1; height: 22px; border-radius: 2px; background: linear-gradient(to bottom, #8a5f3c 0, #74502f 30%, #5a3c22 100%); box-shadow: 0 2px 0 #3d2816, 0 22px 30px -10px rgba(26,28,28,.55); }
 #oficina .plank::before { content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: .35;
   background: repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 1px, transparent 1px 37px), repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 2px, transparent 2px 91px); }
-#oficina .plank::after { content: ''; position: absolute; left: 8%; right: 8%; top: 100%; height: 26px;
-  background: linear-gradient(to right, transparent 0 6%, #4a321d 6% 8%, transparent 8% 92%, #4a321d 92% 94%, transparent 94%); clip-path: polygon(0 0,100% 0,100% 100%,0 100%); }
-#oficina .shelf-ctas { position: relative; display: flex; justify-content: center; gap: clamp(28px, 7vw, 72px); padding: 0 4%; }
-#oficina .mag-sub { display: block; font-family: 'Newsreader', serif; font-size: 19px; letter-spacing: -.01em; text-transform: none; margin-bottom: 6px; }
-#oficina .mag-cta:hover { opacity: .65; }
-#oficina .shelf-ctas .mag-cta { width: clamp(140px, 38vw, 250px); }
-@media (hover: hover) {
-  #oficina .mag:hover { transform: translateY(-14px) rotate(0deg); }
-  #oficina .mag:hover .mag-cover { box-shadow: 0 1px 0 rgba(0,0,0,.25), 14px 30px 40px -8px rgba(26,28,28,.5); }
-}
-#oficina .mag:focus-visible { outline: 2px solid #1a1c1c; outline-offset: 6px; }
-@media (prefers-reduced-motion: reduce) { #oficina .mag, #oficina .mag-cover { transition: none; } }
+#oficina .hint { margin-top: 34px; text-align: center; font: 400 13px/1.5 'Work Sans', sans-serif; color: #55575a; }
+#oficina .hint .m { display: none; }
+@media (hover: none) { #oficina .hint .d { display: none; } #oficina .hint .m { display: inline; } }
+@media (prefers-reduced-motion: reduce) { #oficina .box { transition: none; } }
 </style>
 <div class="max-w-7xl mx-auto">
 <div class="text-center max-w-2xl mx-auto mb-14 md:mb-20">
 <span class="font-sans uppercase text-[10px] tracking-[0.2em] text-neutral-500 mb-3 md:mb-5 block">A revista do ateliê</span>
 <h2 class="font-serif text-4xl md:text-6xl leading-tight mb-5">Escolha uma edição.</h2>
-<p class="font-sans text-sm md:text-base text-neutral-700 leading-relaxed">Duas visitas à sala de shape do César. Na primeira, a gente trocou ideia com ele e conheceu a história dele. Na segunda, foi mão na massa, com o César fazendo uma prancha na nossa frente. Toque na capa pra folhear.</p>
+<p class="font-sans text-sm md:text-base text-neutral-700 leading-relaxed">Duas visitas à sala de shape do César. Na primeira, a gente trocou ideia com ele e conheceu a história dele. Na segunda, foi mão na massa, com o César fazendo uma prancha na nossa frente.</p>
 </div>
-<div class="shelf">
-<div class="shelf-row">
-<a href="/oficina" class="mag" style="--lean:-2.5deg" aria-label="Folhear a edição nº 01, O espaço do shaper">
-<span class="mag-cover">
-<img src="/images/oficina/sala-de-shape.jpg" alt="" loading="lazy"/>
-<span class="mag-shade"></span>
-<img class="mag-logo" src="/images/brand/logo-oval-white.png" alt=""/>
-<span class="mag-txt"><span class="mag-ed">Edição nº 01</span><span class="mag-title">O espaço do shaper</span></span>
-<span class="mag-spine"></span>
+<div class="case">
+<div class="case-back" aria-hidden="true"></div>
+<div class="row"><span class="deco wide-only" style="--w:26px;--h:calc(var(--H) * 0.8);--c:#c9bfa8" aria-hidden="true"></span><span class="deco wide-only" style="--w:34px;--h:calc(var(--H) * 0.9);--c:#1f2a33" aria-hidden="true"></span><span class="deco wide-only" style="--w:20px;--h:calc(var(--H) * 0.68);--c:#7a6a52" aria-hidden="true"></span><span class="deco " style="--w:28px;--h:calc(var(--H) * 0.78);--c:#2f4a3a" aria-hidden="true"></span><span class="deco wide-only" style="--w:22px;--h:calc(var(--H) * 0.7);--c:#b89a6c" aria-hidden="true"></span><span class="deco " style="--w:32px;--h:calc(var(--H) * 0.86);--c:#2a2a2a" aria-hidden="true"></span><span class="deco wide-only" style="--w:24px;--h:calc(var(--H) * 0.74);--c:#e2dccd" aria-hidden="true"></span><img class="bookend" src="/images/brand/tiger-black.png" alt="" aria-hidden="true"/><a class="mag3d" href="/oficina" aria-label="Folhear a edição nº 01, O espaço do shaper">
+<span class="box">
+<span class="face spine dark"><img src="/images/brand/logo-oval-white.png" alt=""/><span class="t">O espaço do shaper</span><span class="n">Nº 01</span></span>
+<span class="face cover"><img src="/images/oficina/sala-de-shape.jpg" alt="" loading="lazy"/><span class="shade"></span><img class="logo" src="/images/brand/logo-oval-white.png" alt=""/><span class="txt"><span class="ed">Edição nº 01</span><span class="ti">O espaço do shaper</span><span class="su">Primeira visita</span></span></span>
 </span>
-</a>
-<a href="/oficina-2" class="mag" style="--lean:2deg" aria-label="Folhear a edição nº 02, Mão na massa">
-<span class="mag-cover">
-<img src="/images/atelie/cesar-shapeando.jpg" alt="" loading="lazy"/>
-<span class="mag-shade"></span>
-<img class="mag-logo" src="/images/brand/logo-oval-white.png" alt=""/>
-<span class="mag-txt"><span class="mag-ed">Edição nº 02</span><span class="mag-title">Mão na massa</span></span>
-<span class="mag-spine"></span>
+</a><a class="mag3d" href="/oficina-2" aria-label="Folhear a edição nº 02, Mão na massa">
+<span class="box">
+<span class="face spine light"><img src="/images/brand/logo-oval-black.png" alt=""/><span class="t">Mão na massa</span><span class="n">Nº 02</span></span>
+<span class="face cover"><img src="/images/atelie/cesar-shapeando.jpg" alt="" loading="lazy"/><span class="shade"></span><img class="logo" src="/images/brand/logo-oval-white.png" alt=""/><span class="txt"><span class="ed">Edição nº 02</span><span class="ti">Mão na massa</span><span class="su">Segunda visita</span></span></span>
 </span>
-</a>
-</div>
+</a><span class="deco " style="--w:30px;--h:calc(var(--H) * 0.82);--c:#8a4b2a" aria-hidden="true"></span><span class="deco wide-only" style="--w:22px;--h:calc(var(--H) * 0.72);--c:#d9cfb8" aria-hidden="true"></span><span class="deco lean wide-only" style="--w:26px;--h:calc(var(--H) * 0.66);--c:#3b3b3b" aria-hidden="true"></span><span class="deco wide-only" style="--w:32px;--h:calc(var(--H) * 0.88);--c:#2f4a3a" aria-hidden="true"></span><span class="deco wide-only" style="--w:24px;--h:calc(var(--H) * 0.76);--c:#e6e0d2" aria-hidden="true"></span><span class="deco wide-only" style="--w:28px;--h:calc(var(--H) * 0.84);--c:#232323" aria-hidden="true"></span></div>
 <div class="plank" aria-hidden="true"></div>
-<div class="shelf-ctas"><a class="mag-cta" href="/oficina"><span class="mag-sub">Troca de ideia</span>Folhear &rarr;</a><a class="mag-cta" href="/oficina-2"><span class="mag-sub">Mão na massa</span>Folhear &rarr;</a></div>
 </div>
+<p class="hint"><span class="d">Passe o mouse numa revista pra ver a capa. Clique pra folhear.</span><span class="m">Toque numa revista pra ver a capa. Toque de novo pra folhear.</span></p>
+<script>
+(function(){var mags=document.querySelectorAll('#oficina .mag3d');
+mags.forEach(function(a){a.addEventListener('click',function(e){
+  if(matchMedia('(hover: none)').matches&&!a.classList.contains('open')){e.preventDefault();mags.forEach(function(x){x.classList.remove('open')});a.classList.add('open');}
+});});
+document.addEventListener('click',function(e){if(!e.target.closest('#oficina .mag3d'))mags.forEach(function(x){x.classList.remove('open')});});})();
+</script>
 </div>
 </section>
 
