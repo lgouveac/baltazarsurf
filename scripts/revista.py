@@ -334,7 +334,7 @@ def edicao1():
         ('/images/baltazar/baltz-009.jpeg', 'Prancha preta no muro de concreto', 'bw'),
     ], 2, 'Algumas que já saíram daqui. Uma de cada vez, nenhuma repetida.'))
     p.append(text_page(9, L1, '''<span class="eyebrow">04 · Quem é o César</span>
-<h2 class="serif">Aí veio o currículo.</h2>
+<h2 class="serif">Aí veio a trajetória.</h2>
 <div class="cols"><p>O César foi surfista profissional. Rodou campeonato e competiu em Pipeline, no Havaí. É, aquela Pipeline.</p>
 <p>Depois, a virada que ninguém esperava. Chef de cozinha em Nova York e em Bali, num restaurante de sushi.</p>
 <p>Parece aleatório. Não é. Peixe cru e bloco de espuma pedem a mesma coisa, mão firme, paciência e zero pressa. E quem já remou numa onda de Pipeline sabe muito bem o que uma prancha precisa aguentar.</p></div>''',
