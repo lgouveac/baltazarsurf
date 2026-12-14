@@ -24,7 +24,7 @@ create table if not exists public.leads (
   referencias jsonb not null default '[]'::jsonb,
   origem      text
 );
--- Jogo de quilhas Baltazar pedido no formulário (FCS II ou Futures; vazio = não quis).
+-- Jogo de quilhas Baltazar pedido no formulário ("Jogo · Sistema"; vazio = não quis).
 alter table public.leads add column if not exists kit_quilhas text;
 alter table public.leads enable row level security;
 
@@ -115,7 +115,7 @@ returns setof public.proposals language sql security definer set search_path = p
          escolha_cores = case when escolhe_cores then coalesce(escolha_cores, left(nullif(trim(cores), ''), 1500)) else escolha_cores end,
          escolha_quilhas = case when escolhe_quilhas then coalesce(escolha_quilhas, left(nullif(trim(quilhas), ''), 400)) else escolha_quilhas end,
          -- jogo de quilhas: o cliente adiciona (ou escolhe o sistema do jogo incluído); só FCS II ou Futures
-         escolha_kit = case when (not kit_incluido or kit_sistema is null) and kit in ('FCS II', 'Futures')
+         escolha_kit = case when (not kit_incluido or kit_sistema is null or kit_sistema !~ ' · ') and (kit ~ '^(Triquilha|Twin|Twin \+ 1|Quad) · (FCS II|Futures)$' or kit = 'Single fin · Caixa US')
                             then coalesce(escolha_kit, kit) else escolha_kit end
    where id = t and status in ('enviada','aceita')
   returning *;

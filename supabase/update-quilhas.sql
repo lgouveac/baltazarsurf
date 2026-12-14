@@ -1,4 +1,4 @@
--- Jogo de quilhas Baltazar (R$ 450, FCS II ou Futures) no pedido e na proposta.
+-- Jogos de quilhas Baltazar (catálogo em js/quilhas.js) no pedido e na proposta.
 -- Pode rodar no SQL Editor do Supabase; rodar de novo não estraga nada.
 alter table public.leads add column if not exists kit_quilhas text;
 alter table public.proposals add column if not exists kit_incluido boolean not null default false;
@@ -15,7 +15,7 @@ returns setof public.proposals language sql security definer set search_path = p
          aceito_nome = coalesce(aceito_nome, left(nullif(trim(nome), ''), 120)),
          escolha_cores = case when escolhe_cores then coalesce(escolha_cores, left(nullif(trim(cores), ''), 1500)) else escolha_cores end,
          escolha_quilhas = case when escolhe_quilhas then coalesce(escolha_quilhas, left(nullif(trim(quilhas), ''), 400)) else escolha_quilhas end,
-         escolha_kit = case when (not kit_incluido or kit_sistema is null) and kit in ('FCS II', 'Futures')
+         escolha_kit = case when (not kit_incluido or kit_sistema is null or kit_sistema !~ ' · ') and (kit ~ '^(Triquilha|Twin|Twin \+ 1|Quad) · (FCS II|Futures)$' or kit = 'Single fin · Caixa US')
                             then coalesce(escolha_kit, kit) else escolha_kit end
    where id = t and status in ('enviada','aceita')
   returning *;

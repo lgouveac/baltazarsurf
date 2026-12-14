@@ -9,6 +9,7 @@ const SUPA = 'https://eylnwwerbssfaaaxsccw.supabase.co';
 const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5bG53d2VyYnNzZmFhYXhzY2N3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MDU3NjYsImV4cCI6MjA5NzI4MTc2Nn0.XMYTNxGEj5Jjt89Q9GCQasnD9sR9q0lt4wdlXUNrJgc';
 const SITE = 'https://www.baltazarcustomssurfboards.com';
 
+const QUILHAS = require('../js/quilhas.js');
 const brl = (n) => 'R$ ' + Number(n || 0).toLocaleString('pt-BR');
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -22,7 +23,8 @@ module.exports = async (req, res) => {
     const nome = String(body.nome || '').trim().slice(0, 120);
     const cores = String(body.cores || '').trim().slice(0, 1500);
     const quilhas = String(body.quilhas || '').trim().slice(0, 400);
-    const kit = ['FCS II', 'Futures'].indexOf(String(body.kit || '').trim()) >= 0 ? String(body.kit).trim() : null;
+    const kitInfo = QUILHAS.ler(String(body.kit || '').slice(0, 40));
+    const kit = kitInfo ? kitInfo.texto : null;
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t)) { res.status(400).json({ ok: false, error: 'token_invalido' }); return; }
     if (!nome) { res.status(400).json({ ok: false, error: 'nome_obrigatorio' }); return; }
 
@@ -48,11 +50,12 @@ module.exports = async (req, res) => {
       const FROM = process.env.LEAD_FROM || 'Baltazar Customs <pedidos@baltazarcustomssurfboards.com>';
       const itens = Array.isArray(p.itens) ? p.itens : [];
       // jogo de quilhas: incluído pelo shaper (já no preço) ou adicionado pelo cliente agora
-      const kitPreco = Number(p.kit_preco || 450);
+      const kitEsc = QUILHAS.ler(p.escolha_kit);
       const kitAdd = !p.kit_incluido && !!p.escolha_kit;
-      const totalFinal = p.preco_final + (kitAdd ? kitPreco : 0);
-      const kitTxt = p.kit_incluido ? 'incluído na proposta · ' + (p.kit_sistema || p.escolha_kit || 'sistema a combinar')
-        : (kitAdd ? 'cliente adicionou · ' + p.escolha_kit + ' (+' + brl(kitPreco) + ')' : '');
+      const kitPreco = kitAdd && kitEsc && kitEsc.jogo.preco ? kitEsc.jogo.preco : 0;   // sob consulta não soma
+      const totalFinal = p.preco_final + kitPreco;
+      const kitTxt = p.kit_incluido ? 'incluído na proposta · ' + (p.escolha_kit || p.kit_sistema || 'Triquilha, sistema a combinar')
+        : (kitAdd ? 'cliente adicionou · ' + p.escolha_kit + ' · ' + (kitEsc ? QUILHAS.precoTxt(kitEsc.jogo) : '') : '');
       const quando = new Date(p.aceito_em || Date.now()).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' }) + ' (Rio)';
       const row = (k, v) => v ? `<tr><td style="padding:5px 14px 5px 0;color:#777;font:13px sans-serif;vertical-align:top;white-space:nowrap">${k}</td><td style="padding:5px 0;font:13px sans-serif;color:#111"><strong>${esc(v)}</strong></td></tr>` : '';
       const html = `
@@ -69,7 +72,7 @@ module.exports = async (req, res) => {
             ${row('Valor de tabela', brl(p.preco_tabela))}${row('Desconto', p.desconto_pct ? p.desconto_pct + '%' + (p.cupom ? ' (' + p.cupom + ')' : '') : '')}
             ${row('Frete', p.frete ? brl(p.frete) + (p.frete_desc ? ' · ' + p.frete_desc : '') : '')}
             ${row('Jogo de quilhas', kitTxt)}
-            ${row(kitAdd ? 'Valor final (com o jogo de quilhas)' : 'Valor final', brl(totalFinal))}
+            ${row(kitPreco ? 'Valor final (com o jogo de quilhas)' : 'Valor final', brl(totalFinal))}
           </table>
           <p style="margin:20px 0 0;font:13px sans-serif"><a href="${SITE}/proposta?t=${p.id}">Ver a proposta</a></p>
         </div>`;
@@ -83,7 +86,7 @@ module.exports = async (req, res) => {
         ...itens.map((it, i) => 'Prancha ' + (i + 1) + ': ' + [it.modelo, it.tamanho, it.medidas].filter(Boolean).join(' · ')),
         p.frete ? 'Frete: ' + brl(p.frete) : '',
         kitTxt ? 'Jogo de quilhas: ' + kitTxt : '',
-        'Valor final: ' + brl(totalFinal) + (kitAdd ? ' (com o jogo de quilhas)' : ''), '', SITE + '/proposta?t=' + p.id,
+        'Valor final: ' + brl(totalFinal) + (kitPreco ? ' (com o jogo de quilhas)' : (kitAdd ? ' (jogo de quilhas sob consulta, fora do total)' : '')), '', SITE + '/proposta?t=' + p.id,
       ].join('\n');
       await fetch('https://api.resend.com/emails', {
         method: 'POST',

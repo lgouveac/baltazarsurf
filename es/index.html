@@ -314,6 +314,7 @@ summary::-webkit-details-marker { display:none; }
 <a href="#top" class="flex items-center" aria-label="Baltazar Customs"><img src="/images/brand/logo-oval-black.png" alt="BALTAZAR CUSTOMS" class="h-9 md:h-12 w-auto"/></a>
 <ul class="hidden md:flex gap-10 items-center">
 <li><a class="text-neutral-500 font-sans uppercase text-[10px] tracking-widest hover:text-black transition-colors" href="#boards">La Colección</a></li>
+<li><a class="text-neutral-500 font-sans uppercase text-[10px] tracking-widest hover:text-black transition-colors" href="#quilhas">Quillas</a></li>
 <li><a class="text-neutral-500 font-sans uppercase text-[10px] tracking-widest hover:text-black transition-colors" href="#como">Cómo Funciona</a></li>
 <li><a class="text-neutral-500 font-sans uppercase text-[10px] tracking-widest hover:text-black transition-colors" href="#baltazar">Baltazar</a></li>
 <li><a class="text-neutral-500 font-sans uppercase text-[10px] tracking-widest hover:text-black transition-colors" href="#faq">FAQ</a></li>
@@ -335,6 +336,7 @@ summary::-webkit-details-marker { display:none; }
 </nav>
 <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-t border-black/5 px-5 pb-6">
 <a class="block py-3 font-sans uppercase text-[11px] tracking-widest text-neutral-600" href="#boards" onclick="document.getElementById('mobileMenu').classList.add('hidden')">La Colección</a>
+<a class="block py-3 font-sans uppercase text-[11px] tracking-widest text-neutral-600" href="#quilhas" onclick="document.getElementById('mobileMenu').classList.add('hidden')">Quillas</a>
 <a class="block py-3 font-sans uppercase text-[11px] tracking-widest text-neutral-600" href="#como" onclick="document.getElementById('mobileMenu').classList.add('hidden')">Cómo Funciona</a>
 <a class="block py-3 font-sans uppercase text-[11px] tracking-widest text-neutral-600" href="#baltazar" onclick="document.getElementById('mobileMenu').classList.add('hidden')">Baltazar</a>
 <a class="block py-3 font-sans uppercase text-[11px] tracking-widest text-neutral-600" href="#faq" onclick="document.getElementById('mobileMenu').classList.add('hidden')">FAQ</a>
@@ -671,22 +673,31 @@ document.addEventListener('click',function(e){if(!e.target.closest('#oficina .ma
 </div>
 </section>
 
-<!-- Quilhas Baltazar (jogo à venda, entra no pedido) -->
+<!-- Quilhas Baltazar: catálogo dos jogos (preços em /js/quilhas.js); vai junto com a prancha ou avulso -->
 <section id="quilhas" class="scroll-mt-20 py-24 md:py-32 bg-surface-container-low px-5 md:px-10">
-<div class="max-w-6xl mx-auto grid md:grid-cols-[1.35fr_1fr] gap-10 md:gap-16 items-center">
-<div class="bg-white">
-<img id="kitFoto" src="/images/quilhas/quilhas-fcs2.jpg" alt="Juego de quillas Baltazar con base FCS II" width="1536" height="1024" loading="lazy" class="w-full h-auto block"/>
-<div class="grid grid-cols-2 border-t border-black/10" role="group" aria-label="Sistema de quillas">
-<button type="button" data-kit-ver="FCS II" onclick="kitVer('FCS II')" class="py-3 font-sans uppercase tracking-widest text-[10px] bg-black text-white">FCS II</button>
-<button type="button" data-kit-ver="Futures" onclick="kitVer('Futures')" class="py-3 font-sans uppercase tracking-widest text-[10px] hover:bg-black/5">Futures</button>
+<div class="max-w-6xl mx-auto">
+<div class="max-w-2xl mb-10 md:mb-14">
+<span class="font-sans uppercase text-[10px] tracking-[0.2em] text-neutral-500 mb-3 md:mb-5 block">Quillas Baltazar</span>
+<h2 class="font-serif text-4xl md:text-6xl leading-tight mb-5">Quillas con la marca de César.</h2>
+<p class="font-sans text-sm md:text-base text-neutral-600 leading-relaxed">El arte de la casa en cada quilla: el logo, el tigre y el kanji. Van junto con tu tabla o solas, para cualquier tabla.</p>
 </div>
+<div class="grid md:grid-cols-[1.35fr_1fr] gap-8 md:gap-14 items-start">
+<div class="bg-white">
+<img id="kitFoto" src="/images/quilhas/quilhas-fcs2.jpg" alt="Juego de quillas Baltazar: Triquilha FCS II" width="1536" height="1024" loading="lazy" class="w-full h-auto block"/>
 </div>
 <div>
-<span class="font-sans uppercase text-[10px] tracking-[0.2em] text-neutral-500 mb-3 md:mb-5 block">Quillas Baltazar</span>
-<h2 class="font-serif text-4xl md:text-6xl leading-tight mb-6">Un juego de quillas con la marca de César.</h2>
-<p class="font-sans text-sm md:text-base text-neutral-600 leading-relaxed mb-6 max-w-md">El arte de la casa en cada quilla: el logo, el tigre y el kanji. Disponible para FCS II y Futures, y va junto con tu tabla.</p>
-<p class="font-serif text-4xl mb-8">R$ 450</p>
-<button type="button" onclick="kitAdd()" class="inline-block bg-black text-white px-8 py-4 font-sans uppercase tracking-widest text-[10px] hover:opacity-80 transition-opacity">Agregar a mi pedido</button>
+<p class="font-sans text-[10px] uppercase tracking-widest text-neutral-500 mb-2">Juego</p>
+<div id="kitJogos" class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Juego de quillas"></div>
+<p class="font-sans text-[10px] uppercase tracking-widest text-neutral-500 mb-2">Sistema</p>
+<div id="kitSistemas" class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Sistema de quillas"></div>
+<p id="kitDetalhe" class="font-sans text-sm text-neutral-600">3 quilhas (thruster)</p>
+<p id="kitPreco" class="font-serif text-4xl mt-1 mb-8">R$ 450</p>
+<div class="flex flex-col sm:flex-row gap-3">
+<button type="button" onclick="kitAdd(false)" class="bg-black text-white px-6 py-4 font-sans uppercase tracking-widest text-[10px] hover:opacity-80 transition-opacity">Agregar al pedido de la tabla</button>
+<button type="button" onclick="kitAdd(true)" class="border border-black px-6 py-4 font-sans uppercase tracking-widest text-[10px] hover:bg-black hover:text-white transition-colors">Pedir solo las quillas</button>
+</div>
+<p class="font-sans text-[11px] text-neutral-500 mt-4 leading-relaxed">Pedido solo de quillas: el envío se cotiza después, o retíralas en Recreio.</p>
+</div>
 </div>
 </div>
 </section>
@@ -699,10 +710,14 @@ document.addEventListener('click',function(e){if(!e.target.closest('#oficina .ma
 <p class="font-sans text-sm md:text-base text-neutral-600 text-center mb-8 md:mb-10">El shaper te responde para cerrar los detalles. Entregamos en todo Brasil y enviamos al exterior.</p>
 <div id="leadArea" class="border border-black/10 bg-white">
 
-<div class="bg-black text-white px-5 py-3 text-center">
+<div id="cupomBar" class="bg-black text-white px-5 py-3 text-center">
 <p class="font-sans text-[11px] tracking-wide">Comprando por el sitio: <span class="font-semibold">10% OFF</span> con el cupón <span class="font-mono tracking-widest">CARBON1000</span></p>
 </div>
 <form id="leadForm" class="px-5 py-5 space-y-4" novalidate>
+<div class="grid grid-cols-2 border border-black/15" role="radiogroup" aria-label="Qué quieres pedir">
+<label class="cursor-pointer text-center py-2.5 font-sans uppercase tracking-widest text-[10px] has-[:checked]:bg-black has-[:checked]:text-white"><input type="radio" name="tipo" value="prancha" checked class="sr-only" onchange="pedidoModo()"/>Tabla</label>
+<label class="cursor-pointer text-center py-2.5 font-sans uppercase tracking-widest text-[10px] has-[:checked]:bg-black has-[:checked]:text-white"><input type="radio" name="tipo" value="quilhas" class="sr-only" onchange="pedidoModo()"/>Solo quillas</label>
+</div>
 <div id="refsBox">
 <p class="font-sans text-[10px] uppercase tracking-widest text-neutral-500 mb-2">Tus referencias</p>
 <div id="refsList" class="space-y-4"></div>
@@ -726,6 +741,7 @@ document.addEventListener('click',function(e){if(!e.target.closest('#oficina .ma
 <span class="font-sans text-[10px] uppercase tracking-widest text-neutral-500">Email o WhatsApp *</span>
 <input name="contato" required class="w-full border-b border-black/30 focus:border-black bg-transparent py-2 text-sm focus:outline-none" placeholder="para poder responderte"/>
 </label>
+<div id="boardFields" class="space-y-4">
 <p class="font-sans text-[10px] uppercase tracking-widest text-neutral-400 pt-1">Opcional. Ayuda al shaper a pensar tu tabla</p>
 <label class="block">
 <span class="font-sans text-[10px] uppercase tracking-widest text-neutral-500">Tipo de tabla</span>
@@ -756,15 +772,18 @@ document.addEventListener('click',function(e){if(!e.target.closest('#oficina .ma
 <option value="">Elegir...</option><option>Pequeña/débil</option><option>Media</option><option>Grande/fuerte</option><option>Tubular</option>
 </select>
 </label>
-<div id="kitBox" class="border border-black/10 p-3 flex gap-3 items-center transition-shadow">
-<img src="/images/quilhas/quilhas-fcs2.jpg" alt="" class="w-20 h-14 object-cover bg-white shrink-0"/>
-<div class="flex-1 min-w-0">
-<p class="font-sans text-[10px] uppercase tracking-widest text-neutral-500">Juego de quillas Baltazar · R$ 450</p>
-<div class="flex flex-wrap gap-2 mt-2" role="radiogroup" aria-label="Juego de quillas Baltazar">
-<label class="cursor-pointer border border-black/20 px-3 py-1.5 font-sans text-[11px] has-[:checked]:bg-black has-[:checked]:text-white has-[:checked]:border-black"><input type="radio" name="kit_quilhas" value="" checked class="sr-only"/>No, gracias</label>
-<label class="cursor-pointer border border-black/20 px-3 py-1.5 font-sans text-[11px] has-[:checked]:bg-black has-[:checked]:text-white has-[:checked]:border-black"><input type="radio" name="kit_quilhas" value="FCS II" class="sr-only"/>Quiero, FCS II</label>
-<label class="cursor-pointer border border-black/20 px-3 py-1.5 font-sans text-[11px] has-[:checked]:bg-black has-[:checked]:text-white has-[:checked]:border-black"><input type="radio" name="kit_quilhas" value="Futures" class="sr-only"/>Quiero, Futures</label>
 </div>
+<div id="kitBox" class="border border-black/10 p-3 transition-shadow">
+<div class="flex gap-3 items-center">
+<img id="kitBoxFoto" src="/images/quilhas/quilhas-fcs2.jpg" alt="" class="w-20 h-14 object-cover bg-white shrink-0"/>
+<div class="flex-1 min-w-0">
+<p class="font-sans text-[10px] uppercase tracking-widest text-neutral-500">Quillas Baltazar</p>
+<p id="kitBoxPreco" class="font-sans text-xs text-neutral-600 mt-0.5">Opcional. Elige un juego si quieres.</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 mt-3">
+<select name="kit_jogo" onchange="kitBoxSync()" class="w-full border-b border-black/30 focus:border-black bg-transparent py-2 text-sm focus:outline-none" aria-label="Juego de quillas"><option value="">Sin quillas</option></select>
+<select name="kit_sistema" onchange="kitBoxSync()" class="w-full border-b border-black/30 focus:border-black bg-transparent py-2 text-sm focus:outline-none" aria-label="Sistema de quillas" disabled><option value="">Sistema</option></select>
 </div>
 </div>
 <label class="block">
@@ -796,6 +815,7 @@ document.addEventListener('click',function(e){if(!e.target.closest('#oficina .ma
 <img src="/images/brand/logo-oval-black.png" alt="BALTAZAR CUSTOMS" class="h-9 md:h-11 w-auto"/>
 <nav class="flex flex-wrap gap-x-6 gap-y-3 text-[10px] uppercase tracking-[0.2em] text-neutral-500">
 <a href="/carbon-trash" class="hover:text-black transition-colors">Carbon Trash</a>
+<a href="#quilhas" class="hover:text-black transition-colors">Quillas</a>
 <a href="/sobre-cesar" class="hover:text-black transition-colors">Sobre el Shaper</a>
 <a href="/processo" class="hover:text-black transition-colors">Proceso</a>
 <a href="/glossario" class="hover:text-black transition-colors">Glosario</a>
@@ -1404,7 +1424,7 @@ function openChat(preCat) {
   if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   setTimeout(function(){ var n = document.querySelector('#leadForm input[name=nome]'); if (n) n.focus({ preventScroll: true }); }, 600);
 }
-function leadSuccess(nome, pedido) {
+function leadSuccess(nome, pedido, soQuilhas) {
   var area = document.getElementById('leadArea');
   if (!area) return;
   var first = (nome || '').trim().split(/\s+/)[0] || '';
@@ -1415,7 +1435,7 @@ function leadSuccess(nome, pedido) {
   area.innerHTML =
     '<div class="px-6 py-14 text-center">' +
     '<p class="font-serif text-3xl mb-4">Recibido' + (first ? ', ' + first : '') + '!</p>' +
-    '<p class="font-sans text-sm text-neutral-600 leading-relaxed max-w-xs mx-auto">Tu pedido llegó al shaper. Pronto te respondemos para cerrar arte, medidas y el pago con el 10% del cupón CARBON1000.</p>' +
+    '<p class="font-sans text-sm text-neutral-600 leading-relaxed max-w-xs mx-auto">' + (soQuilhas ? 'Tu pedido de quillas llegó. Pronto te respondemos con el envío y el pago.' : 'Tu pedido llegó al shaper. Pronto te respondemos para cerrar arte, medidas y el pago con el 10% del cupón CARBON1000.') + '</p>' +
     pedidoHtml +
     '</div>';
 }
@@ -1431,7 +1451,10 @@ function leadSuccess(nome, pedido) {
     var nome = (fd.get('nome') || '').trim();
     var contato = (fd.get('contato') || '').trim();
     if (!nome || !contato) { msg.style.color = '#b00020'; msg.textContent = 'Completa nombre y contacto.'; return; }
-    var miss = refsMissing();
+    var soQuilhas = fd.get('tipo') === 'quilhas';
+    if (soQuilhas && !kitEscolha()) { msg.style.color = '#b00020'; msg.textContent = 'Elige el juego de quillas y el sistema.'; document.getElementById('kitBox').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (!soQuilhas && fd.get('kit_jogo') && !kitEscolha()) { msg.style.color = '#b00020'; msg.textContent = 'Elige el sistema de quillas.'; return; }
+    var miss = soQuilhas ? null : refsMissing();
     if (miss) {
       msg.style.color = '#b00020';
       msg.textContent = 'Responde las 4 preguntas de cada tabla de referencia. Si no sabes, toca "El shaper decide".';
@@ -1454,8 +1477,9 @@ function leadSuccess(nome, pedido) {
       onda: (fd.get('onda') || '').trim(),
       mensagem: (fd.get('mensagem') || '').trim(),
       cupom: 'CARBON1000',
-      kit_quilhas: (fd.get('kit_quilhas') || '').trim(),
-      referencias: refsPayload(),
+      tipo: fd.get('tipo') === 'quilhas' ? 'quilhas' : 'prancha',
+      kit_quilhas: kitEscolha(),
+      referencias: soQuilhas ? [] : refsPayload(),
       origem: location.href
     };
     btn.disabled = true; var orig = btn.textContent; btn.textContent = 'Enviando...';
@@ -1466,7 +1490,7 @@ function leadSuccess(nome, pedido) {
       try { data = await r.json(); } catch (_) {}
       if (!r.ok || !data.ok) throw new Error((data && data.error) || ('HTTP ' + r.status));
       refs = []; refsSave(refs); refsRender();
-      leadSuccess(nome, data.pedido);
+      leadSuccess(nome, data.pedido, soQuilhas);
     } catch (err) {
       btn.disabled = false; btn.textContent = orig;
       msg.style.color = '#b00020';
@@ -1624,26 +1648,54 @@ loadImages();
 
 
 </script>
+<script src="/js/quilhas.js"></script>
 <script>
-// Quilhas Baltazar: troca a foto (FCS II / Futures) e leva a escolha pro formulário
-var kitSistema = 'FCS II';
-function kitVer(sis) {
-  kitSistema = sis;
-  var img = document.getElementById('kitFoto');
-  if (img) { img.src = sis === 'Futures' ? '/images/quilhas/quilhas-futures.jpg' : '/images/quilhas/quilhas-fcs2.jpg'; img.alt = 'Juego de quillas Baltazar con base ' + sis; }
-  document.querySelectorAll('[data-kit-ver]').forEach(function (b) {
-    var on = b.getAttribute('data-kit-ver') === sis;
-    b.classList.toggle('bg-black', on); b.classList.toggle('text-white', on); b.classList.toggle('hover:bg-black/5', !on);
-  });
+// Quilhas Baltazar: catálogo na home + escolha no formulário (prancha ou só quilhas)
+var kitSel = { jogo: 'Triquilha', sistema: 'FCS II' };
+function chip(on) { return 'px-3 py-2 font-sans text-[11px] border ' + (on ? 'bg-black text-white border-black' : 'border-black/20 hover:border-black'); }
+function kitVitrine() {
+  var Q = window.QUILHAS; if (!Q) return;
+  var j = Q.jogo(kitSel.jogo); if (j.sistemas.indexOf(kitSel.sistema) < 0) kitSel.sistema = j.sistemas[0];
+  document.getElementById('kitJogos').innerHTML = Q.JOGOS.map(function (x) {
+    return '<button type="button" class="' + chip(x.id === j.id) + '" onclick="kitSel.jogo=\'' + x.id + '\';kitVitrine()">' + x.nome + '</button>'; }).join('');
+  document.getElementById('kitSistemas').innerHTML = j.sistemas.map(function (sis) {
+    return '<button type="button" class="' + chip(sis === kitSel.sistema) + '" onclick="kitSel.sistema=\'' + sis + '\';kitVitrine()">' + sis + '</button>'; }).join('');
+  var img = document.getElementById('kitFoto'); img.src = Q.foto(j, kitSel.sistema); img.alt = 'Juego de quillas Baltazar: ' + j.nome + ' ' + kitSel.sistema;
+  document.getElementById('kitDetalhe').textContent = j.detalhe + (j.sistemas.length > 1 ? ' · FCS II ou Futures' : ' · caixa US');
+  document.getElementById('kitPreco').textContent = Q.precoTxt(j).replace(/^s/, 'S');
 }
-function kitAdd() {
-  var r = document.querySelector('#leadForm input[name="kit_quilhas"][value="' + kitSistema + '"]');
-  if (r) r.checked = true;
+function kitBoxSync(semReset) {
+  var Q = window.QUILHAS, f = document.getElementById('leadForm'); if (!Q || !f) return;
+  var j = Q.jogo(f.kit_jogo.value), sel = f.kit_sistema, atual = sel.value;
+  sel.innerHTML = '<option value="">Sistema</option>' + (j ? j.sistemas.map(function (x) { return '<option' + (x === atual || (j.sistemas.length === 1) ? ' selected' : '') + '>' + x + '</option>'; }).join('') : '');
+  sel.disabled = !j;
+  document.getElementById('kitBoxFoto').src = j ? Q.foto(j, sel.value) : '/images/quilhas/quilhas-fcs2.jpg';
+  document.getElementById('kitBoxPreco').textContent = j ? j.nome + ' · ' + j.detalhe + ' · ' + Q.precoTxt(j) : (f.tipo.value === 'quilhas' ? 'Elige el juego y el sistema.' : 'Opcional. Elige un juego si quieres.');
+}
+function kitEscolha() {
+  var f = document.getElementById('leadForm'); if (!f || !window.QUILHAS) return '';
+  var r = window.QUILHAS.ler(f.kit_jogo.value + ' · ' + f.kit_sistema.value); return r ? r.texto : '';
+}
+function pedidoModo() {
+  var f = document.getElementById('leadForm'), so = f.tipo.value === 'quilhas';
+  document.getElementById('refsBox').classList.toggle('hidden', so);
+  document.getElementById('boardFields').classList.toggle('hidden', so);
+  document.getElementById('cupomBar').classList.toggle('hidden', so);   // cupom vale só pra prancha
+  kitBoxSync();
+}
+function kitAdd(avulso) {
+  var f = document.getElementById('leadForm'); if (!f) return;
+  f.querySelector('input[name="tipo"][value="' + (avulso ? 'quilhas' : 'prancha') + '"]').checked = true;
+  f.kit_jogo.value = kitSel.jogo; kitBoxSync(); f.kit_sistema.value = kitSel.sistema; kitBoxSync();
+  pedidoModo();
   var box = document.getElementById('kitBox');
-  if (box) {
-    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    box.style.boxShadow = '0 0 0 2px #000'; setTimeout(function () { box.style.boxShadow = ''; }, 1800);
-  }
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  box.style.boxShadow = '0 0 0 2px #000'; setTimeout(function () { box.style.boxShadow = ''; }, 1800);
 }
+(function () {
+  var Q = window.QUILHAS, f = document.getElementById('leadForm'); if (!Q || !f) return;
+  f.kit_jogo.innerHTML = '<option value="">Sin quillas</option>' + Q.JOGOS.map(function (j) { return '<option value="' + j.id + '">' + j.nome + ' · ' + Q.precoTxt(j) + '</option>'; }).join('');
+  kitVitrine(); kitBoxSync();
+})();
 </script>
 </body></html>

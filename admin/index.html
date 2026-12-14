@@ -6,6 +6,7 @@
 <link rel="icon" type="image/png" href="/images/favicon.png"/>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/quilhas.js"></script>
 <style>
   body { font-family: 'Work Sans', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
   .font-serif { font-family: 'Newsreader', Georgia, serif; }
@@ -362,7 +363,8 @@ function openProposta(id, pedido) {
     preco_tabela: '', preco_final: '', status: 'enviada', escolhe_cores: false, escolhe_quilhas: false,
     frete: '', frete_desc: '',
     // cliente pediu o jogo de quilhas no formulário: já entra incluído, com o sistema escolhido
-    kit_incluido: !!(l && l.kit_quilhas), kit_sistema: l && l.kit_quilhas ? l.kit_quilhas : '', kit_preco: 450,
+    kit_incluido: !!(l && l.kit_quilhas), kit_sistema: l && l.kit_quilhas ? l.kit_quilhas : '',
+    kit_preco: l && QUILHAS.ler(l.kit_quilhas) ? (QUILHAS.ler(l.kit_quilhas).jogo.preco || 0) : 450,
     itens: l && Array.isArray(l.referencias) && l.referencias.length > 1 ? l.referencias.map(r => ({
       modelo: r.modelo || '', imagem: r.imagem || '', detalhes: r.detalhes || '', tamanho: r.tamanho || '', medidas: r.medidas || '',
       pintura: r.pintura || '', quilhas: r.quilhas || '', observacoes: r.obs || '' })) : [],
@@ -423,11 +425,12 @@ function openProposta(id, pedido) {
             ${campo('frete', 'Frete (R$)', v.frete, { type: 'number', hint: 'Somado no final.' })}
             ${campo('preco_final', 'Final (R$) *', v.preco_final, { type: 'number' })}
             <div class="col-span-2 md:col-span-4 flex flex-wrap items-center gap-x-5 gap-y-2 bg-neutral-50 border border-black/10 p-3">
-              <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="kit_incluido" ${v.kit_incluido ? 'checked' : ''} class="w-4 h-4 accent-black"/> Jogo de quilhas Baltazar incluído (+${brl(v.kit_preco || 450)})</label>
-              <select name="kit_sistema" class="border border-black/20 px-2 py-1.5 text-sm">
-                ${[['', 'Sistema: o cliente escolhe'], ['FCS II', 'FCS II'], ['Futures', 'Futures']].map(([val, t]) => `<option value="${val}" ${(v.kit_sistema || '') === val ? 'selected' : ''}>${t}</option>`).join('')}
-              </select>
-              <span class="basis-full text-[11px] text-neutral-500">Sem marcar, a página da proposta oferece o jogo pro cliente adicionar.</span>
+              <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="kit_incluido" ${v.kit_incluido ? 'checked' : ''} class="w-4 h-4 accent-black"/> Jogo de quilhas Baltazar incluído</label>
+              ${(() => { const k = QUILHAS.ler(v.kit_sistema), jg = k ? k.jogo.id : (QUILHAS.jogo(v.kit_sistema) ? v.kit_sistema : 'Triquilha'), sis = k ? k.sistema : (v.kit_sistema === 'FCS II' || v.kit_sistema === 'Futures' ? v.kit_sistema : '');
+                return `<select name="kit_jogo" class="border border-black/20 px-2 py-1.5 text-sm">${QUILHAS.JOGOS.map(j => `<option value="${esc(j.id)}" ${j.id === jg ? 'selected' : ''}>${esc(j.nome)} · ${esc(QUILHAS.precoTxt(j))}</option>`).join('')}</select>
+              <select name="kit_sistema" data-atual="${esc(sis)}" class="border border-black/20 px-2 py-1.5 text-sm"></select>`; })()}
+              <label class="flex items-center gap-2 text-sm">R$ <input name="kit_preco" type="number" value="${esc(v.kit_preco == null ? 450 : v.kit_preco)}" class="w-20 border border-black/20 px-2 py-1.5 text-sm"/></label>
+              <span class="basis-full text-[11px] text-neutral-500">Sem marcar, a página da proposta oferece os jogos pro cliente adicionar. Jogo sob consulta: digite o valor.</span>
             </div>
             <div class="col-span-2 md:col-span-4">${campo('frete_desc', 'Sobre o frete (aparece pro cliente)', v.frete_desc, { ph: 'ex: Entrega em São Paulo, porta a porta. Valor estimado.' })}</div>
             <p id="precoInfo" class="col-span-2 md:col-span-4 text-[11px] text-neutral-500 -mt-2"></p>
@@ -460,7 +463,7 @@ function openProposta(id, pedido) {
     }
     if (origem !== 'final') {
       const base = Number(f.preco_tabela.value || 0), d = Number(f.desconto_pct.value || 0), fr = Number(f.frete.value || 0);
-      const kit = f.kit_incluido.checked ? Number(v.kit_preco || 450) : 0;   // o cupom não vale pro jogo de quilhas
+      const kit = f.kit_incluido.checked ? Number(f.kit_preco.value || 0) : 0;   // o cupom não vale pro jogo de quilhas
       if (base) f.preco_final.value = Math.round(base * (100 - d) / 100) + fr + kit;
     }
   };
@@ -470,6 +473,12 @@ function openProposta(id, pedido) {
   f.desconto_pct.addEventListener('input', () => recalc('desconto'));
   f.frete.addEventListener('input', () => recalc('frete'));
   f.kit_incluido.addEventListener('change', () => recalc('kit'));
+  // sistemas do jogo escolhido; trocar o jogo puxa o preço do catálogo
+  const kitSistemas = () => { const j = QUILHAS.jogo(f.kit_jogo.value), atual = f.kit_sistema.value || f.kit_sistema.dataset.atual || '';
+    f.kit_sistema.innerHTML = '<option value="">Sistema: o cliente escolhe</option>' + j.sistemas.map(x => `<option ${x === atual ? 'selected' : ''}>${x}</option>`).join(''); };
+  kitSistemas();
+  f.kit_jogo.addEventListener('change', () => { const j = QUILHAS.jogo(f.kit_jogo.value); f.kit_preco.value = j.preco || ''; kitSistemas(); recalc('kit'); });
+  f.kit_preco.addEventListener('input', () => recalc('kit'));
   f.preco_final.addEventListener('input', () => recalc('final'));
   f.cupom.addEventListener('input', () => { if (f.cupom.value.trim() && !Number(f.desconto_pct.value)) { f.desconto_pct.value = 10; recalc('desconto'); } });
   if (!p) recalc();
@@ -565,7 +574,8 @@ async function saveProposta(e, existing) {
     cliente_nome: g('cliente_nome'), cliente_contato: g('cliente_contato') || null, lead_pedido: g('lead_pedido') || null,
     observacoes: g('observacoes') || null, nota_shaper: g('nota_shaper') || null, prazo: g('prazo') || null,
     cupom: g('cupom') || null, frete: Number(g('frete')) || null, frete_desc: g('frete_desc') || null,
-    kit_incluido: f.kit_incluido.checked, kit_sistema: f.kit_sistema.value || null,
+    kit_incluido: f.kit_incluido.checked, kit_preco: Number(f.kit_preco.value || 0),
+    kit_sistema: f.kit_incluido.checked ? (f.kit_sistema.value ? f.kit_jogo.value + ' · ' + f.kit_sistema.value : f.kit_jogo.value) : null,
     preco_tabela: Number(g('preco_tabela')), desconto_pct: Number(g('desconto_pct') || 0), preco_final: Number(g('preco_final')),
     status: f.status.value,
     escolhe_cores: f.escolhe_cores.checked, escolhe_quilhas: f.escolhe_quilhas.checked,
@@ -590,7 +600,7 @@ async function saveProposta(e, existing) {
   let avisoKit = '';
   if (error && /kit_/.test(error.message || '')) {
     // banco ainda sem os campos do jogo de quilhas: salva o resto e avisa
-    const semKit = Object.assign({}, row); delete semKit.kit_incluido; delete semKit.kit_sistema;
+    const semKit = Object.assign({}, row); delete semKit.kit_incluido; delete semKit.kit_sistema; delete semKit.kit_preco;
     if (row.kit_incluido) { error = { message: 'O banco ainda não tem o jogo de quilhas. Rode o SQL supabase/update-quilhas.sql no Supabase e salve de novo.' }; data = null; }
     else { ({ data, error } = await salvar(semKit)); avisoKit = ' (o banco ainda não tem os campos do jogo de quilhas)'; }
   }

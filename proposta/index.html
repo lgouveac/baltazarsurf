@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200..800&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/quilhas.js"></script>
 <style>
 body { font-family: 'Work Sans', sans-serif; }
 .font-serif { font-family: 'Newsreader', serif; font-optical-sizing: auto; letter-spacing: -0.015em; }
@@ -216,27 +217,40 @@ function escolhas(p, it, i, n) {
       </div>`;
 }
 
-// Jogo de quilhas Baltazar (R$ 450, FCS II ou Futures)
+// Jogo de quilhas Baltazar (catálogo em /js/quilhas.js)
+// kit_sistema guarda "Jogo · Sistema", só o jogo (cliente escolhe o sistema) ou o formato antigo ("FCS II").
+function kitIncluso(p) {
+  if (!p.kit_incluido) return null;
+  const Q = window.QUILHAS, completo = Q.ler(p.kit_sistema);
+  if (completo) return { jogo: completo.jogo, sistema: completo.sistema };
+  return { jogo: Q.jogo(p.kit_sistema) || Q.jogo('Triquilha'), sistema: null };
+}
 function kitTexto(p) {
-  if (p.kit_incluido) return 'Incluído na proposta · ' + (p.kit_sistema || p.escolha_kit || 'sistema a combinar');
-  return p.escolha_kit ? 'Adicionado · ' + p.escolha_kit + ' (+' + brl(p.kit_preco || 450) + ')' : '';
+  const inc = kitIncluso(p);
+  if (inc) return 'Incluído na proposta · ' + inc.jogo.nome + ' · ' + (inc.sistema || p.escolha_kit || 'sistema a combinar');
+  const e = window.QUILHAS.ler(p.escolha_kit);
+  return e ? 'Adicionado · ' + e.texto + ' · ' + window.QUILHAS.precoTxt(e.jogo) : (p.escolha_kit ? 'Adicionado · ' + p.escolha_kit : '');
 }
 function kitOferta(p) {
-  const preco = brl(p.kit_preco || 450);
-  const radios = ['FCS II', 'Futures'].map(v => `
-          <label class="cursor-pointer border border-black/20 px-4 py-2 font-sans text-xs has-[:checked]:bg-black has-[:checked]:text-white has-[:checked]:border-black">
-            <input type="radio" name="kitSistema" value="${v}" class="sr-only"/>${v}</label>`).join('');
-  if (p.kit_incluido && p.kit_sistema) return '';
-  const incluso = p.kit_incluido;
+  const Q = window.QUILHAS, inc = kitIncluso(p);
+  if (inc && inc.sistema) return '';
+  const opcoes = Q.JOGOS.map(j => `<option value="${esc(j.id)}" ${inc && inc.jogo.id === j.id ? 'selected' : ''}>${esc(j.nome)} · ${esc(Q.precoTxt(j))}</option>`).join('');
+  const sel = 'w-full border-b border-black/30 focus:border-black bg-transparent py-2 text-sm focus:outline-none';
   return `
       <div class="mt-8 pt-6 border-t border-black/10 grid sm:grid-cols-[10rem_1fr] gap-4 items-center">
-        <img data-kit-foto src="/images/quilhas/quilhas-fcs2.jpg" alt="Jogo de quilhas Baltazar" class="w-full bg-white border border-black/10"/>
+        <img data-kit-foto src="${esc(Q.foto(inc ? inc.jogo : Q.JOGOS[0], ''))}" alt="Jogo de quilhas Baltazar" class="w-full bg-white border border-black/10"/>
         <div>
           <span class="font-sans text-[10px] uppercase tracking-widest text-neutral-500">Quilhas Baltazar</span>
-          <p class="font-serif text-2xl leading-tight mt-1">${incluso ? 'O jogo de quilhas já está incluso.' : 'Quer o jogo de quilhas com a marca do César?'}</p>
-          <p class="font-sans text-xs text-neutral-600 leading-relaxed mt-1">${incluso ? 'Escolha o sistema da sua prancha.' : 'O logo, o tigre e o kanji da casa, por ' + preco + '. Vai junto com a sua prancha.'}</p>
-          ${incluso ? '' : `<label class="flex gap-3 items-center mt-3 cursor-pointer"><input type="checkbox" name="kitQuer" class="w-4 h-4 accent-black"/><span class="font-sans text-sm">Adicionar o jogo de quilhas (+${preco})</span></label>`}
-          <div data-kit-sis ${incluso ? '' : 'hidden'}><div class="flex gap-2 mt-3">${radios}</div></div>
+          <p class="font-serif text-2xl leading-tight mt-1">${inc ? 'O jogo de quilhas ' + esc(inc.jogo.nome) + ' já está incluso.' : 'Quer um jogo de quilhas com a marca do César?'}</p>
+          <p class="font-sans text-xs text-neutral-600 leading-relaxed mt-1">${inc ? 'Escolha o sistema da sua prancha.' : 'O logo, o tigre e o kanji da casa. Vai junto com a sua prancha.'}</p>
+          ${inc ? '' : `<label class="flex gap-3 items-center mt-3 cursor-pointer"><input type="checkbox" name="kitQuer" class="w-4 h-4 accent-black"/><span class="font-sans text-sm">Adicionar um jogo de quilhas</span></label>`}
+          <div data-kit-sis ${inc ? '' : 'hidden'}>
+            <div class="grid grid-cols-2 gap-3 mt-3">
+              <select name="kitJogo" class="${sel}" ${inc ? 'disabled' : ''} aria-label="Jogo de quilhas">${opcoes}</select>
+              <select name="kitSistema" class="${sel}" aria-label="Sistema das quilhas"></select>
+            </div>
+            <p data-kit-nota class="font-sans text-[11px] text-neutral-500 mt-2"></p>
+          </div>
         </div>
       </div>`;
 }
@@ -277,21 +291,27 @@ function renderAceite(p) {
     </form>`;
   const form = document.getElementById('aceiteForm');
   const marcado = (name) => (form.querySelector('input[name="' + name + '"]:checked') || {}).value || '';
-  // jogo de quilhas: mostra o sistema quando o cliente quer, e atualiza o total
+  // jogo de quilhas: mostra a escolha quando o cliente quer e atualiza o total (sob consulta não soma)
+  const Q = window.QUILHAS, inc = kitIncluso(p);
   const kitQuer = form.querySelector('input[name="kitQuer"]'), kitSis = form.querySelector('[data-kit-sis]');
-  const kitPreco = Number(p.kit_preco || 450);
+  const kitJogoSel = form.kitJogo, kitSisSel = form.kitSistema;
   function kitSync() {
+    if (!kitJogoSel) return;
     const quer = kitQuer ? kitQuer.checked : false;
     if (kitQuer && kitSis) kitSis.hidden = !quer;
-    const total = p.preco_final + (quer ? kitPreco : 0);
+    const j = Q.jogo(kitJogoSel.value) || Q.JOGOS[0], atual = kitSisSel.value;
+    kitSisSel.innerHTML = '<option value="">Sistema</option>' + j.sistemas.map(x => `<option ${x === atual || j.sistemas.length === 1 ? 'selected' : ''}>${x}</option>`).join('');
+    const foto = form.querySelector('[data-kit-foto]'); if (foto) foto.src = Q.foto(j, kitSisSel.value);
+    const soma = quer && j.preco ? j.preco : 0;
+    const total = p.preco_final + soma;
     document.getElementById('valorAceite').textContent = brl(total);
     document.getElementById('totalValor').textContent = brl(total);
-    document.getElementById('kitLinha').innerHTML = quer ? `<div class="flex justify-between gap-4 font-sans text-sm text-white mt-2"><span>Jogo de quilhas Baltazar</span><span class="shrink-0">+ ${brl(kitPreco)}</span></div>` : '';
-    const foto = form.querySelector('[data-kit-foto]'), sis = marcado('kitSistema');
-    if (foto) foto.src = sis === 'Futures' ? '/images/quilhas/quilhas-futures.jpg' : '/images/quilhas/quilhas-fcs2.jpg';
+    document.getElementById('kitLinha').innerHTML = quer ? `<div class="flex justify-between gap-4 font-sans text-sm text-white mt-2"><span>Jogo de quilhas Baltazar · ${esc(j.nome)}</span><span class="shrink-0">${j.preco ? '+ ' + brl(j.preco) : 'sob consulta'}</span></div>` : '';
+    const nota = form.querySelector('[data-kit-nota]');
+    if (nota) nota.textContent = !inc && !j.preco ? 'Esse jogo é sob consulta: a gente te passa o valor antes do link de pagamento.' : '';
   }
-  form.querySelectorAll('input[name="kitQuer"], input[name="kitSistema"]').forEach(el => el.addEventListener('change', kitSync));
-  if (kitQuer) kitSync();
+  [kitQuer, kitJogoSel, kitSisSel].forEach(el => el && el.addEventListener('change', kitSync));
+  kitSync();
   // Single fin usa caixa central própria: a pergunta do sistema só vale com laterais.
   form.querySelectorAll('[data-escolha]').forEach(bl => {
     const i = bl.dataset.escolha, sis = bl.querySelector('[data-sistema]'); if (!sis) return;
@@ -320,9 +340,10 @@ function renderAceite(p) {
     }
     // jogo de quilhas: adicionado pelo cliente, ou incluído sem sistema definido
     let kit = '';
-    if (kitQuer ? kitQuer.checked : (p.kit_incluido && !p.kit_sistema)) {
-      kit = marcado('kitSistema');
-      if (!kit) return erro('Escolha o sistema do jogo de quilhas: FCS II ou Futures.');
+    if (kitQuer ? kitQuer.checked : (inc && !inc.sistema)) {
+      const e = Q.ler(kitJogoSel.value + ' · ' + kitSisSel.value);
+      if (!e) return erro('Escolha o sistema do jogo de quilhas.');
+      kit = e.texto;
     }
     if (!f.ok.checked) return erro('Marque a caixa confirmando que está de acordo.');
     const quilhas = qs.join(' | '), cores = cs.join(' | ');

@@ -8,6 +8,7 @@
 //                     (default "Baltazar Customs <pedidos@baltazarcustomssurfboards.com>")
 //                     O domínio do FROM precisa estar verificado no Resend.
 
+const QUILHAS = require('../js/quilhas.js');
 const SUPA_URL = 'https://eylnwwerbssfaaaxsccw.supabase.co';
 // chave anônima (pública): a tabela leads só aceita inserção, não leitura
 const SUPA_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5bG53d2VyYnNzZmFhYXhzY2N3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MDU3NjYsImV4cCI6MjA5NzI4MTc2Nn0.XMYTNxGEj5Jjt89Q9GCQasnD9sR9q0lt4wdlXUNrJgc';
@@ -57,9 +58,13 @@ module.exports = async (req, res) => {
     const onda = clean(body.onda, 40);
     const mensagem = clean(body.mensagem, 2000);
     const origem = clean(body.origem, 300);
-    // Jogo de quilhas Baltazar (R$ 450): só FCS II ou Futures; qualquer outra coisa = não quis
-    const KIT_PRECO = 450;
-    const kit = ['FCS II', 'Futures'].indexOf(clean(body.kit_quilhas, 20)) >= 0 ? clean(body.kit_quilhas, 20) : '';
+    // Jogo de quilhas Baltazar: "Jogo · Sistema" que exista no catálogo (js/quilhas.js); senão = não quis.
+    // tipo "quilhas" = pedido só de quilhas (sem prancha), frete combinado depois.
+    const kitInfo = QUILHAS.ler(clean(body.kit_quilhas, 40));
+    const kit = kitInfo ? kitInfo.texto : '';
+    const kitPreco = kitInfo ? QUILHAS.precoTxt(kitInfo.jogo) : '';
+    const soQuilhas = body.tipo === 'quilhas';
+    if (soQuilhas && !kit) { res.status(400).json({ ok: false, error: 'escolha_as_quilhas' }); return; }
 
     // Referências: pranchas da coleção que o cliente juntou no site (máx. 8).
     // A foto é montada aqui a partir do caminho: /images/... vira link do site;
@@ -107,7 +112,7 @@ module.exports = async (req, res) => {
     const html = `
       <div style="max-width:540px;margin:0 auto;font-family:sans-serif;color:#111">
         <p style="font:600 12px sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#999;margin:0 0 2px">Baltazar Customs</p>
-        <h2 style="font-size:20px;margin:0 0 2px">Pedido ${esc(pedidoId)}</h2>
+        <h2 style="font-size:20px;margin:0 0 2px">${soQuilhas ? 'Pedido de quilhas' : 'Pedido'} ${esc(pedidoId)}</h2>
         <p style="color:#777;font-size:13px;margin:0 0 18px">Recebido pelo formulário do site — ${esc(recebidoEm)}</p>
         <table style="border-collapse:collapse;width:100%">
           ${row('Pedido', pedidoId)}
@@ -119,8 +124,9 @@ module.exports = async (req, res) => {
           ${row('Peso', peso ? peso + ' kg' : '')}
           ${row('Nível', nivel)}
           ${row('Onda', onda)}
-          ${row('Jogo de quilhas', kit ? 'Sim, ' + kit + ' (+R$ ' + KIT_PRECO + ')' : '')}
-          ${row('Cupom informado', 'CARBON1000 (10%)')}
+          ${row('Tipo de pedido', soQuilhas ? 'Só quilhas (sem prancha) · frete a combinar' : '')}
+          ${row('Jogo de quilhas', kit ? kit + ' · ' + kitPreco : '')}
+          ${row('Cupom informado', soQuilhas ? '' : 'CARBON1000 (10%)')}
           ${row('Observações gerais', mensagem)}
           ${row('Referências', refs.length ? refs.length + ' prancha(s), fotos abaixo' : '')}
           ${row('Origem', origem)}
@@ -156,8 +162,9 @@ module.exports = async (req, res) => {
       peso ? 'Peso: ' + peso + ' kg' : '',
       nivel ? 'Nível: ' + nivel : '',
       onda ? 'Onda: ' + onda : '',
-      kit ? 'Jogo de quilhas Baltazar: ' + kit + ' (+R$ ' + KIT_PRECO + ')' : '',
-      'Cupom: CARBON1000 (10%)',
+      soQuilhas ? 'Tipo: só quilhas (sem prancha), frete a combinar' : '',
+      kit ? 'Jogo de quilhas Baltazar: ' + kit + ' · ' + kitPreco : '',
+      soQuilhas ? '' : 'Cupom: CARBON1000 (10%)',
       mensagem ? 'Observações gerais: ' + mensagem : '',
       refs.length ? '\nReferências:\n' + refs.map(function (r, i) {
         return (i + 1) + '. ' + r.detalhes + (r.imagem ? ' - ' + r.imagem : '')
@@ -173,7 +180,7 @@ module.exports = async (req, res) => {
     const payload = {
       from: FROM,
       to: TO,
-      subject: 'Pedido ' + pedidoId + ' — ' + nome,
+      subject: (soQuilhas ? 'Pedido de quilhas ' : 'Pedido ') + pedidoId + ' — ' + nome,
       html: html,
       text: text,
     };
@@ -183,8 +190,8 @@ module.exports = async (req, res) => {
     // Com o pedido salvo, ele aparece no admin pra virar proposta, e não se
     // perde se o email falhar.
     const saved = saveLead({
-      pedido: pedidoId, nome: nome, contato: contato, modelo: modelo, altura: altura, peso: peso,
-      nivel: nivel, onda: onda, mensagem: mensagem, cupom: 'CARBON1000', referencias: refs, origem: origem,
+      pedido: pedidoId, nome: nome, contato: contato, modelo: soQuilhas ? 'Só quilhas' : modelo, altura: altura, peso: peso,
+      nivel: nivel, onda: onda, mensagem: mensagem, cupom: soQuilhas ? null : 'CARBON1000', referencias: refs, origem: origem,
       kit_quilhas: kit || undefined,
     });
     const sent = fetch('https://api.resend.com/emails', {
