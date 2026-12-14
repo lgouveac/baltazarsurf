@@ -885,7 +885,9 @@ const supa = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const IMG = SUPABASE_URL + '/storage/v1/object/public/boards/';
 // Resolve o caminho da imagem: se já for local (/images/...) ou URL completa, usa direto;
 // senão (nome de arquivo enviado pelo CMS), busca no bucket do Supabase.
-function boardImg(p){ return (/^(https?:|\/)/.test(p)) ? p : (IMG + p); }
+// Fotos do bucket que foram salvas tortas: o site usa a cópia certa do projeto.
+const FOTO_CORRIGIDA = { 'IMG_6846.jpeg': '/images/IMG_6846-girada.jpeg' };
+function boardImg(p){ const fc = FOTO_CORRIGIDA[String(p || '').split('/').pop()]; if (fc) return fc; return (/^(https?:|\/)/.test(p)) ? p : (IMG + p); }
 const PRECO = 'R$ 2.600';            // valor base (a partir de)
 const LINK_PAGAMENTO = '';           // TODO: Lucas vai criar o link de pagamento e colar aqui
 
@@ -999,7 +1001,7 @@ function renderGallery(filter) {
     card.onclick = () => openLightbox(i);
     card.innerHTML =
       '<div class="aspect-[3/4] overflow-hidden bg-surface-container relative">' +
-        '<img src="' + boardImg(b.p) + '" alt="Prancha ' + b.c + '" loading="lazy" class="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"/>' +
+        '<img src="' + boardImg(b.p) + '" alt="Prancha ' + b.c + '" loading="lazy" class="w-full h-full object-contain grayscale contrast-110 group-hover:grayscale-0 transition-all duration-700"/>' +
         '<div class="absolute top-2 left-2 flex flex-col items-start gap-1">' +
           '<span class="bg-black text-white px-2 py-0.5 font-sans text-[7px] md:text-[8px] tracking-widest uppercase">' + b.c + '</span>' +
           (isCarbon(b) ? '<span class="bg-white text-black px-2 py-0.5 font-sans text-[7px] md:text-[8px] tracking-widest uppercase">Carbon Trash</span>' : '') +

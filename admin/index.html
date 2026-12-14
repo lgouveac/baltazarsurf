@@ -52,7 +52,9 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const supa = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const STORAGE_BASE = SUPABASE_URL + '/storage/v1/object/public/boards/';
 // imagens já locais (/images/...) ou URL completa usam direto; senão vêm do bucket
-function boardImg(p){ return (/^(https?:|\/)/.test(p||'')) ? p : (STORAGE_BASE + p); }
+const FOTO_CORRIGIDA = { 'IMG_6846.jpeg': '/images/IMG_6846-girada.jpeg' };   // fotos do bucket salvas tortas
+const corrigida = (p) => FOTO_CORRIGIDA[String(p || '').split('/').pop()];
+function boardImg(p){ return corrigida(p) || ((/^(https?:|\/)/.test(p||'')) ? p : (STORAGE_BASE + p)); }
 
 let session = null;
 let profile = null;

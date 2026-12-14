@@ -51,7 +51,9 @@ const app = document.getElementById('app');
 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function brl(n) { return 'R$ ' + Number(n || 0).toLocaleString('pt-BR'); }
-function img(p) { return !p ? '' : (/^(https?:|\/)/.test(p) ? p : IMG + p); }
+const FOTO_CORRIGIDA = { 'IMG_6846.jpeg': '/images/IMG_6846-girada.jpeg' };   // fotos do bucket salvas tortas
+const corrigida = (p) => FOTO_CORRIGIDA[String(p || '').split('/').pop()];
+function img(p) { return !p ? '' : (corrigida(p) || (/^(https?:|\/)/.test(p) ? p : IMG + p)); }
 function data(d) { return new Date(d).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' }); }
 function first(n) { return String(n || '').trim().split(/\s+/)[0]; }
 
