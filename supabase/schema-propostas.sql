@@ -24,6 +24,8 @@ create table if not exists public.leads (
   referencias jsonb not null default '[]'::jsonb,
   origem      text
 );
+-- Jogo de quilhas Baltazar pedido no formulário (FCS II ou Futures; vazio = não quis).
+alter table public.leads add column if not exists kit_quilhas text;
 alter table public.leads enable row level security;
 
 drop policy if exists leads_insert_site on public.leads;
@@ -74,6 +76,13 @@ alter table public.proposals add column if not exists itens jsonb not null defau
 -- Frete (já somado no preco_final) e a descrição dele pro cliente.
 alter table public.proposals add column if not exists frete integer;
 alter table public.proposals add column if not exists frete_desc text;
+-- Jogo de quilhas Baltazar (R$ 450). kit_incluido: já está no preco_final.
+-- kit_sistema: FCS II ou Futures definido pelo shaper (vazio = o cliente escolhe).
+-- escolha_kit: o que o cliente marcou na página (incluir o jogo / sistema).
+alter table public.proposals add column if not exists kit_incluido boolean not null default false;
+alter table public.proposals add column if not exists kit_sistema text;
+alter table public.proposals add column if not exists kit_preco integer not null default 450;
+alter table public.proposals add column if not exists escolha_kit text;
 
 alter table public.proposals enable row level security;
 
@@ -96,22 +105,26 @@ $$;
 -- "De acordo": registra uma vez (aceitar de novo não muda data, nome nem escolhas).
 -- Cores e quilhas só são gravadas quando a proposta deixa o cliente escolher.
 drop function if exists public.accept_proposal(uuid, text);
-create or replace function public.accept_proposal(t uuid, nome text, cores text default null, quilhas text default null)
+drop function if exists public.accept_proposal(uuid, text, text, text);
+create or replace function public.accept_proposal(t uuid, nome text, cores text default null, quilhas text default null, kit text default null)
 returns setof public.proposals language sql security definer set search_path = public as $$
   update public.proposals
      set status = 'aceita',
          aceito_em = coalesce(aceito_em, now()),
          aceito_nome = coalesce(aceito_nome, left(nullif(trim(nome), ''), 120)),
          escolha_cores = case when escolhe_cores then coalesce(escolha_cores, left(nullif(trim(cores), ''), 1500)) else escolha_cores end,
-         escolha_quilhas = case when escolhe_quilhas then coalesce(escolha_quilhas, left(nullif(trim(quilhas), ''), 400)) else escolha_quilhas end
+         escolha_quilhas = case when escolhe_quilhas then coalesce(escolha_quilhas, left(nullif(trim(quilhas), ''), 400)) else escolha_quilhas end,
+         -- jogo de quilhas: o cliente adiciona (ou escolhe o sistema do jogo incluído); só FCS II ou Futures
+         escolha_kit = case when (not kit_incluido or kit_sistema is null) and kit in ('FCS II', 'Futures')
+                            then coalesce(escolha_kit, kit) else escolha_kit end
    where id = t and status in ('enviada','aceita')
   returning *;
 $$;
 
 revoke all on function public.get_proposal(uuid) from public;
-revoke all on function public.accept_proposal(uuid, text, text, text) from public;
+revoke all on function public.accept_proposal(uuid, text, text, text, text) from public;
 grant execute on function public.get_proposal(uuid) to anon, authenticated;
-grant execute on function public.accept_proposal(uuid, text, text, text) to anon, authenticated;
+grant execute on function public.accept_proposal(uuid, text, text, text, text) to anon, authenticated;
 
 -- ---------------------------------------------------------------- Eduardo (BC-20261011-8432)
 insert into public.leads (pedido, created_at, nome, contato, altura, peso, nivel, mensagem, cupom, origem)
