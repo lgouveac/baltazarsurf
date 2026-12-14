@@ -36,7 +36,7 @@
 <meta name="twitter:title" content="Baltazar Customs | Handmade custom surfboards in Rio"/>
 <meta name="twitter:description" content="Every board is one of a kind, handmade to measure in Recreio, Rio de Janeiro. 10% OFF through the site with code CARBON1000."/>
 <meta name="twitter:image" content="https://www.baltazarcustomssurfboards.com/images/og-cover.jpg"/>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200..800&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200..800&family=Work+Sans:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -62,6 +62,10 @@ body { font-family: 'Work Sans', sans-serif; }
 h1, h2, h3 { text-wrap: balance; }
 #heroMotifs .motif { position: absolute; left: 0; top: 0; width: 116px; height: 68px; object-fit: contain; visibility: hidden; will-change: transform; }
 #heroMotifs .motif.on { visibility: visible; }
+/* Promoção de Natal: faixa no topo + detalhes na hero (tirar quando acabar) */
+.font-promo { font-family: 'Montserrat', 'Work Sans', sans-serif; }
+#promoBar { background: #0b0b0b; color: #de211a; }
+body.com-promo section[id] { scroll-margin-top: 8.5rem; }
 @media (min-width: 768px) { #heroMotifs .motif { width: 172px; height: 104px; } }
 h1 .hero-line { letter-spacing: -0.03em; text-wrap: balance; }
 p, li { text-wrap: pretty; }
@@ -310,6 +314,7 @@ summary::-webkit-details-marker { display:none; }
 
 <!-- TopAppBar -->
 <header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl">
+<a id="promoBar" href="#pedido" onclick="promoPedido()" class="block text-center px-4 py-2 font-promo font-extrabold uppercase text-[10px] md:text-[11px] tracking-[0.18em] leading-snug hover:text-white transition-colors">Christmas sale <span class="text-white/40">·</span> boards 30% OFF <span class="text-white/40">·</span> from R$ 2,000 <span class="hidden sm:inline text-white underline underline-offset-4 ml-2">Place my order</span></a>
 <nav class="flex justify-between items-center w-full px-5 md:px-10 py-4 md:py-6">
 <a href="#top" class="flex items-center" aria-label="Baltazar Customs"><img src="/images/brand/logo-oval-black.png" alt="BALTAZAR CUSTOMS" class="h-9 md:h-12 w-auto"/></a>
 <ul class="hidden md:flex gap-10 items-center">
@@ -345,34 +350,24 @@ summary::-webkit-details-marker { display:none; }
 </header>
 
 <main id="top">
-<!-- Promoção de Natal (banner). Pra tirar do ar, apague esta seção. -->
-<section id="promoNatal" class="bg-[#0b0b0b] pt-[64px] md:pt-[88px]">
-<a href="#pedido" onclick="promoPedido()" class="block" aria-label="Christmas sale: boards 30% off, from R$ 2,000. Place my order.">
-<picture>
-<source media="(max-width: 767px)" srcset="/images/promo/natal-2026-mobile.jpg" width="860" height="590"/>
-<img src="/images/promo/natal-2026.jpg" alt="Baltazar Customs Christmas sale: boards 30% off, from R$ 2,000" width="1920" height="640" fetchpriority="high" class="block w-full h-auto max-w-[1920px] mx-auto"/>
-</picture>
-</a>
-<div class="flex justify-center px-5 pb-7 md:pb-9 -mt-1">
-<a href="#pedido" onclick="promoPedido()" class="inline-block bg-[#e3262e] text-white px-8 py-4 font-sans uppercase tracking-widest text-[11px] font-semibold hover:opacity-90 transition-opacity">Get my board with 30% OFF</a>
-</div>
-</section>
 <!-- Hero Section -->
 <section class="relative w-full bg-surface overflow-hidden">
 <div id="heroMotifs" class="absolute inset-0 pointer-events-none" aria-hidden="true">
-<img class="motif" src="/images/brand/motif-tiger.png" alt="" width="440" height="356" decoding="async"/>
+<img class="motif" src="/images/promo/tigre-gorro.png" alt="" width="485" height="385" decoding="async"/>
 <img class="motif" src="/images/brand/motif-surfer.png" alt="" width="440" height="359" decoding="async" fetchpriority="low"/>
 <img class="motif" src="/images/brand/motif-kanji.png" alt="" width="440" height="230" decoding="async" fetchpriority="low"/>
 <img class="motif" src="/images/brand/motif-logo.png" alt="" width="440" height="182" decoding="async" fetchpriority="low"/>
 </div>
-<div class="hero-inner relative max-w-4xl mx-auto px-6 md:px-10 pt-40 pb-24 md:pt-56 md:pb-32 text-center">
+<div class="hero-inner relative max-w-4xl mx-auto px-6 md:px-10 pt-40 pb-24 md:pt-40 md:pb-28 text-center">
 <span data-cms="hero_reach" class="font-sans uppercase text-[10px] tracking-[0.2em] text-neutral-500 mb-6 md:mb-8 block leading-relaxed max-w-[17rem] md:max-w-none mx-auto [text-wrap:balance]">Recreio, Rio de Janeiro, for Brazil and the world</span>
-<h1 class="font-serif leading-tight"><span data-cms="hero_tagline" class="hero-line block text-5xl md:text-8xl leading-[0.98]">Handmade surfboards</span></h1>
+<img src="/images/promo/natal-letreiro.png" alt="Christmas sale" width="708" height="339" class="block mx-auto w-[min(72vw,380px)] md:w-[330px] h-auto mb-7 md:mb-7"/>
+<h1 class="font-serif leading-tight"><span data-cms="hero_tagline" class="hero-line block text-5xl md:text-7xl leading-[0.98]">Handmade surfboards</span></h1>
 <p data-cms="hero_subtitle" class="font-sans text-base md:text-lg text-neutral-600 leading-relaxed mt-7 md:mt-8 max-w-sm md:max-w-lg mx-auto">Every board is one of a kind. You get inspired, we shape yours.</p>
-<div class="mt-10 md:mt-12">
+<p class="font-promo font-extrabold uppercase text-[11px] md:text-sm tracking-[0.28em] text-black mt-8 md:mt-10">Boards 30% off</p>
+<div class="mt-6 md:mt-8">
 <button onclick="openChat()" class="bg-black text-white px-10 py-4 font-sans uppercase tracking-widest text-[10px] hover:opacity-80 transition-opacity">I Want My Board</button>
 </div>
-<p class="mt-6"><span class="inline-block border border-black/15 bg-white px-5 py-2.5 font-sans text-[10px] md:text-[11px] tracking-wider md:tracking-widest leading-relaxed text-neutral-600 max-w-[19rem] md:max-w-none [text-wrap:balance]">10% OFF when you order through the site with code <span class="text-black font-semibold">CARBON1000</span></span></p>
+<p class="mt-6"><span class="inline-block bg-[#f3efe6] border border-black/10 px-6 py-2.5 font-promo font-extrabold uppercase text-base md:text-xl tracking-wide text-[#de211a]">From R$ 2,000</span></p>
 </div>
 </section>
 
@@ -1711,6 +1706,7 @@ function kitAdd(avulso) {
 })();
 </script>
 <script>
+document.body.classList.add('com-promo');
 // Banner de Natal: vai pro formulário já no modo "Prancha"
 function promoPedido() {
   var r = document.querySelector('#leadForm input[name="tipo"][value="prancha"]');
