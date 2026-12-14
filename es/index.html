@@ -345,6 +345,18 @@ summary::-webkit-details-marker { display:none; }
 </header>
 
 <main id="top">
+<!-- Promoção de Natal (banner). Pra tirar do ar, apague esta seção. -->
+<section id="promoNatal" class="bg-[#0b0b0b] pt-[64px] md:pt-[88px]">
+<a href="#pedido" onclick="promoPedido()" class="block" aria-label="Promoción de Navidad: tablas con 30% de descuento, desde R$ 2.000. Hacer mi pedido.">
+<picture>
+<source media="(max-width: 767px)" srcset="/images/promo/natal-2026-mobile.jpg" width="860" height="590"/>
+<img src="/images/promo/natal-2026.jpg" alt="Promoción de Navidad Baltazar Customs: tablas con 30% de descuento, desde R$ 2.000" width="1920" height="640" fetchpriority="high" class="block w-full h-auto max-w-[1920px] mx-auto"/>
+</picture>
+</a>
+<div class="flex justify-center px-5 pb-7 md:pb-9 -mt-1">
+<a href="#pedido" onclick="promoPedido()" class="inline-block bg-[#e3262e] text-white px-8 py-4 font-sans uppercase tracking-widest text-[11px] font-semibold hover:opacity-90 transition-opacity">Quiero mi tabla con 30% OFF</a>
+</div>
+</section>
 <!-- Hero Section -->
 <section class="relative w-full bg-surface overflow-hidden">
 <div id="heroMotifs" class="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -1697,5 +1709,12 @@ function kitAdd(avulso) {
   f.kit_jogo.innerHTML = '<option value="">Sin quillas</option>' + Q.JOGOS.map(function (j) { return '<option value="' + j.id + '">' + j.nome + ' · ' + Q.precoTxt(j) + '</option>'; }).join('');
   kitVitrine(); kitBoxSync();
 })();
+</script>
+<script>
+// Banner de Natal: vai pro formulário já no modo "Prancha"
+function promoPedido() {
+  var r = document.querySelector('#leadForm input[name="tipo"][value="prancha"]');
+  if (r && !r.checked) { r.checked = true; if (typeof pedidoModo === 'function') pedidoModo(); }
+}
 </script>
 </body></html>
