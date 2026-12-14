@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Resina, edição nº 03 · Baltazar Customs</title>
+<link rel="canonical" href="https://www.baltazarcustomssurfboards.com/oficina-3"/>
+<meta name="description" content="Edição nº 03 da revista da Baltazar Customs. A hora da resina: o César laminando uma prancha à mão, do tecido de fibra ao acabamento, no Recreio."/>
+<meta property="og:title" content="Resina · Revista Baltazar Customs"/>
+<meta property="og:description" content="Terceira visita: a hora da resina. O César laminando uma prancha. Edição nº 03."/>
+<meta property="og:image" content="https://www.baltazarcustomssurfboards.com/images/resina/laminando-2.jpg"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://www.baltazarcustomssurfboards.com/oficina-2"/>
+<link rel="icon" type="image/png" href="/images/favicon.png"/>
+<meta name="theme-color" content="#000000"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root { --line: 1px; --bg: #0d0e0e; --fg: #f3f1ec; --body: #dcd9d2; --mute: #a29f99; --paper: #f1ede4; --desk: #000; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--desk); color: var(--fg); font-family: 'Work Sans', sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+.serif { font-family: 'Newsreader', serif; font-optical-sizing: auto; letter-spacing: -0.02em; }
+.label { font-size: 10px; text-transform: uppercase; letter-spacing: .22em; }
+
+/* revista em tela cheia */
+.stage { position: fixed; inset: 0; touch-action: none; -webkit-user-select: none; user-select: none; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.book-wrap, .book { width: 100%; height: 100%; }
+.stf__parent { transition: transform .7s cubic-bezier(.3,.7,.2,1); }
+.closed-front .stf__parent { transform: translateX(-25%); }
+.closed-back .stf__parent { transform: translateX(25%); }
+
+.curl { position: fixed; right: env(safe-area-inset-right, 0px); bottom: env(safe-area-inset-bottom, 0px); width: 54px; height: 54px; z-index: 4; pointer-events: none;
+  background: linear-gradient(135deg, transparent 50%, rgba(255,255,255,.25) 50%, #d9d5cc 58%, #8f8b84 100%);
+  box-shadow: -3px -3px 10px rgba(0,0,0,.4); transform-origin: 100% 100%; animation: curl 2.4s ease-in-out infinite; transition: opacity .4s; }
+@keyframes curl { 0%, 100% { transform: scale(.75); } 50% { transform: scale(1.15); } }
+.curl.off { opacity: 0; }
+.swipe { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: opacity .6s; }
+.swipe svg { width: 46px; height: 46px; animation: hand 1.8s ease-in-out infinite; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
+.swipe span { color: #fff; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.9); }
+@keyframes hand { 0% { transform: translateX(34px); opacity: 0; } 20% { opacity: 1; } 70% { transform: translateX(-34px); opacity: 1; } 100% { transform: translateX(-34px); opacity: 0; } }
+.swipe.off { opacity: 0; }
+.edge { position: fixed; top: 50%; transform: translateY(-50%); z-index: 4; pointer-events: none; display: none; width: 18px; height: 52px; align-items: center; justify-content: center;
+  color: #fff; background: rgba(255,255,255,.18); font-size: 17px; line-height: 1; transition: opacity .3s; }
+.edge.prev { left: env(safe-area-inset-left, 0px); }
+.edge.next { right: env(safe-area-inset-right, 0px); }
+.toque .edge { display: flex; }
+.edge.off { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .curl, .swipe svg { animation: none; } .stf__parent { transition: none; } }
+
+/* páginas pretas; 1u = 1% da largura, encolhe se a página for mais baixa que 3:4 */
+.page { background: var(--bg); color: var(--fg); overflow: hidden; container-type: size; }
+.page * { --u: min(1cqw, 0.75cqh); }
+.page::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.7)); }
+.page.even-shadow::after, .page.odd-shadow::after { content: ''; position: absolute; top: 0; bottom: 0; width: 10%; pointer-events: none; z-index: 8; }
+.page.even-shadow::after { right: 0; background: linear-gradient(to left, rgba(0,0,0,.55), transparent); }
+.page.odd-shadow::after { left: 0; background: linear-gradient(to right, rgba(0,0,0,.55), transparent); }
+
+.page-in { position: absolute; inset: 0; z-index: 2; padding: calc(10 * var(--u)) calc(8 * var(--u)) calc(12 * var(--u)); display: flex; flex-direction: column; }
+.page .folio { position: absolute; z-index: 6; bottom: calc(4.5 * var(--u)); left: calc(8 * var(--u)); right: calc(8 * var(--u)); display: flex; justify-content: space-between; font-size: max(9px, calc(2.2 * var(--u))); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+.page .eyebrow { font-size: max(10px, calc(2.4 * var(--u))); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
+.page h1 { font-size: calc(13 * var(--u)); line-height: .95; font-weight: 400; }
+.page h2 { font-size: calc(9.6 * var(--u)); line-height: 1; font-weight: 400; margin-top: calc(3 * var(--u)); color: var(--fg); }
+.page p { font-size: calc(3.5 * var(--u)); line-height: 1.55; color: var(--body); margin-top: calc(3.5 * var(--u)); text-wrap: pretty; }
+.page p.lede { font-family: 'Newsreader', serif; font-size: calc(5.2 * var(--u)); line-height: 1.3; color: var(--fg); }
+.dropcap::first-letter { font-family: 'Newsreader', serif; float: left; font-size: calc(15 * var(--u)); line-height: .8; padding: calc(1.2 * var(--u)) calc(2 * var(--u)) 0 0; color: var(--fg); }
+
+/* desenhos da marca espalhados (os pretos são invertidos pra branco) */
+.stamp { position: absolute; z-index: var(--z, 1); left: var(--x, auto); right: var(--rx, auto); top: var(--y, auto); bottom: var(--by, auto);
+  width: calc(var(--w) * var(--u)); height: auto; transform: rotate(var(--r, 0deg)); opacity: var(--o, 1); pointer-events: none; }
+.stamp.inv { filter: invert(1); }
+
+/* colagem: fotos impressas, com borda de papel, fita e leve rotação */
+.collage { position: absolute; z-index: 2; inset: calc(7 * var(--u)) calc(6 * var(--u)) calc(11 * var(--u)); display: flex; flex-direction: column; gap: calc(4 * var(--u)); }
+.area { position: relative; flex: 1 1 0; min-height: 0; }
+.ph { position: absolute; z-index: var(--z, 1); left: var(--x, auto); right: var(--rx, auto); top: var(--y, auto); bottom: var(--by, auto);
+  width: calc(var(--w) * var(--u) * var(--k, 1)); transform: rotate(var(--r, 0deg)); background: #fff; padding: var(--line);
+  box-shadow: 0 calc(1.2 * var(--u)) calc(3.5 * var(--u)) rgba(0,0,0,.75); }
+.ph img { display: block; width: 100%; height: auto; }
+.ph.bw img { filter: grayscale(1) contrast(1.08); }
+.ph.tape::before { content: ''; position: absolute; z-index: 2; top: calc(-2.2 * var(--u)); left: 50%; width: calc(15 * var(--u)); height: calc(4.4 * var(--u));
+  transform: translateX(-50%) rotate(calc(var(--r, 0deg) * -1.4 + 2deg)); background: rgba(232,224,200,.62); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.ctext { position: relative; z-index: 5; flex: none; background: var(--bg); padding-top: calc(2 * var(--u)); margin-top: calc(-2 * var(--u)); }
+.ctext .eyebrow { display: block; }
+.page .ctext p { margin-top: calc(1.6 * var(--u)); font-size: max(14px, calc(3.4 * var(--u))); line-height: 1.45; color: var(--body); }
+.page .ctext p.big { font-family: 'Newsreader', serif; font-size: max(17px, calc(4.6 * var(--u))); line-height: 1.25; color: var(--fg); }
+
+/* foto inteira, no formato original (sem corte), com filete branco; legenda numa faixa embaixo */
+.full { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; }
+.fit { position: relative; flex: 1 1 0; min-height: 0; min-width: 0; }
+.fit > img { position: absolute; inset: var(--pad, 0); margin: auto; max-width: calc(100% - 2 * var(--pad, 0px)); max-height: calc(100% - 2 * var(--pad, 0px)); width: auto; height: auto; box-sizing: border-box; border: var(--line) solid #fff; display: block; }
+.fit.bw > img, .fit > img.bw { filter: grayscale(1) contrast(1.08); }
+.full > .fit { --pad: calc(6 * var(--u)); }
+.full .band { flex: none; position: relative; padding: 0 calc(8 * var(--u)) calc(11 * var(--u)); background: var(--bg); }
+.page .full .band p { margin: 0; font-size: max(14px, calc(3.4 * var(--u))); line-height: 1.45; color: var(--body); }
+.page .full .band p b { color: var(--fg); font-weight: 500; }
+.page .feature .band h2 { font-size: calc(11 * var(--u)); margin-top: calc(1.5 * var(--u)); }
+.page .feature .band p { margin-top: calc(2.5 * var(--u)); }
+.inset { position: absolute; z-index: 4; right: calc(6 * var(--u)); bottom: calc(2 * var(--u)); width: calc(var(--w) * var(--u)); background: #fff; padding: var(--line);
+  transform: rotate(var(--r, 3deg)); box-shadow: 0 calc(1.2 * var(--u)) calc(3.5 * var(--u)) rgba(0,0,0,.75); }
+.inset img { display: block; width: 100%; height: auto; }
+
+/* grade de fotos, cada uma inteira */
+.full .grid { flex: 1 1 0; min-height: 0; display: grid; gap: calc(3 * var(--u)); padding: calc(6 * var(--u)) calc(6 * var(--u)) calc(4 * var(--u)); grid-template-columns: repeat(var(--c), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+.full .grid .fit.wide { grid-column: span 2; }
+
+/* texto em duas colunas quando a página é larga */
+.cols { columns: 2; column-gap: calc(5 * var(--u)); margin-top: calc(2 * var(--u)); }
+.cols p { break-inside: avoid; }
+.cols p:first-child { margin-top: 0; }
+
+/* capa: logo em cima, foto inteira no meio, título embaixo */
+.cover-in { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; padding: calc(7 * var(--u)) calc(7 * var(--u)) calc(8 * var(--u)); }
+.cover .fit { --pad: 0px; margin: calc(5 * var(--u)) 0; }
+.cover .mast { display: flex; justify-content: space-between; align-items: flex-start; }
+.cover .mast img { width: calc(30 * var(--u)); height: auto; }
+.cover .mast .label { font-size: max(9px, calc(2.3 * var(--u))); text-align: right; line-height: 1.7; color: rgba(255,255,255,.92); }
+.cover .head .label { font-size: max(9px, calc(2.5 * var(--u))); color: rgba(255,255,255,.85); }
+.cover .head h1 { font-size: calc(14 * var(--u)); color: #fff; margin-top: calc(2 * var(--u)); }
+.cover .head p { color: rgba(255,255,255,.92); font-family: 'Newsreader', serif; font-size: calc(4.6 * var(--u)); line-height: 1.3; max-width: 90%; margin-top: calc(2 * var(--u)); }
+.back .page-in { align-items: center; justify-content: center; text-align: center; }
+.back .page-in > img { width: calc(52 * var(--u)); height: auto; }
+.back .page-in > img.back-tiger { width: calc(30 * var(--u)); margin-top: calc(10 * var(--u)); opacity: .9; }
+.back p { color: var(--body); font-size: max(13px, calc(3 * var(--u))); }
+.back a { color: var(--fg); }
+
+.toc { list-style: none; margin-top: calc(6 * var(--u)); }
+.toc li { display: flex; gap: calc(4 * var(--u)); align-items: baseline; padding: calc(2.6 * var(--u)) 0; border-top: 1px solid rgba(255,255,255,.16); cursor: pointer; }
+.toc li span:first-child { font-size: calc(2.6 * var(--u)); color: var(--mute); letter-spacing: .15em; width: calc(7 * var(--u)); }
+.toc li span:last-child { font-family: 'Newsreader', serif; font-size: calc(5.4 * var(--u)); }
+
+.tools { margin-top: calc(5 * var(--u)); display: grid; gap: calc(4 * var(--u)); }
+.tools div { display: grid; grid-template-columns: calc(22 * var(--u)) 1fr; gap: calc(3 * var(--u)); align-items: baseline; }
+.tools b { font-family: 'Newsreader', serif; font-weight: 400; font-size: calc(6 * var(--u)); color: var(--fg); }
+.tools span { font-size: calc(3.4 * var(--u)); line-height: 1.5; color: var(--body); }
+
+.quote { justify-content: center; }
+.quote blockquote { font-family: 'Newsreader', serif; font-size: calc(8.4 * var(--u)); line-height: 1.12; color: var(--fg); }
+.quote cite { margin-top: calc(6 * var(--u)); font-style: normal; font-size: max(10px, calc(2.6 * var(--u))); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+
+.steps { margin-top: calc(5 * var(--u)); counter-reset: s; list-style: none; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: calc(9 * var(--u)) 1fr; padding: calc(3 * var(--u)) 0; border-top: 1px solid rgba(255,255,255,.16); font-size: calc(3.4 * var(--u)); line-height: 1.45; color: var(--body); }
+.steps li::before { content: '0' counter(s); font-family: 'Newsreader', serif; font-size: calc(5 * var(--u)); line-height: 1; color: var(--fg); }
+.cta-row { margin-top: auto; display: flex; flex-wrap: wrap; gap: calc(3 * var(--u)); position: relative; z-index: 3; }
+.cta { display: inline-block; background: var(--fg); color: var(--bg); text-decoration: none; padding: calc(3.6 * var(--u)) calc(6 * var(--u)); font-size: max(10px, calc(2.6 * var(--u))); letter-spacing: .24em; text-transform: uppercase; }
+.cta.ghost { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+
+/* página alta (celular em pé) */
+@container (max-aspect-ratio: 7/10) {
+  .page * { --u: min(1.2cqw, 0.75cqh); }
+  .page-in { justify-content: safe center; padding-left: calc(8.5 * var(--u)); padding-right: calc(8.5 * var(--u)); }
+  .page p { font-size: max(15px, calc(3.6 * var(--u))); }
+  .page p.lede { font-size: max(18px, calc(5.2 * var(--u))); }
+  .tools span, .steps li { font-size: max(14px, calc(3.4 * var(--u))); }
+  .toc li span:last-child { font-size: max(19px, calc(5.4 * var(--u))); }
+  .tools { gap: calc(3.4 * var(--u)); margin-top: calc(4 * var(--u)); }
+  .page .tools b { font-size: calc(5.2 * var(--u)); }
+  .page .tools span { font-size: max(13.5px, calc(3.3 * var(--u))); line-height: 1.4; }
+  .tools div { grid-template-columns: 1fr; gap: calc(1 * var(--u)); }
+  .cols { columns: 1; }
+  .full .grid.stack { grid-template-columns: minmax(0, 1fr); }
+  .full .grid.stack .fit.wide { grid-column: auto; }
+  .cols p:first-child { margin-top: calc(3.5 * var(--u)); }
+}
+/* celular bem alto: fotos da colagem maiores pra ocupar a página */
+@container (max-aspect-ratio: 11/20) { .page * { --k: 1.22; }
+  .full .grid.prop { grid-template-rows: none !important; grid-auto-rows: auto; align-content: center; }
+  .full .grid.prop .fit { aspect-ratio: var(--ar); } }
+/* celular baixo: os desenhos grandes saem das páginas de texto pra não cobrir o texto */
+@container (max-aspect-ratio: 7/10) and (max-height: 760px) { .stamp.tx { display: none; } }
+</style>
+</head>
+<body>
+
+<main class="stage">
+  <div class="book-wrap">
+    <div id="book" class="book">
+
+<div class="page cover" data-density="hard"><div class="cover-in">
+  <div class="mast"><img src="/images/brand/logo-oval-white.png" alt="Baltazar Customs"/><span class="label">Edição nº 03<br/>Recreio · Rio de Janeiro</span></div>
+  <div class="fit"><img src="/images/resina/laminando-2.jpg" alt="César Baltazar de máscara e luva laminando a borda de uma prancha"/></div>
+  <div class="head"><span class="label">O espaço do shaper</span><h1 class="serif">Resina</h1><p>Terceira visita. Cheiro de resina e luva amarela.</p></div>
+</div></div>
+
+<div class="page even-shadow"><img class="stamp tx" src="/images/brand/surfer-white.png" alt="" style="--w:40;--r:-4deg;--o:0.9;--z:1;--rx:5%;--by:9%"/><div class="page-in">
+<span class="eyebrow">Nesta edição</span>
+<h2 class="serif">O dia em que a prancha ganha casca.</h2>
+<ul class="toc">
+  <li data-go="2"><span>01</span><span>O plano</span></li>
+  <li data-go="5"><span>02</span><span>O tecido</span></li>
+  <li data-go="8"><span>03</span><span>A resina</span></li>
+  <li data-go="12"><span>04</span><span>O chão</span></li>
+  <li data-go="14"><span>05</span><span>Esperando a vez</span></li>
+  <li data-go="16"><span>06</span><span>A sua prancha</span></li>
+</ul>
+</div><div class="folio"><span>Baltazar Customs</span><span>02</span></div></div>
+
+<div class="page odd-shadow"><img class="stamp tx inv" src="/images/brand/motif-kanji.png" alt="" style="--w:70;--r:0deg;--o:0.08;--z:1;--rx:-8%;--by:4%"/><div class="page-in">
+<span class="eyebrow">01 · O plano</span>
+<h2 class="serif">Antes da resina, o papel.</h2>
+<p class="lede">Shape pronto não é prancha pronta. Falta a casca.</p>
+<p class="dropcap">É na laminação que o bloco de espuma recebe o tecido de fibra e a resina, e vira prancha de verdade. Antes de abrir a lata, o César prende na parede o desenho de cada uma, com deck, fundo, cor e onde vai cada arte. Depois que a resina fecha, não dá pra voltar atrás.</p>
+</div><div class="folio"><span>Resina</span><span>03</span></div></div>
+
+<div class="page even-shadow">
+  <div class="full feature"><div class="fit"><img src="/images/resina/parede-referencias.jpg" alt="César conferindo os desenhos das pranchas presos na parede" loading="lazy"/></div>
+  <div class="band"><span class="eyebrow">01 · O plano</span><h2 class="serif">Tudo na parede.</h2><p>Deck de um lado, fundo do outro, preso com fita verde. O César confere o desenho antes de qualquer gota de resina.</p></div></div>
+  <div class="folio"><span>Baltazar Customs</span><span>04</span></div>
+</div>
+
+<div class="page odd-shadow">
+  <div class="full"><div class="fit"><img src="/images/resina/pronta-pra-laminar.jpg" alt="Prancha branca com a arte aplicada e as caixas de quilha tampadas, nos cavaletes" loading="lazy"/></div>
+  <div class="band"><p>Shape pronto, arte no lugar e as caixas de quilha tampadas com fita. Agora é com a resina.</p></div></div>
+  <div class="folio"><span>Resina</span><span>05</span></div>
+</div>
+
+<div class="page even-shadow"><img class="stamp tx inv" src="/images/brand/motif-logo.png" alt="" style="--w:30;--r:-6deg;--o:0.35;--z:1;--rx:7%;--by:9%"/><div class="page-in">
+<span class="eyebrow">02 · O tecido</span>
+<h2 class="serif">Primeiro o pano.</h2>
+<div class="cols"><p>A fibra de vidro chega em rolo. O César estende o tecido por cima do bloco, do bico à rabeta, e corta com sobra pra dobrar na borda depois.</p>
+<p>A arte fica por baixo. Com o tecido seco em cima, ela some um pouco. Quando a resina entra, o tecido fica transparente e a arte aparece de novo.</p></div>
+</div><div class="folio"><span>Baltazar Customs</span><span>06</span></div></div>
+
+<div class="page odd-shadow">
+  <div class="full"><div class="grid stack" style="--c:2"><div class="fit" style="--ar:1200/1600"><img class="" src="/images/resina/tecido-1.jpg" alt="Rolo de fibra de vidro sendo estendido sobre a prancha com a arte" loading="lazy"/></div><div class="fit" style="--ar:1200/1600"><img class="" src="/images/resina/tecido-2.jpg" alt="César alisando a arte com o rodo antes do tecido" loading="lazy"/></div></div>
+  <div class="band"><p>Rolo aberto em cima da prancha e o rodo deixando tudo liso, sem bolha.</p></div></div>
+  <div class="folio"><span>Resina</span><span>07</span></div>
+</div>
+
+<div class="page even-shadow">
+  <div class="full"><div class="fit"><img src="/images/resina/tecido-cobrindo.jpg" alt="Tecido de fibra de vidro cobrindo a prancha inteira, sobrando nas bordas" loading="lazy"/></div>
+  <div class="band"><p>Tecido estendido de ponta a ponta, sobrando nas bordas.</p></div></div>
+  <div class="folio"><span>Baltazar Customs</span><span>08</span></div>
+</div>
+
+<div class="page odd-shadow"><img class="stamp tx" src="/images/brand/tiger-white.png" alt="" style="--w:46;--r:-3deg;--o:0.9;--z:1;--rx:5%;--by:9%"/><div class="page-in">
+<span class="eyebrow">03 · A resina</span>
+<h2 class="serif">Luva, máscara e mão rápida.</h2>
+<p class="lede">Com a resina não dá pra parar no meio.</p>
+<p>Ela começa a endurecer rápido, então o César não perde tempo: espalha, puxa o excesso com o rodo, dobra a sobra do tecido na borda e já passa pro outro lado. A máscara com filtro não é enfeite, porque o cheiro é forte.</p>
+</div><div class="folio"><span>Baltazar Customs</span><span>09</span></div></div>
+
+<div class="page even-shadow">
+  <div class="full feature"><div class="fit"><img src="/images/resina/laminando-1.jpg" alt="César de máscara laminando a prancha sobre o cavalete" loading="lazy"/><figure class="inset" style="--w:28;--r:4deg"><img src="/images/resina/resina-verde.jpg" alt="Resina escorrida e endurecida em cima de um cavalete" loading="lazy"/></figure></div>
+  <div class="band"><span class="eyebrow">03 · A resina</span><h2 class="serif">Puxa e dobra.</h2><p>A sobra do tecido vai sendo dobrada na borda enquanto a resina ainda está mole.</p></div></div>
+  <div class="folio"><span>Resina</span><span>10</span></div>
+</div>
+
+<div class="page odd-shadow">
+  <div class="full"><div class="fit"><img src="/images/resina/rodo.jpg" alt="César puxando a resina com o rodo amarelo na prancha" loading="lazy"/></div>
+  <div class="band"><p>O rodo espalha a resina e tira o excesso. Resina sobrando é peso a mais na prancha.</p></div></div>
+  <div class="folio"><span>Baltazar Customs</span><span>11</span></div>
+</div>
+
+<div class="page even-shadow">
+  <div class="full"><div class="grid stack" style="--c:2"><div class="fit" style="--ar:1200/1600"><img class="" src="/images/resina/cavaletes-resina.jpg" alt="Cavaletes de laminação cobertos de resina escorrida" loading="lazy"/></div><div class="fit" style="--ar:1200/1600"><img class="" src="/images/resina/laminando-2.jpg" alt="César dobrando o tecido na borda da prancha" loading="lazy"/></div></div>
+  <div class="band"><p>Os cavaletes guardam cada prancha que já passou por ali, uma camada de resina em cima da outra.</p></div></div>
+  <div class="folio"><span>Resina</span><span>12</span></div>
+</div>
+
+<div class="page odd-shadow"><img class="stamp tx inv" src="/images/brand/motif-kanji.png" alt="" style="--w:34;--r:0deg;--o:0.14;--z:1;--rx:6%;--by:9%"/><div class="page-in">
+<span class="eyebrow">04 · O chão</span>
+<h2 class="serif">Ninguém pintou.</h2>
+<p class="lede">Cada prancha deixa umas gotas da cor dela no chão.</p>
+<p>Junta anos disso e o piso da sala de laminação vira isso aqui: azul de uma, vermelho de outra, pó de espuma e fiapo de fibra por cima de tudo.</p>
+</div><div class="folio"><span>Baltazar Customs</span><span>13</span></div></div>
+
+<div class="page even-shadow">
+  <div class="full"><div class="grid" style="--c:2"><div class="fit wide" style="--ar:1600/1200"><img class="" src="/images/resina/chao-1.jpg" alt="Piso da sala de laminação coberto de respingos de resina azul e rosa" loading="lazy"/></div><div class="fit" style="--ar:1200/1600"><img class="" src="/images/resina/chao-2.jpg" alt="Respingos de resina vermelha e azul sobre papel" loading="lazy"/></div><div class="fit" style="--ar:1200/1600"><img class="" src="/images/resina/chao-3.jpg" alt="Respingos de resina azul, rosa e vermelha no chão" loading="lazy"/></div></div>
+  <div class="band"><p><b>04 · O chão.</b> Foi pingando.</p></div></div>
+  <div class="folio"><span>Resina</span><span>14</span></div>
+</div>
+
+<div class="page odd-shadow">
+  <div class="full"><div class="grid" style="--c:2"><div class="fit" style="--ar:1200/1600"><img class="" src="/images/resina/canto-fibra.jpg" alt="Canto da sala com rolos de fibra de vidro, mangueiras e um tambor" loading="lazy"/></div><div class="fit" style="--ar:1200/1600"><img class="" src="/images/resina/rack-parede.jpg" alt="Rack na parede com pranchas coloridas" loading="lazy"/></div></div>
+  <div class="band"><p><b>05 · Esperando a vez.</b> Rolos de fibra de um lado, pranchas no rack do outro.</p></div></div>
+  <div class="folio"><span>Baltazar Customs</span><span>15</span></div>
+</div>
+
+<div class="page even-shadow">
+  <div class="full"><div class="fit"><img src="/images/resina/tecido-3.jpg" alt="Prancha nos cavaletes com o tecido enrolado, na frente do rack de pranchas" loading="lazy"/></div>
+  <div class="band"><p>Uma no cavalete, as outras no rack. A fila anda.</p></div></div>
+  <div class="folio"><span>Resina</span><span>16</span></div>
+</div>
+
+<div class="page odd-shadow"><div class="page-in">
+<span class="eyebrow">06 · A sua prancha</span>
+<h2 class="serif">A próxima casca pode ser a sua.</h2>
+<ol class="steps">
+  <li>Escolhe na coleção um modelo que te pegou.</li>
+  <li>Passa altura, peso, nível e a onda que você surfa.</li>
+  <li>O César shapeia a sua na mão, nas suas medidas, do bloco à laminação.</li>
+</ol>
+<div class="cta-row"><a class="cta" href="/#pedido">Fazer meu pedido</a><a class="cta ghost" href="/oficina-2">Ler a edição nº 02</a></div>
+</div><div class="folio"><span>Baltazar Customs</span><span>17</span></div></div>
+
+<div class="page back" data-density="hard"><div class="page-in">
+  <img src="/images/brand/logo-oval-white.png" alt="Baltazar Customs"/>
+  <p style="margin-top:6cqw">Recreio dos Bandeirantes, Rio de Janeiro<br/>Entrega em todo o Brasil e exterior</p>
+  <p><a href="/oficina-2">Edição anterior: Mão na massa</a></p><p><a href="/oficina">Edição nº 01: O espaço do shaper</a></p><p><a href="/">baltazarcustomssurfboards.com</a></p>
+  <img class="back-tiger" src="/images/brand/tiger-white.png" alt=""/>
+</div></div>
+
+    </div>
+  </div>
+</main>
+
+<div id="curl" class="curl" aria-hidden="true"></div>
+<div id="edgePrev" class="edge prev off" aria-hidden="true">&#8249;</div>
+<div id="edgeNext" class="edge next" aria-hidden="true">&#8250;</div>
+<div id="swipe" class="swipe" aria-hidden="true">
+  <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 26V10a3 3 0 0 1 6 0v12"/><path d="M24 21v-3a3 3 0 0 1 6 0v5"/><path d="M30 21a3 3 0 0 1 6 0v8c0 8-5 13-12 13h-1c-5 0-8-3-11-7l-5-7a3 3 0 0 1 4.6-3.8L18 30"/></svg>
+  <span>Arraste para virar</span>
+</div>
+
+<script src="/vendor/page-flip.browser.js"></script>
+<script>
+(function () {
+  const el = document.getElementById('book');
+  const pages = el.querySelectorAll('.page');
+  const total = pages.length;
+
+  // Tela cheia: no celular (ou tela em pé) uma página ocupa a tela toda;
+  // no computador, as duas páginas abertas ocupam a tela toda.
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const umaPagina = vw < 768 || vw < vh;
+  // tela de toque: a gente cuida dos gestos (swipe em qualquer velocidade e toque nas bordas)
+  const toque = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+  document.body.classList.toggle('toque', toque);
+  if (toque) document.querySelector('#swipe span').textContent = 'Deslize ou toque nas bordas';
+  const flip = new St.PageFlip(el, {
+    width: Math.round(umaPagina ? vw : vw / 2), height: Math.round(vh),
+    // a biblioteca abre em página dupla sempre que a tela tem 2× minWidth;
+    // no celular minWidth passa de meia tela, então fica sempre uma página
+    size: 'stretch', minWidth: umaPagina ? Math.floor(vw / 2) + 1 : 200, maxWidth: 4000, minHeight: 200, maxHeight: 4000,
+    showCover: true, usePortrait: umaPagina, autoSize: true,
+    maxShadowOpacity: 0.4, mobileScrollSupport: false, flippingTime: 650, swipeDistance: 20,
+    useMouseEvents: !toque,
+  });
+  flip.loadFromHTML(pages);
+  // girar o celular ou redimensionar muito a janela: refaz no novo formato
+  let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => {
+    const novo = innerWidth < 768 || innerWidth < innerHeight; if (novo !== umaPagina) location.reload(); }, 300); });
+
+  // Som de folha virando, gerado na hora (ruído de papel com filtro que varre)
+  let ac = null;
+  const liga = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} };
+  ['pointerdown', 'touchstart', 'keydown'].forEach(t => addEventListener(t, liga, { passive: true }));
+  function somFolha() {
+    if (!ac) return;
+    const t = ac.currentTime, dur = 0.42;
+    const buf = ac.createBuffer(1, Math.ceil(ac.sampleRate * dur), ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) { const x = i / d.length; d[i] = (Math.random() * 2 - 1) * (x < 0.1 ? x / 0.1 : Math.pow(1 - x, 1.6)) * (0.6 + 0.4 * Math.random()); }
+    const src = ac.createBufferSource(); src.buffer = buf;
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.8;
+    bp.frequency.setValueAtTime(2600, t); bp.frequency.exponentialRampToValueAtTime(700, t + dur);
+    const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 300;
+    const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.55, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(bp).connect(hp).connect(g).connect(ac.destination); src.start(t); src.stop(t + dur);
+  }
+  let ultimo = '';
+  flip.on('changeState', (e) => { if (e.data === 'flipping' && ultimo !== 'flipping') somFolha(); ultimo = e.data; });
+
+  // revista fechada fica no centro; indicações somem quando faz sentido
+  const curl = document.getElementById('curl'), swipe = document.getElementById('swipe');
+  function sync() {
+    const i = flip.getCurrentPageIndex();
+    const deitada = flip.getOrientation() === 'landscape';
+    document.body.classList.toggle('closed-front', deitada && i === 0);
+    document.body.classList.toggle('closed-back', deitada && i >= total - 1);
+    const fim = i >= total - (deitada ? 2 : 1);
+    curl.classList.toggle('off', fim);
+    document.getElementById('edgePrev').classList.toggle('off', i === 0);
+    document.getElementById('edgeNext').classList.toggle('off', fim);
+  }
+  flip.on('flip', () => { swipe.classList.add('off'); sync(); });
+  flip.on('changeOrientation', sync); flip.on('init', sync);
+  setTimeout(() => swipe.classList.add('off'), 6000);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') flip.flipNext();
+    if (e.key === 'ArrowLeft') flip.flipPrev();
+  });
+  // sumário clicável
+  el.querySelectorAll('[data-go]').forEach(li => li.addEventListener('click', (e) => { e.stopPropagation(); flip.flip(Number(li.dataset.go)); }));
+  // vira pra frente/trás; se ainda estiver virando, guarda o pedido e vira logo depois
+  let virando = false, pendente = 0;
+  flip.on('changeState', (e) => { virando = e.data !== 'read'; if (!virando && pendente) { const d = pendente; pendente = 0; vira(d); } });
+  function vira(d) { if (virando) { pendente = d; return; } d > 0 ? flip.flipNext('bottom') : flip.flipPrev('bottom'); }
+
+  if (!toque) {
+    // computador: um clique na página também vira (sem precisar achar o canto)
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('a, [data-go]') || virando) return;
+      const r = el.getBoundingClientRect(); vira(e.clientX - r.left > r.width / 2 ? 1 : -1);
+    });
+  } else {
+    // celular: deslizar pra esquerda avança, pra direita volta (qualquer velocidade);
+    // tocar na metade direita avança, na esquerda volta
+    let x0 = 0, y0 = 0, t0 = 0, ativo = false;
+    const stage = document.querySelector('.stage');
+    stage.addEventListener('touchstart', (e) => { if (e.touches.length !== 1) return; const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); ativo = true; }, { passive: true });
+    stage.addEventListener('touchmove', (e) => { if (ativo) e.preventDefault(); }, { passive: false });
+    stage.addEventListener('touchend', (e) => {
+      if (!ativo) return; ativo = false;
+      const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); vira(dx < 0 ? 1 : -1); return; }
+      if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && Date.now() - t0 < 500) {
+        if (e.target.closest('a, [data-go]')) return;   // link e sumário funcionam normal
+        e.preventDefault(); vira(t.clientX > innerWidth / 2 ? 1 : -1);
+      }
+    }, { passive: false });
+  }
+  sync();
+})();
+</script>
+</body></html>

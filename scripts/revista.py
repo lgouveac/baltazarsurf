@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera as edições da revista "O espaço do shaper" (/oficina e /oficina-2).
+"""Gera as edições da revista "O espaço do shaper" (/oficina, /oficina-2 e /oficina-3).
 
 O cabeçalho (metas) e o script de virar página são lidos do próprio HTML
 atual; o CSS e as páginas saem daqui. Rodar da raiz do repositório:
@@ -423,7 +423,83 @@ def edicao2():
         (S + 'g/lucas-carmo-2.jpg', 'Lucas Carmo surfando um tubo', ''),
     ], 2, '<b>06 · Na água.</b> Hugo Carmo e Lucas Carmo. É aqui que a prancha mostra se ficou boa.', rows='2.56fr 1.28fr 1fr'))
     p.append(steps_page(15, M1, 'A sua prancha', 'Próxima? A sua.', '/oficina', 'Ler a edição nº 01'))
-    p.append(back([('/oficina', 'Edição anterior: O espaço do shaper'), ('/', 'baltazarcustomssurfboards.com')]))
+    p.append(back([('/oficina-3', 'Próxima edição: Resina'), ('/oficina', 'Edição anterior: O espaço do shaper'), ('/', 'baltazarcustomssurfboards.com')]))
+    return p
+
+
+R = '/images/resina/'
+R1, R2 = 'Resina', 'Baltazar Customs'
+
+
+def edicao3():
+    p = []
+    p.append(cover(R + 'laminando-2.jpg', 'César Baltazar de máscara e luva laminando a borda de uma prancha',
+                   'Edição nº 03', 'O espaço do shaper', 'Resina',
+                   'Terceira visita. Cheiro de resina e luva amarela.'))
+    p.append(text_page(2, R2, """<span class="eyebrow">Nesta edição</span>
+<h2 class="serif">O dia em que a prancha ganha casca.</h2>
+<ul class="toc">
+  <li data-go="2"><span>01</span><span>O plano</span></li>
+  <li data-go="5"><span>02</span><span>O tecido</span></li>
+  <li data-go="8"><span>03</span><span>A resina</span></li>
+  <li data-go="12"><span>04</span><span>O chão</span></li>
+  <li data-go="14"><span>05</span><span>Esperando a vez</span></li>
+  <li data-go="16"><span>06</span><span>A sua prancha</span></li>
+</ul>""", stamp('surfer-white.png', 40, rx='5%', by='9%', r=-4, o=.9)))
+    p.append(text_page(3, R1, """<span class="eyebrow">01 · O plano</span>
+<h2 class="serif">Antes da resina, o papel.</h2>
+<p class="lede">Shape pronto não é prancha pronta. Falta a casca.</p>
+<p class="dropcap">É na laminação que o bloco de espuma recebe o tecido de fibra e a resina, e vira prancha de verdade. Antes de abrir a lata, o César prende na parede o desenho de cada uma, com deck, fundo, cor e onde vai cada arte. Depois que a resina fecha, não dá pra voltar atrás.</p>""",
+                       stamp('motif-kanji.png', 70, rx='-8%', by='4%', o=.08, inv=True)))
+    p.append(feature_page(4, R2, R + 'parede-referencias.jpg', 'César conferindo os desenhos das pranchas presos na parede',
+                          '01 · O plano', 'Tudo na parede.',
+                          'Deck de um lado, fundo do outro, preso com fita verde. O César confere o desenho antes de qualquer gota de resina.'))
+    p.append(full_page(5, R1, R + 'pronta-pra-laminar.jpg', 'Prancha branca com a arte aplicada e as caixas de quilha tampadas, nos cavaletes',
+                       'Shape pronto, arte no lugar e as caixas de quilha tampadas com fita. Agora é com a resina.'))
+    p.append(text_page(6, R2, """<span class="eyebrow">02 · O tecido</span>
+<h2 class="serif">Primeiro o pano.</h2>
+<div class="cols"><p>A fibra de vidro chega em rolo. O César estende o tecido por cima do bloco, do bico à rabeta, e corta com sobra pra dobrar na borda depois.</p>
+<p>A arte fica por baixo. Com o tecido seco em cima, ela some um pouco. Quando a resina entra, o tecido fica transparente e a arte aparece de novo.</p></div>""",
+                       stamp('motif-logo.png', 30, rx='7%', by='9%', r=-6, o=.35, inv=True)))
+    p.append(grid_page(7, R1, [
+        (R + 'tecido-1.jpg', 'Rolo de fibra de vidro sendo estendido sobre a prancha com a arte', ''),
+        (R + 'tecido-2.jpg', 'César alisando a arte com o rodo antes do tecido', ''),
+    ], 2, 'Rolo aberto em cima da prancha e o rodo deixando tudo liso, sem bolha.', stack=True))
+    p.append(bleed_page(8, R + 'tecido-cobrindo.jpg', 'Tecido de fibra de vidro cobrindo a prancha inteira, sobrando nas bordas',
+                        'Tecido estendido de ponta a ponta, sobrando nas bordas.'))
+    p.append(text_page(9, R2, """<span class="eyebrow">03 · A resina</span>
+<h2 class="serif">Luva, máscara e mão rápida.</h2>
+<p class="lede">Com a resina não dá pra parar no meio.</p>
+<p>Ela começa a endurecer rápido, então o César não perde tempo: espalha, puxa o excesso com o rodo, dobra a sobra do tecido na borda e já passa pro outro lado. A máscara com filtro não é enfeite, porque o cheiro é forte.</p>""",
+                       stamp('tiger-white.png', 46, rx='5%', by='9%', r=-3, o=.9)))
+    p.append(feature_page(10, R1, R + 'laminando-1.jpg', 'César de máscara laminando a prancha sobre o cavalete',
+                          '03 · A resina', 'Puxa e dobra.',
+                          'A sobra do tecido vai sendo dobrada na borda enquanto a resina ainda está mole.',
+                          inset=(R + 'resina-verde.jpg', 'Resina escorrida e endurecida em cima de um cavalete', 28, '3/4', 4)))
+    p.append(full_page(11, R2, R + 'rodo.jpg', 'César puxando a resina com o rodo amarelo na prancha',
+                       'O rodo espalha a resina e tira o excesso. Resina sobrando é peso a mais na prancha.'))
+    p.append(grid_page(12, R1, [
+        (R + 'cavaletes-resina.jpg', 'Cavaletes de laminação cobertos de resina escorrida', ''),
+        (R + 'laminando-2.jpg', 'César dobrando o tecido na borda da prancha', ''),
+    ], 2, 'Os cavaletes guardam cada prancha que já passou por ali, uma camada de resina em cima da outra.', stack=True))
+    p.append(text_page(13, R2, """<span class="eyebrow">04 · O chão</span>
+<h2 class="serif">Ninguém pintou.</h2>
+<p class="lede">Cada prancha deixa umas gotas da cor dela no chão.</p>
+<p>Junta anos disso e o piso da sala de laminação vira isso aqui: azul de uma, vermelho de outra, pó de espuma e fiapo de fibra por cima de tudo.</p>""",
+                       stamp('motif-kanji.png', 34, rx='6%', by='9%', o=.14, inv=True)))
+    p.append(grid_page(14, R1, [
+        (R + 'chao-1.jpg', 'Piso da sala de laminação coberto de respingos de resina azul e rosa', 'wide'),
+        (R + 'chao-2.jpg', 'Respingos de resina vermelha e azul sobre papel', ''),
+        (R + 'chao-3.jpg', 'Respingos de resina azul, rosa e vermelha no chão', ''),
+    ], 2, '<b>04 · O chão.</b> Foi pingando.'))
+    p.append(grid_page(15, R2, [
+        (R + 'canto-fibra.jpg', 'Canto da sala com rolos de fibra de vidro, mangueiras e um tambor', ''),
+        (R + 'rack-parede.jpg', 'Rack na parede com pranchas coloridas', ''),
+    ], 2, '<b>05 · Esperando a vez.</b> Rolos de fibra de um lado, pranchas no rack do outro.'))
+    p.append(full_page(16, R1, R + 'tecido-3.jpg', 'Prancha nos cavaletes com o tecido enrolado, na frente do rack de pranchas',
+                       'Uma no cavalete, as outras no rack. A fila anda.'))
+    p.append(steps_page(17, R2, '06 · A sua prancha', 'A próxima casca pode ser a sua.', '/oficina-2', 'Ler a edição nº 02'))
+    p.append(back([('/oficina-2', 'Edição anterior: Mão na massa'), ('/oficina', 'Edição nº 01: O espaço do shaper'), ('/', 'baltazarcustomssurfboards.com')]))
     return p
 
 
@@ -441,4 +517,5 @@ def build(path, pages):
 
 build('oficina.html', edicao1())
 build('oficina-2.html', edicao2())
+build('oficina-3.html', edicao3())
 print('ok')
