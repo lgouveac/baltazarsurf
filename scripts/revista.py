@@ -433,7 +433,7 @@ R1, R2 = 'Resina', 'Baltazar Customs'
 
 def edicao3():
     p = []
-    p.append(cover(R + 'laminando-2.jpg', 'César Baltazar de máscara e luva laminando a borda de uma prancha',
+    p.append(cover(R + 'chao-capa.jpg', 'Chão da sala de laminação coberto de respingos de resina azul, rosa e vermelha',
                    'Edição nº 03', 'O espaço do shaper', 'Resina',
                    'Terceira visita. Cheiro de resina e luva amarela.'))
     p.append(text_page(2, R2, """<span class="eyebrow">Nesta edição</span>
@@ -488,7 +488,6 @@ def edicao3():
 <p>Junta anos disso e o piso da sala de laminação vira isso aqui: azul de uma, vermelho de outra, pó de espuma e fiapo de fibra por cima de tudo.</p>""",
                        stamp('motif-kanji.png', 34, rx='6%', by='9%', o=.14, inv=True)))
     p.append(grid_page(14, R1, [
-        (R + 'chao-1.jpg', 'Piso da sala de laminação coberto de respingos de resina azul e rosa', 'wide'),
         (R + 'chao-2.jpg', 'Respingos de resina vermelha e azul sobre papel', ''),
         (R + 'chao-3.jpg', 'Respingos de resina azul, rosa e vermelha no chão', ''),
     ], 2, '<b>04 · O chão.</b> Foi pingando.'))
