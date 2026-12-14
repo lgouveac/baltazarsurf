@@ -361,6 +361,8 @@ function openProposta(id, pedido) {
     observacoes: '', nota_shaper: '', prazo: '', cupom: l && l.cupom ? l.cupom : '', desconto_pct: l && l.cupom ? 10 : 0,
     preco_tabela: '', preco_final: '', status: 'enviada', escolhe_cores: false, escolhe_quilhas: false,
     frete: '', frete_desc: '',
+    // cliente pediu o jogo de quilhas no formulário: já entra incluído, com o sistema escolhido
+    kit_incluido: !!(l && l.kit_quilhas), kit_sistema: l && l.kit_quilhas ? l.kit_quilhas : '', kit_preco: 450,
     itens: l && Array.isArray(l.referencias) && l.referencias.length > 1 ? l.referencias.map(r => ({
       modelo: r.modelo || '', imagem: r.imagem || '', detalhes: r.detalhes || '', tamanho: r.tamanho || '', medidas: r.medidas || '',
       pintura: r.pintura || '', quilhas: r.quilhas || '', observacoes: r.obs || '' })) : [],
@@ -379,6 +381,7 @@ function openProposta(id, pedido) {
       <strong class="text-black">Pedido ${esc(l.pedido)}</strong> · ${esc(l.nome || '')} · ${esc(l.contato || '')}<br/>
       ${[l.altura && l.altura + ' cm', l.peso && l.peso + ' kg', l.nivel, l.onda, l.modelo].filter(Boolean).map(esc).join(' · ')}
       ${l.mensagem ? `<br/><em>"${esc(l.mensagem)}"</em>` : ''}
+      ${l.kit_quilhas ? `<br/><strong class="text-black">Quer o jogo de quilhas Baltazar · ${esc(l.kit_quilhas)}</strong>` : ''}
       ${(l.referencias || []).map((r, i) => `<br/>Ref. ${i + 1}: ${esc(r.detalhes || r.modelo || '')}${r.tamanho ? ' · tam. ' + esc(r.tamanho) : ''}${r.pintura ? ' · pintura ' + esc(r.pintura) : ''}${r.quilhas ? ' · quilhas ' + esc(r.quilhas) : ''}${r.obs ? ' · ' + esc(r.obs) : ''}`).join('')}
     </div>` : '';
   const m = document.getElementById('modal');
@@ -395,7 +398,7 @@ function openProposta(id, pedido) {
         ${p ? `<div class="px-5 md:px-6 pt-4 flex flex-wrap gap-2 items-center">
             <span class="text-[10px] uppercase tracking-widest px-2 py-1 ${STATUS[p.status][1]}">${STATUS[p.status][0]}</span>
             ${p.status === 'aceita' ? `<span class="text-xs text-neutral-600">por ${esc(p.aceito_nome || '')} em ${fmtData(p.aceito_em)}</span>` : ''}
-            ${(p.escolha_quilhas || p.escolha_cores) ? `<span class="basis-full text-xs text-black mt-1">Escolhas do cliente: ${[p.escolha_quilhas && 'quilhas ' + esc(p.escolha_quilhas), p.escolha_cores && 'cores ' + esc(p.escolha_cores)].filter(Boolean).join(' · ')}</span>` : ''}
+            ${(p.escolha_quilhas || p.escolha_cores || p.escolha_kit) ? `<span class="basis-full text-xs text-black mt-1">Escolhas do cliente: ${[p.escolha_quilhas && 'quilhas ' + esc(p.escolha_quilhas), p.escolha_cores && 'cores ' + esc(p.escolha_cores), p.escolha_kit && (p.kit_incluido ? 'sistema do jogo de quilhas ' : 'adicionou o jogo de quilhas (+' + brl(p.kit_preco || 450) + ') ') + esc(p.escolha_kit)].filter(Boolean).join(' · ')}</span>` : ''}
             <a href="${propostaLink(p)}" target="_blank" class="text-[11px] underline ml-auto">Abrir a página</a>
             <button type="button" onclick="copiarLink('${p.id}')" class="text-[11px] underline">Copiar link</button>
             ${whatsLink(p) ? `<a href="${whatsLink(p)}" target="_blank" class="bg-black text-white px-3 py-1.5 text-[10px] uppercase tracking-widest">Enviar no WhatsApp</a>` : ''}
@@ -419,6 +422,13 @@ function openProposta(id, pedido) {
             ${campo('desconto_pct', 'Desconto %', v.desconto_pct, { type: 'number' })}
             ${campo('frete', 'Frete (R$)', v.frete, { type: 'number', hint: 'Somado no final.' })}
             ${campo('preco_final', 'Final (R$) *', v.preco_final, { type: 'number' })}
+            <div class="col-span-2 md:col-span-4 flex flex-wrap items-center gap-x-5 gap-y-2 bg-neutral-50 border border-black/10 p-3">
+              <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="kit_incluido" ${v.kit_incluido ? 'checked' : ''} class="w-4 h-4 accent-black"/> Jogo de quilhas Baltazar incluído (+${brl(v.kit_preco || 450)})</label>
+              <select name="kit_sistema" class="border border-black/20 px-2 py-1.5 text-sm">
+                ${[['', 'Sistema: o cliente escolhe'], ['FCS II', 'FCS II'], ['Futures', 'Futures']].map(([val, t]) => `<option value="${val}" ${(v.kit_sistema || '') === val ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+              <span class="basis-full text-[11px] text-neutral-500">Sem marcar, a página da proposta oferece o jogo pro cliente adicionar.</span>
+            </div>
             <div class="col-span-2 md:col-span-4">${campo('frete_desc', 'Sobre o frete (aparece pro cliente)', v.frete_desc, { ph: 'ex: Entrega em São Paulo, porta a porta. Valor estimado.' })}</div>
             <p id="precoInfo" class="col-span-2 md:col-span-4 text-[11px] text-neutral-500 -mt-2"></p>
           </div>
@@ -450,7 +460,8 @@ function openProposta(id, pedido) {
     }
     if (origem !== 'final') {
       const base = Number(f.preco_tabela.value || 0), d = Number(f.desconto_pct.value || 0), fr = Number(f.frete.value || 0);
-      if (base) f.preco_final.value = Math.round(base * (100 - d) / 100) + fr;
+      const kit = f.kit_incluido.checked ? Number(v.kit_preco || 450) : 0;   // o cupom não vale pro jogo de quilhas
+      if (base) f.preco_final.value = Math.round(base * (100 - d) / 100) + fr + kit;
     }
   };
   propRecalc = recalc;
@@ -458,6 +469,7 @@ function openProposta(id, pedido) {
   f.preco_tabela.addEventListener('input', () => recalc('tabela'));
   f.desconto_pct.addEventListener('input', () => recalc('desconto'));
   f.frete.addEventListener('input', () => recalc('frete'));
+  f.kit_incluido.addEventListener('change', () => recalc('kit'));
   f.preco_final.addEventListener('input', () => recalc('final'));
   f.cupom.addEventListener('input', () => { if (f.cupom.value.trim() && !Number(f.desconto_pct.value)) { f.desconto_pct.value = 10; recalc('desconto'); } });
   if (!p) recalc();
@@ -553,6 +565,7 @@ async function saveProposta(e, existing) {
     cliente_nome: g('cliente_nome'), cliente_contato: g('cliente_contato') || null, lead_pedido: g('lead_pedido') || null,
     observacoes: g('observacoes') || null, nota_shaper: g('nota_shaper') || null, prazo: g('prazo') || null,
     cupom: g('cupom') || null, frete: Number(g('frete')) || null, frete_desc: g('frete_desc') || null,
+    kit_incluido: f.kit_incluido.checked, kit_sistema: f.kit_sistema.value || null,
     preco_tabela: Number(g('preco_tabela')), desconto_pct: Number(g('desconto_pct') || 0), preco_final: Number(g('preco_final')),
     status: f.status.value,
     escolhe_cores: f.escolhe_cores.checked, escolhe_quilhas: f.escolhe_quilhas.checked,
@@ -572,14 +585,21 @@ async function saveProposta(e, existing) {
     medidas: multi ? null : (it0.medidas || null), pintura: multi ? null : (it0.pintura || null), quilhas: multi ? null : (it0.quilhas || null),
   });
   const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Salvando...';
-  const q = existing ? supa.from('proposals').update(row).eq('id', existing.id).select() : supa.from('proposals').insert(row).select();
-  const { data, error } = await q;
+  const salvar = (r) => existing ? supa.from('proposals').update(r).eq('id', existing.id).select() : supa.from('proposals').insert(r).select();
+  let { data, error } = await salvar(row);
+  let avisoKit = '';
+  if (error && /kit_/.test(error.message || '')) {
+    // banco ainda sem os campos do jogo de quilhas: salva o resto e avisa
+    const semKit = Object.assign({}, row); delete semKit.kit_incluido; delete semKit.kit_sistema;
+    if (row.kit_incluido) { error = { message: 'O banco ainda não tem o jogo de quilhas. Rode o SQL supabase/update-quilhas.sql no Supabase e salve de novo.' }; data = null; }
+    else { ({ data, error } = await salvar(semKit)); avisoKit = ' (o banco ainda não tem os campos do jogo de quilhas)'; }
+  }
   btn.disabled = false; btn.textContent = 'Salvar proposta';
   if (error || !data || !data[0]) { msg.style.color = '#b00020'; msg.textContent = 'Erro ao salvar: ' + (error ? error.message : 'sem resposta'); return; }
   await loadPedidos();
   openProposta(data[0].id, null);
   const m2 = document.getElementById('propMsg');
-  if (m2) { m2.style.color = ''; m2.textContent = data[0].status === 'rascunho' ? 'Salva como rascunho: o link só abre pro cliente quando o status for Enviada.' : 'Proposta salva. Mande o link pro cliente pelo botão do WhatsApp ou copie o link.'; }
+  if (m2) { m2.style.color = ''; m2.textContent = data[0].status === 'rascunho' ? 'Salva como rascunho: o link só abre pro cliente quando o status for Enviada.' : 'Proposta salva' + avisoKit + '. Mande o link pro cliente pelo botão do WhatsApp ou copie o link.'; }
   if (tab === 'pedidos') renderApp();
 }
 

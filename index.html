@@ -671,6 +671,26 @@ document.addEventListener('click',function(e){if(!e.target.closest('#oficina .ma
 </div>
 </section>
 
+<!-- Quilhas Baltazar (jogo à venda, entra no pedido) -->
+<section id="quilhas" class="scroll-mt-20 py-24 md:py-32 bg-surface-container-low px-5 md:px-10">
+<div class="max-w-6xl mx-auto grid md:grid-cols-[1.35fr_1fr] gap-10 md:gap-16 items-center">
+<div class="bg-white">
+<img id="kitFoto" src="/images/quilhas/quilhas-fcs2.jpg" alt="Jogo de quilhas Baltazar com base FCS II" width="1536" height="1024" loading="lazy" class="w-full h-auto block"/>
+<div class="grid grid-cols-2 border-t border-black/10" role="group" aria-label="Sistema das quilhas">
+<button type="button" data-kit-ver="FCS II" onclick="kitVer('FCS II')" class="py-3 font-sans uppercase tracking-widest text-[10px] bg-black text-white">FCS II</button>
+<button type="button" data-kit-ver="Futures" onclick="kitVer('Futures')" class="py-3 font-sans uppercase tracking-widest text-[10px] hover:bg-black/5">Futures</button>
+</div>
+</div>
+<div>
+<span class="font-sans uppercase text-[10px] tracking-[0.2em] text-neutral-500 mb-3 md:mb-5 block">Quilhas Baltazar</span>
+<h2 class="font-serif text-4xl md:text-6xl leading-tight mb-6">Um jogo de quilhas com a marca do César.</h2>
+<p class="font-sans text-sm md:text-base text-neutral-600 leading-relaxed mb-6 max-w-md">A arte da casa em cada quilha: o logo, o tigre e o kanji. Disponível para FCS II e Futures, e vai junto com a sua prancha.</p>
+<p class="font-serif text-4xl mb-8">R$ 450</p>
+<button type="button" onclick="kitAdd()" class="inline-block bg-black text-white px-8 py-4 font-sans uppercase tracking-widest text-[10px] hover:opacity-80 transition-opacity">Adicionar ao meu pedido</button>
+</div>
+</div>
+</section>
+
 <!-- Peça sua prancha (formulário) -->
 <section id="pedido" class="scroll-mt-24 py-24 md:py-40 px-5 md:px-10 bg-white">
 <div class="max-w-xl mx-auto">
@@ -736,6 +756,17 @@ document.addEventListener('click',function(e){if(!e.target.closest('#oficina .ma
 <option value="">Escolher...</option><option>Pequena/fraca</option><option>Média</option><option>Grande/forte</option><option>Tubular</option>
 </select>
 </label>
+<div id="kitBox" class="border border-black/10 p-3 flex gap-3 items-center transition-shadow">
+<img src="/images/quilhas/quilhas-fcs2.jpg" alt="" class="w-20 h-14 object-cover bg-white shrink-0"/>
+<div class="flex-1 min-w-0">
+<p class="font-sans text-[10px] uppercase tracking-widest text-neutral-500">Jogo de quilhas Baltazar · R$ 450</p>
+<div class="flex flex-wrap gap-2 mt-2" role="radiogroup" aria-label="Jogo de quilhas Baltazar">
+<label class="cursor-pointer border border-black/20 px-3 py-1.5 font-sans text-[11px] has-[:checked]:bg-black has-[:checked]:text-white has-[:checked]:border-black"><input type="radio" name="kit_quilhas" value="" checked class="sr-only"/>Não, obrigado</label>
+<label class="cursor-pointer border border-black/20 px-3 py-1.5 font-sans text-[11px] has-[:checked]:bg-black has-[:checked]:text-white has-[:checked]:border-black"><input type="radio" name="kit_quilhas" value="FCS II" class="sr-only"/>Quero, FCS II</label>
+<label class="cursor-pointer border border-black/20 px-3 py-1.5 font-sans text-[11px] has-[:checked]:bg-black has-[:checked]:text-white has-[:checked]:border-black"><input type="radio" name="kit_quilhas" value="Futures" class="sr-only"/>Quero, Futures</label>
+</div>
+</div>
+</div>
 <label class="block">
 <span class="font-sans text-[10px] uppercase tracking-widest text-neutral-500">Observações gerais</span>
 <textarea name="mensagem" rows="3" class="w-full border-b border-black/30 focus:border-black bg-transparent py-2 text-sm focus:outline-none resize-none" placeholder="Algo que vale pro pedido todo: prazo, entrega, cidade, forma de pagamento..."></textarea>
@@ -1423,6 +1454,7 @@ function leadSuccess(nome, pedido) {
       onda: (fd.get('onda') || '').trim(),
       mensagem: (fd.get('mensagem') || '').trim(),
       cupom: 'CARBON1000',
+      kit_quilhas: (fd.get('kit_quilhas') || '').trim(),
       referencias: refsPayload(),
       origem: location.href
     };
@@ -1591,5 +1623,27 @@ loadImages();
 
 
 
+</script>
+<script>
+// Quilhas Baltazar: troca a foto (FCS II / Futures) e leva a escolha pro formulário
+var kitSistema = 'FCS II';
+function kitVer(sis) {
+  kitSistema = sis;
+  var img = document.getElementById('kitFoto');
+  if (img) { img.src = sis === 'Futures' ? '/images/quilhas/quilhas-futures.jpg' : '/images/quilhas/quilhas-fcs2.jpg'; img.alt = 'Jogo de quilhas Baltazar com base ' + sis; }
+  document.querySelectorAll('[data-kit-ver]').forEach(function (b) {
+    var on = b.getAttribute('data-kit-ver') === sis;
+    b.classList.toggle('bg-black', on); b.classList.toggle('text-white', on); b.classList.toggle('hover:bg-black/5', !on);
+  });
+}
+function kitAdd() {
+  var r = document.querySelector('#leadForm input[name="kit_quilhas"][value="' + kitSistema + '"]');
+  if (r) r.checked = true;
+  var box = document.getElementById('kitBox');
+  if (box) {
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    box.style.boxShadow = '0 0 0 2px #000'; setTimeout(function () { box.style.boxShadow = ''; }, 1800);
+  }
+}
 </script>
 </body></html>

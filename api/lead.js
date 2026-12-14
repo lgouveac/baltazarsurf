@@ -12,13 +12,19 @@ const SUPA_URL = 'https://eylnwwerbssfaaaxsccw.supabase.co';
 // chave anônima (pública): a tabela leads só aceita inserção, não leitura
 const SUPA_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5bG53d2VyYnNzZmFhYXhzY2N3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MDU3NjYsImV4cCI6MjA5NzI4MTc2Nn0.XMYTNxGEj5Jjt89Q9GCQasnD9sR9q0lt4wdlXUNrJgc';
 async function saveLead(row) {
+  const post = (data) => fetch(SUPA_URL + '/rest/v1/leads', {
+    method: 'POST',
+    headers: { apikey: SUPA_ANON, Authorization: 'Bearer ' + SUPA_ANON, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify(data),
+  });
   try {
-    const r = await fetch(SUPA_URL + '/rest/v1/leads', {
-      method: 'POST',
-      headers: { apikey: SUPA_ANON, Authorization: 'Bearer ' + SUPA_ANON, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-      body: JSON.stringify(row),
-    });
-    return r.ok;
+    const r = await post(row);
+    if (r.ok || !row.kit_quilhas) return r.ok;
+    // banco ainda sem a coluna kit_quilhas: salva o pedido mesmo assim, com o jogo nas observações
+    const semKit = Object.assign({}, row);
+    delete semKit.kit_quilhas;
+    semKit.mensagem = [row.mensagem, 'Jogo de quilhas Baltazar: ' + row.kit_quilhas].filter(Boolean).join('\n');
+    return (await post(semKit)).ok;
   } catch (e) { return false; }
 }
 
@@ -51,6 +57,9 @@ module.exports = async (req, res) => {
     const onda = clean(body.onda, 40);
     const mensagem = clean(body.mensagem, 2000);
     const origem = clean(body.origem, 300);
+    // Jogo de quilhas Baltazar (R$ 450): só FCS II ou Futures; qualquer outra coisa = não quis
+    const KIT_PRECO = 450;
+    const kit = ['FCS II', 'Futures'].indexOf(clean(body.kit_quilhas, 20)) >= 0 ? clean(body.kit_quilhas, 20) : '';
 
     // Referências: pranchas da coleção que o cliente juntou no site (máx. 8).
     // A foto é montada aqui a partir do caminho: /images/... vira link do site;
@@ -110,6 +119,7 @@ module.exports = async (req, res) => {
           ${row('Peso', peso ? peso + ' kg' : '')}
           ${row('Nível', nivel)}
           ${row('Onda', onda)}
+          ${row('Jogo de quilhas', kit ? 'Sim, ' + kit + ' (+R$ ' + KIT_PRECO + ')' : '')}
           ${row('Cupom informado', 'CARBON1000 (10%)')}
           ${row('Observações gerais', mensagem)}
           ${row('Referências', refs.length ? refs.length + ' prancha(s), fotos abaixo' : '')}
@@ -146,6 +156,7 @@ module.exports = async (req, res) => {
       peso ? 'Peso: ' + peso + ' kg' : '',
       nivel ? 'Nível: ' + nivel : '',
       onda ? 'Onda: ' + onda : '',
+      kit ? 'Jogo de quilhas Baltazar: ' + kit + ' (+R$ ' + KIT_PRECO + ')' : '',
       'Cupom: CARBON1000 (10%)',
       mensagem ? 'Observações gerais: ' + mensagem : '',
       refs.length ? '\nReferências:\n' + refs.map(function (r, i) {
@@ -174,6 +185,7 @@ module.exports = async (req, res) => {
     const saved = saveLead({
       pedido: pedidoId, nome: nome, contato: contato, modelo: modelo, altura: altura, peso: peso,
       nivel: nivel, onda: onda, mensagem: mensagem, cupom: 'CARBON1000', referencias: refs, origem: origem,
+      kit_quilhas: kit || undefined,
     });
     const sent = fetch('https://api.resend.com/emails', {
       method: 'POST',

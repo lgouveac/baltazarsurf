@@ -22,17 +22,23 @@ module.exports = async (req, res) => {
     const nome = String(body.nome || '').trim().slice(0, 120);
     const cores = String(body.cores || '').trim().slice(0, 1500);
     const quilhas = String(body.quilhas || '').trim().slice(0, 400);
+    const kit = ['FCS II', 'Futures'].indexOf(String(body.kit || '').trim()) >= 0 ? String(body.kit).trim() : null;
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t)) { res.status(400).json({ ok: false, error: 'token_invalido' }); return; }
     if (!nome) { res.status(400).json({ ok: false, error: 'nome_obrigatorio' }); return; }
 
-    const r = await fetch(SUPA + '/rest/v1/rpc/accept_proposal', {
+    const aceitar = (args) => fetch(SUPA + '/rest/v1/rpc/accept_proposal', {
       method: 'POST',
       headers: { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ t: t, nome: nome, cores: cores || null, quilhas: quilhas || null }),
+      body: JSON.stringify(args),
     });
+    const args = { t: t, nome: nome, cores: cores || null, quilhas: quilhas || null };
+    let r = await aceitar(kit ? Object.assign({ kit: kit }, args) : args);
+    // banco ainda sem o parâmetro kit: registra o de acordo sem ele (o jogo vai no email)
+    if (!r.ok && kit) r = await aceitar(args);
     if (!r.ok) { res.status(502).json({ ok: false, error: 'falha_registro' }); return; }
     const rows = await r.json();
     const p = rows && rows[0];
+    if (p && kit && !p.escolha_kit && !p.kit_incluido) p.escolha_kit = kit;
     if (!p) { res.status(404).json({ ok: false, error: 'proposta_nao_encontrada' }); return; }
 
     // email pra equipe (se o Resend falhar, o aceite já está registrado)
@@ -41,6 +47,12 @@ module.exports = async (req, res) => {
       const TO = (process.env.LEAD_TO || 'lucas.carmo@flowcode.cc, baltazarferro4@gmail.com').split(',').map((x) => x.trim()).filter(Boolean);
       const FROM = process.env.LEAD_FROM || 'Baltazar Customs <pedidos@baltazarcustomssurfboards.com>';
       const itens = Array.isArray(p.itens) ? p.itens : [];
+      // jogo de quilhas: incluído pelo shaper (já no preço) ou adicionado pelo cliente agora
+      const kitPreco = Number(p.kit_preco || 450);
+      const kitAdd = !p.kit_incluido && !!p.escolha_kit;
+      const totalFinal = p.preco_final + (kitAdd ? kitPreco : 0);
+      const kitTxt = p.kit_incluido ? 'incluído na proposta · ' + (p.kit_sistema || p.escolha_kit || 'sistema a combinar')
+        : (kitAdd ? 'cliente adicionou · ' + p.escolha_kit + ' (+' + brl(kitPreco) + ')' : '');
       const quando = new Date(p.aceito_em || Date.now()).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' }) + ' (Rio)';
       const row = (k, v) => v ? `<tr><td style="padding:5px 14px 5px 0;color:#777;font:13px sans-serif;vertical-align:top;white-space:nowrap">${k}</td><td style="padding:5px 0;font:13px sans-serif;color:#111"><strong>${esc(v)}</strong></td></tr>` : '';
       const html = `
@@ -56,7 +68,8 @@ module.exports = async (req, res) => {
             ${itens.map((it, i) => row('Prancha ' + (i + 1), [it.modelo, it.tamanho, it.medidas].filter(Boolean).join(' · '))).join('')}
             ${row('Valor de tabela', brl(p.preco_tabela))}${row('Desconto', p.desconto_pct ? p.desconto_pct + '%' + (p.cupom ? ' (' + p.cupom + ')' : '') : '')}
             ${row('Frete', p.frete ? brl(p.frete) + (p.frete_desc ? ' · ' + p.frete_desc : '') : '')}
-            ${row('Valor final', brl(p.preco_final))}
+            ${row('Jogo de quilhas', kitTxt)}
+            ${row(kitAdd ? 'Valor final (com o jogo de quilhas)' : 'Valor final', brl(totalFinal))}
           </table>
           <p style="margin:20px 0 0;font:13px sans-serif"><a href="${SITE}/proposta?t=${p.id}">Ver a proposta</a></p>
         </div>`;
@@ -69,7 +82,8 @@ module.exports = async (req, res) => {
         p.escolhe_quilhas ? 'Quilhas escolhidas: ' + (p.escolha_quilhas || 'não informou') : '',
         ...itens.map((it, i) => 'Prancha ' + (i + 1) + ': ' + [it.modelo, it.tamanho, it.medidas].filter(Boolean).join(' · ')),
         p.frete ? 'Frete: ' + brl(p.frete) : '',
-        'Valor final: ' + brl(p.preco_final), '', SITE + '/proposta?t=' + p.id,
+        kitTxt ? 'Jogo de quilhas: ' + kitTxt : '',
+        'Valor final: ' + brl(totalFinal) + (kitAdd ? ' (com o jogo de quilhas)' : ''), '', SITE + '/proposta?t=' + p.id,
       ].join('\n');
       await fetch('https://api.resend.com/emails', {
         method: 'POST',
@@ -78,7 +92,7 @@ module.exports = async (req, res) => {
       }).catch(() => {});
     }
 
-    res.status(200).json({ ok: true, status: p.status, aceito_em: p.aceito_em, aceito_nome: p.aceito_nome, escolha_cores: p.escolha_cores, escolha_quilhas: p.escolha_quilhas });
+    res.status(200).json({ ok: true, status: p.status, aceito_em: p.aceito_em, aceito_nome: p.aceito_nome, escolha_cores: p.escolha_cores, escolha_quilhas: p.escolha_quilhas, escolha_kit: p.escolha_kit || null });
   } catch (e) {
     res.status(500).json({ ok: false, error: 'erro_interno' });
   }
