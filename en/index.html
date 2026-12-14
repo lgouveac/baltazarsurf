@@ -90,14 +90,11 @@ summary::-webkit-details-marker { display:none; }
 .no-scrollbar { scrollbar-width: none; }
 #boardFilters .filter-chip { flex-shrink: 0; white-space: nowrap; }
 @media (max-width: 767px) { footer { padding-bottom: 56px; } }
-.ct-frame { position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-  filter:grayscale(1) contrast(1.15); opacity:0; transition:opacity 2s ease-in-out; }
-.ct-frame.active { opacity:1; animation:ctZoom 14s ease-out forwards; }
-@keyframes ctZoom { from { transform:scale(1.02); } to { transform:scale(1.14); } }
-@media (prefers-reduced-motion: reduce) {
-  .ct-frame.active { animation:none; }
-  .ct-frame { transition:none; }
-}
+/* Carbon Trash: foto inteira (sem corte nem zoom) com borda branca, trocando com fade */
+.ct-frame { position:absolute; inset:0; margin:auto; width:auto; height:auto; max-width:100%; max-height:100%;
+  border:4px solid #fff; filter:grayscale(1) contrast(1.1); opacity:0; transition:opacity 1.6s ease-in-out; }
+.ct-frame.active { opacity:1; }
+@media (prefers-reduced-motion: reduce) { .ct-frame { transition:none; } }
 </style>
 
 <!-- ============================================================
@@ -416,14 +413,8 @@ summary::-webkit-details-marker { display:none; }
 </section>
 
 <!-- Carbon Trash: seção cinematográfica full-bleed -->
-<section id="carbon" class="scroll-mt-20 relative w-full min-h-[86svh] flex items-center overflow-hidden bg-black">
-<div class="absolute inset-0" id="ctCine" data-cine="6500" aria-hidden="true">
-<img data-cms-img="carbon_feature" data-cms-img-i="0" src="/images/IMG_6840.jpeg" alt="" loading="lazy" class="ct-frame active"/>
-<img data-cms-img="carbon_feature" data-cms-img-i="1" src="/images/IMG_6835.jpeg" alt="" loading="lazy" class="ct-frame"/>
-<img data-cms-img="carbon_feature" data-cms-img-i="2" src="/images/IMG_6856.jpeg" alt="" loading="lazy" class="ct-frame"/>
-</div>
-<div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/30 pointer-events-none"></div>
-<div class="relative z-10 w-full max-w-7xl mx-auto px-5 md:px-10 py-24 md:py-32">
+<section id="carbon" class="scroll-mt-20 relative w-full overflow-hidden bg-black px-5 md:px-10 py-24 md:py-32">
+<div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
 <div class="max-w-xl">
 <span class="font-sans uppercase text-[10px] tracking-[0.3em] text-white/50 block mb-5">Exclusive line</span>
 <h2 class="font-serif text-5xl md:text-8xl leading-[0.95] text-white mb-7">Carbon Trash</h2>
@@ -436,6 +427,11 @@ summary::-webkit-details-marker { display:none; }
 <button onclick="openChat()" class="bg-white text-black px-9 py-4 font-sans uppercase tracking-widest text-[10px] hover:bg-white/85 transition-colors">I Want My Board</button>
 <button onclick="filterTo('Carbon Trash')" class="font-sans uppercase tracking-widest text-[10px] text-white/70 underline hover:text-white transition-colors">See in the collection</button>
 </div>
+</div>
+<div class="relative h-[58svh] md:h-[76svh] max-h-[780px]" id="ctCine" data-cine="6500" aria-hidden="true">
+<img data-cms-img="carbon_feature" data-cms-img-i="0" src="/images/IMG_6840.jpeg" alt="" loading="lazy" class="ct-frame active"/>
+<img data-cms-img="carbon_feature" data-cms-img-i="1" src="/images/IMG_6835.jpeg" alt="" loading="lazy" class="ct-frame"/>
+<img data-cms-img="carbon_feature" data-cms-img-i="2" src="/images/IMG_6856.jpeg" alt="" loading="lazy" class="ct-frame"/>
 </div>
 </div>
 </section>
