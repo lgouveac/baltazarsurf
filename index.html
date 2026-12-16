@@ -1,5 +1,13 @@
 <!DOCTYPE html>
 <html class="light" lang="pt-BR"><head>
+<!-- Google tag (gtag.js) - Google Ads, conta Baltazar Surfboards -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18636544478"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18636544478');
+</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Baltazar Customs Surfboards | Pranchas artesanais sob medida no Rio de Janeiro</title>
@@ -1504,6 +1512,8 @@ function leadSuccess(nome, pedido, soQuilhas) {
       if (!r.ok || !data.ok) throw new Error((data && data.error) || ('HTTP ' + r.status));
       refs = []; refsSave(refs); refsRender();
       leadSuccess(nome, data.pedido, soQuilhas);
+      // Google Ads: conversão "Pedido de prancha (formulário do site)"
+      if (typeof gtag === 'function') gtag('event', 'conversion', { send_to: 'AW-18636544478/Dyo4CM34580dEN6zzLZF', value: 0.0, currency: 'BRL', transaction_id: String(data.pedido || '') });
     } catch (err) {
       btn.disabled = false; btn.textContent = orig;
       msg.style.color = '#b00020';
