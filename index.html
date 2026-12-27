@@ -17,6 +17,7 @@
 <meta name="theme-color" content="#f9f9f9"/>
 <meta name="robots" content="index, follow"/>
 <link rel="canonical" href="https://www.baltazarcustomssurfboards.com/"/>
+<link rel="alternate" type="text/markdown" href="/index.md">
 <link rel="alternate" hreflang="pt-BR" href="https://www.baltazarcustomssurfboards.com/"/>
 <link rel="alternate" hreflang="en" href="https://www.baltazarcustomssurfboards.com/en/"/>
 <link rel="alternate" hreflang="es" href="https://www.baltazarcustomssurfboards.com/es/"/>
@@ -216,7 +217,7 @@ summary::-webkit-details-marker { display:none; }
           "@type": "HowToStep",
           "position": 2,
           "name": "Conte sobre você",
-          "text": "No chat com o Shaper, passe altura, peso, nível no surfe e o tipo de onda que você surfa. A gente sugere a litragem e a quilha ideais."
+          "text": "No formulário de pedido, passe altura, peso, nível no surfe e o tipo de onda que você surfa. A gente sugere a litragem e a quilha ideais."
         },
         {
           "@type": "HowToStep",
@@ -258,7 +259,7 @@ summary::-webkit-details-marker { display:none; }
           "name": "Como sei a litragem ideal da prancha?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A litragem (volume em litros) define flutuação e remada: quanto mais iniciante ou mais pesado, mais litros; quanto mais avançado, menos. No chat, a gente sugere uma litragem a partir do seu peso e nível."
+            "text": "A litragem (volume em litros) define flutuação e remada: quanto mais iniciante ou mais pesado, mais litros; quanto mais avançado, menos. No pedido, você informa peso e nível e a gente sugere uma litragem."
           }
         },
         {
@@ -320,7 +321,7 @@ summary::-webkit-details-marker { display:none; }
 
 <!-- TopAppBar -->
 <header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl">
-<a id="promoBar" href="#pedido" onclick="promoPedido()" class="block text-center px-4 py-2 font-promo font-extrabold uppercase text-[10px] md:text-[11px] tracking-[0.18em] leading-snug hover:text-white transition-colors">Promoção de Natal <span class="text-white/40">·</span> pranchas com 30% OFF <span class="text-white/40">·</span> a partir de R$ 2.000 <span class="hidden sm:inline text-white underline underline-offset-4 ml-2">Fazer meu pedido</span></a>
+<a id="promoBar" data-agent-skip href="#pedido" onclick="promoPedido()" class="block text-center px-4 py-2 font-promo font-extrabold uppercase text-[10px] md:text-[11px] tracking-[0.18em] leading-snug hover:text-white transition-colors">Promoção de Natal <span class="text-white/40">·</span> pranchas com 30% OFF <span class="text-white/40">·</span> a partir de R$ 2.000 <span class="hidden sm:inline text-white underline underline-offset-4 ml-2">Fazer meu pedido</span></a>
 <nav class="flex justify-between items-center w-full px-5 md:px-10 py-4 md:py-6">
 <a href="#top" class="flex items-center" aria-label="Baltazar Customs"><img src="/images/brand/logo-oval-black.png" alt="BALTAZAR CUSTOMS" class="h-9 md:h-12 w-auto"/></a>
 <ul class="hidden md:flex gap-10 items-center">
@@ -369,7 +370,7 @@ summary::-webkit-details-marker { display:none; }
 <img src="/images/promo/natal-letreiro.png" alt="Promoção de Natal" width="708" height="339" class="block mx-auto w-[min(72vw,380px)] md:w-[330px] h-auto mb-7 md:mb-7"/>
 <h1 class="font-serif leading-tight"><span data-cms="hero_tagline" class="hero-line block text-5xl md:text-7xl leading-[0.98]">Pranchas de surf artesanais</span></h1>
 <p data-cms="hero_subtitle" class="font-sans text-base md:text-lg text-neutral-600 leading-relaxed mt-7 md:mt-8 max-w-sm md:max-w-lg mx-auto">Cada prancha é única. Você se inspira, a gente faz a sua.</p>
-<p class="font-promo font-extrabold uppercase text-[11px] md:text-sm tracking-[0.28em] text-black mt-8 md:mt-10">Pranchas com 30% de desconto</p>
+<p data-agent-skip class="font-promo font-extrabold uppercase text-[11px] md:text-sm tracking-[0.28em] text-black mt-8 md:mt-10">Pranchas com 30% de desconto</p>
 <div class="mt-6 md:mt-8">
 <button onclick="openChat()" class="bg-black text-white px-10 py-4 font-sans uppercase tracking-widest text-[10px] hover:opacity-80 transition-opacity">Quero Minha Prancha</button>
 </div>
@@ -642,7 +643,7 @@ document.addEventListener('click',function(e){if(!e.target.closest('#oficina .ma
 <span>Como sei a litragem ideal?</span>
 <span class="font-sans text-2xl text-neutral-400 transition-transform duration-300 group-open:rotate-45 shrink-0">+</span>
 </summary>
-<p data-cms="faq_a4" class="pb-6 font-sans text-sm md:text-base text-on-surface-variant leading-relaxed">A litragem (volume em litros) define flutuação e remada: quanto mais iniciante ou mais pesado, mais litros; quanto mais avançado, menos. No chat, a gente sugere uma litragem a partir do seu peso e nível.</p>
+<p data-cms="faq_a4" class="pb-6 font-sans text-sm md:text-base text-on-surface-variant leading-relaxed">A litragem (volume em litros) define flutuação e remada: quanto mais iniciante ou mais pesado, mais litros; quanto mais avançado, menos. No pedido, você informa peso e nível e a gente sugere uma litragem.</p>
 </details>
 <details class="border-t border-black/10 group">
 <summary class="flex justify-between items-center gap-4 cursor-pointer py-5 md:py-6 font-serif text-lg md:text-2xl">
